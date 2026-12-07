@@ -425,7 +425,13 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
 
   // ---------- model
   const rel = s => REL.series[s.id] || {};
-  const latestOf = s => rel(s).latest ?? null;
+  // newest chapter anywhere: the automatic checks (MangaUpdates, MangaDex), what your sites showed at the last import,
+  // and what the Sync bookmark saw on each site since
+  const latestOf = s => {
+    const c = [rel(s).latest, s.chapters, ...Object.values(s.sources || {}).map(x => num(x.latest)), ...Object.values((st.srcLatest || {})[s.id] || {}).map(num)]
+      .filter(x => typeof x === "number" && isFinite(x) && x < 5000);
+    return c.length ? Math.max(...c) : null;
+  };
   function progressOf(s) {
     if (st.progress[s.id] != null) return st.progress[s.id];
     if (s.al_id && AL.progress[s.al_id] != null) return AL.progress[s.al_id];
