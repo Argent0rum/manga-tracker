@@ -107,6 +107,38 @@
   {
    "source": "mgeko",
    "title": "the devils boys"
+  },
+  {
+   "source": "comix",
+   "title": "Sensen Senki: War Chronicles of the Immortals"
+  },
+  {
+   "source": "comix",
+   "title": "The World's Best Zhuge Academy"
+  },
+  {
+   "source": "mangakakalot",
+   "title": "reincarnated as an aristocrat with an appraisal skill"
+  },
+  {
+   "source": "mangakakalot",
+   "title": "a boy who has been reincarnated twice spends peacefully as an s rank adventurer i who was a sage and a hero of previous world will live in peacefullness in the next world"
+  },
+  {
+   "source": "mangakakalot",
+   "title": "how about"
+  },
+  {
+   "source": "mangakakalot",
+   "title": "i was caught up in a hero summoning but that world is at peace"
+  },
+  {
+   "source": "mangakakalot",
+   "title": "l a"
+  },
+  {
+   "source": "mangakakalot",
+   "title": "My Stepmom's Daughter Was My Ex-Girlfriend"
   }
  ],
  "low_confidence": [
@@ -151,12 +183,54 @@
    "title": "life and death revenge of the tathagata",
    "matched": "Life and Death: The Awakening",
    "score": 0.9
+  },
+  {
+   "source": "mangakakalot",
+   "title": "welcome to japan elf san",
+   "matched": "Nihon e Youkoso Elf-san.",
+   "score": 0.85
+  },
+  {
+   "source": "mangakakalot",
+   "title": "murabito desu ga nani ka",
+   "matched": "Majime desu ga, Nani ka?",
+   "score": 0.83
+  },
+  {
+   "source": "mangakakalot",
+   "title": "older elite knight is cute only in front of me",
+   "matched": "Toshiue Elite Onna Kishi ga Boku no Mae de dake Kawaii",
+   "score": 0.89
+  },
+  {
+   "source": "comick",
+   "title": "After Achieving Financial Freedom, They Offered Their Loyalty",
+   "matched": "After Becoming Financially Free, They Offered Their Loyalty",
+   "score": 0.88
+  },
+  {
+   "source": "comick",
+   "title": "Black Serpent",
+   "matched": "Heuksa",
+   "score": 0.87
+  },
+  {
+   "source": "comick",
+   "title": "Black Friday",
+   "matched": "Re: Black Friday",
+   "score": 0.89
+  },
+  {
+   "source": "comick",
+   "title": "The Cultivator",
+   "matched": "The Last Cultivator",
+   "score": 0.85
   }
  ],
  "counts": {
-  "series": 771,
-  "with_mu": 737,
-  "with_al": 654,
-  "with_md": 695
+  "series": 1378,
+  "with_mu": 1327,
+  "with_al": 1194,
+  "with_md": 1219
  }
 }
