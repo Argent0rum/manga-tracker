@@ -9702,6 +9702,44 @@
 ],
 "_collected": {
 "date": "2026-12-07",
-"note": "comix, mangakakalot and comick added; manhuarmtl not read (Cloudflare check)"
+"note": "comix, mangakakalot, comick and manhuarmtl added"
+},
+"manhuarmtl": [
+{
+"title": "Ghost Dating Simulation",
+"slug": "ghost-dating-simulation-dong9",
+"latest": 78,
+"last_read": 0
+},
+{
+"title": "Girl Friend (Lee Sang Dol)",
+"slug": "girl-friend-lee-sang-dol",
+"latest": 47,
+"last_read": 0
+},
+{
+"title": "It's Okay to Be Out of Breath",
+"slug": "its-okay-to-be-out-of-breath",
+"latest": 24,
+"last_read": 4
+},
+{
+"title": "The Strongest Romantic",
+"slug": "the-strongest-romantic",
+"latest": 39,
+"last_read": 39
+},
+{
+"title": "Winning Shot!",
+"slug": "25ji-akasaka-de",
+"latest": 202,
+"last_read": 202
+},
+{
+"title": "Garbage Time",
+"slug": "garbage-time",
+"latest": 203,
+"last_read": 0
 }
+]
 }

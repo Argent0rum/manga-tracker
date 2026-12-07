@@ -13,7 +13,7 @@ My manga / manhwa / manhua tracker: **https://argent0rum.github.io/manga-tracker
 - **Find → For you** – suggestions from what you rate highly, favourite or read most.
 
 ## Files
-- `import/sources.json` – the lists read from MangaDex, Weeb Central, mgeko, Comix, Mangakakalot and Comick (ManhuaRMTL not yet: its bot check blocks reading the list).
+- `import/sources.json` – the lists read from MangaDex, Weeb Central, mgeko, Comix, Mangakakalot, Comick and ManhuaRMTL.
 - `data/library.json` – merged library (built by the "Build library" action, which also refreshes `docs/data`).
 - `data/manual.json` – hand fixes and extra series.
 - `docs/` – the website; `docs/data/releases.json` is updated by the "Check releases" action.

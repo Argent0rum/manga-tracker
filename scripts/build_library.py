@@ -404,6 +404,10 @@ def main():
             attach(x.get("alt") or title, "comick", payload)
     print("comick done")
 
+    for x in src.get("manhuarmtl", []):   # machine translations: often far ahead of the scanlations
+        attach(x["title"], "manhuarmtl", {"url": f"https://manhuarmtl.com/manga/{x['slug']}/", "latest": x.get("latest"), "last_read": x.get("last_read")})
+    print("manhuarmtl done")
+
     # 5) enrich: MangaDex stats + latest English chapter, MangaUpdates, AniList
     prev = {}
     if OUT.exists():
