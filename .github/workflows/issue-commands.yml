@@ -47,7 +47,7 @@ jobs:
           TITLE="$(cat title.txt)"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs/data
+          git add data docs/data import
           if ! git diff --cached --quiet; then
             git commit -m "$TITLE"
             git pull --rebase

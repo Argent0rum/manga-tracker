@@ -1056,7 +1056,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       const s = matchItem(idx, p.site, String(key), title, extra);
       if (s && extra && extra.latest != null) { const m = st.srcLatest[s.id] || (st.srcLatest[s.id] = {}); m[p.site] = extra.latest; }
       if (s && status && !st.lists[s.id] && SHELF[status] && SHELF[status] !== "reading") st.lists[s.id] = SHELF[status];
-      if (!s) { if (!["dropped", "completed"].includes(status)) missing.push({ title: title || String(key), v }); continue; }
+      if (!s) { if (!["dropped", "completed"].includes(status)) missing.push({ title: title || String(key), v, key: String(key), latest: extra && extra.latest, status }); continue; }
       if (seen.has(s.id) || st.hidden[s.id]) continue;
       seen.add(s.id);
       if (v == null) { unknown++; continue; }
@@ -1074,11 +1074,23 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       ${fwd.length ? `<div class="dsec"><h3>Progress to update</h3><p class="sub" style="margin:0">Untick anything that looks wrong.</p>
         <div class="slist">${fwd.map((f, i) => `<label class="srow"><input type="checkbox" data-sfwd="${i}" checked><b>${esc(f.s.title)}</b><span class="ch">${esc(fmtCh(f.from))} → ${esc(fmtCh(f.to))}</span></label>`).join("")}</div></div>`
         : `<p class="sub">Nothing to update — Next Chapter already has everything ${esc(label)} knows.</p>`}
-      ${missing.length ? `<div class="dsec"><h3>On ${esc(label)} but not here</h3><p class="sub" style="margin:0">Add the ones you want tracked for new chapters.</p>
+      ${missing.length ? `<div class="dsec"><h3>On ${esc(label)} but not here</h3><p class="sub" style="margin:0">Add the ones you want tracked for new chapters, or all at once:</p>
+        <div class="row" style="margin:8px 0;flex-wrap:wrap;gap:8px">${addAllParts(p.site, label, missing).map((u, i, a) => `<a class="btn primary" href="${esc(u)}" target="_blank" rel="noopener">Add all ${a.length > 1 ? `(part ${i + 1} of ${a.length})` : missing.length}</a>`).join("")}</div>
+        <p class="sub" style="margin:0 0 8px">Opens a GitHub page with the list: press <b>Create</b>${missing.length > 1 ? "" : ""}. They show up within a few minutes (about 5 seconds per series), with your ${esc(label)} link and chapter.</p>
         <div class="slist">${missing.slice(0, 150).map(m => `<div class="srow"><span></span><b>${esc(m.title)}</b><button class="btn sm" data-addq="${esc(m.title)}">Add</button></div>`).join("")}</div></div>` : ""}
       <div class="sticky-acts">${fwd.length ? `<button class="btn primary" id="sync-apply">Apply ${fwd.length} update${fwd.length === 1 ? "" : "s"}</button>` : ""}<button class="btn" data-close>${fwd.length ? "Cancel" : "Close"}</button></div>`;
     $("drawer").hidden = false; $("scrim").hidden = false;
     if (!fwd.length) { st.lastSync[p.site] = p.at; save(); }
+  }
+  // "Add all": the missing series go to GitHub in as few requests as fit in a link
+  function addAllParts(site, label, missing) {
+    const rows = missing.map(m => [m.key, m.title, m.v ?? null, m.latest ?? null, m.status || null].map(x => typeof x === "string" ? x.slice(0, 160) : x));
+    const parts = []; let cur = [];
+    const url = (items, i, n) => issueUrl(`[add] ${items.length} series from ${label}${n > 1 ? ` (part ${i} of ${n})` : ""}`, { action: "add_many", site, items },
+      "Press **Create** below — Next Chapter adds these series in a few minutes.");
+    for (const r of rows) { const next = cur.concat([r]); if (cur.length && url(next, 9, 9).length > 7000) { parts.push(cur); cur = [r]; } else cur = next; }
+    if (cur.length) parts.push(cur);
+    return parts.map((items, i) => url(items, i + 1, parts.length));
   }
   function applySync() {
     if (!syncPlan) return;
