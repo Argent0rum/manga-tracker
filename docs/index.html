@@ -106,7 +106,40 @@ h2 .n { font: 500 14px/1 var(--f-mono); color: var(--accent); margin-left: 8px; 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
 .chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 11px; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--muted); }
 .chip[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
-.filters select { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; margin-left: auto; }
+.filters select { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; margin-left: auto; color: var(--ink); }
+.filters2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -4px 0 12px; }
+.filters2 select { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 6px 9px; color: var(--ink); font-size: 13px; max-width: 46vw; }
+.filters2 select.on { border-color: var(--accent); color: var(--accent); }
+.filters2 .lbl, .fopts .lbl { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.cover .ic { position: absolute; left: 7px; bottom: 9px; display: flex; gap: 4px; }
+.cover .ic span { font: 700 10px/1 var(--f-body); padding: 3px 5px; border-radius: 5px; background: rgba(0,0,0,.72); color: #fff; letter-spacing: .04em; }
+.cover .ic .fav { color: #FF8FA3; }
+.cover .ic .late { color: #F2C14E; }
+.mylist { display: flex; flex-wrap: wrap; gap: 6px; }
+.stars { display: flex; gap: 2px; align-items: center; flex-wrap: wrap; }
+.stars button { border: 0; background: none; padding: 2px 1px; font-size: 20px; line-height: 1; cursor: pointer; color: var(--line); }
+.stars button.on { color: var(--accent); }
+.stars .val { font: 500 13px var(--f-mono); color: var(--muted); margin-left: 8px; }
+.notes { width: 100%; min-height: 70px; background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; color: var(--ink); font: 14px/1.45 var(--f-body); resize: vertical; }
+.facts { display: grid; gap: 6px; font-size: 14px; }
+.facts div { display: flex; gap: 10px; align-items: baseline; }
+.facts b { min-width: 92px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.facts a { color: var(--accent); }
+.warnline { color: var(--warn); }
+.stats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.kpis { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); margin-bottom: 14px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.kpi b { display: block; font: 800 28px/1.05 var(--f-display); font-stretch: 80%; }
+.kpi span { font-size: 12.5px; color: var(--muted); }
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 130px; padding-top: 8px; }
+.bars div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; min-width: 0; }
+.bars i { display: block; width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; }
+.bars small { font: 500 10px var(--f-mono); color: var(--muted); white-space: nowrap; overflow: hidden; max-width: 100%; }
+.hbars { display: grid; gap: 6px; font-size: 13px; }
+.hbars div { display: grid; grid-template-columns: minmax(80px, 38%) 1fr auto; gap: 8px; align-items: center; }
+.hbars i { display: block; height: 9px; background: var(--accent); border-radius: 5px; min-width: 2px; }
+.hbars span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbars em { font: normal 500 12px var(--f-mono); color: var(--muted); }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 14px; padding-bottom: 60px; }
 .card { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 7px; min-width: 0; content-visibility: auto; contain-intrinsic-size: 150px 290px; }
 .cover { position: relative; aspect-ratio: 5 / 7; border-radius: 10px; overflow: hidden; background: var(--raise); border: 1px solid var(--line); }
@@ -216,6 +249,9 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     <button class="ibtn" id="open-find" aria-label="Find something to read" title="Find something to read">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
     </button>
+    <button class="ibtn" id="open-stats" aria-label="Reading stats" title="Reading stats">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>
+    </button>
     <button class="ibtn" id="open-settings" aria-label="Settings" title="Settings">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
     </button>
@@ -243,8 +279,16 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
         <option value="behind">Most behind</option>
         <option value="rating">Rating</option>
         <option value="title">Title A–Z</option>
+        <option value="length">Length (most chapters)</option>
+        <option value="short">Length (fewest chapters)</option>
+        <option value="year">Newest first</option>
+        <option value="old">Oldest first</option>
+        <option value="read">Recently read</option>
+        <option value="mine">My score</option>
+        <option value="popular">Most popular</option>
       </select>
     </div>
+    <div class="filters2" id="filters2"></div>
     <div class="notice" id="rm-notice" hidden></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -255,10 +299,14 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       <div class="seg" role="group" aria-label="Search by">
         <button data-fmode="like" aria-pressed="true">Like a series</button>
         <button data-fmode="feel" aria-pressed="false">A feeling</button>
+        <button data-fmode="you" aria-pressed="false">For you</button>
       </div>
       <div id="f-like-box">
         <label class="field" for="f-like">Something like…<input id="f-like" type="search" autocomplete="off" placeholder="e.g. Frieren, Solo Leveling, Blue Lock"></label>
         <div class="results" id="f-like-res"></div>
+      </div>
+      <div id="f-you-box" hidden>
+        <p class="sub" style="margin:0 0 8px">Picks based on what you rate highly, mark as favourite, or have read the most of. Rate a few series (in their panel) to sharpen it.</p>
       </div>
       <div id="f-feel-box" hidden>
         <div class="field" style="margin-bottom:6px">Pick one or more moods</div>
@@ -273,6 +321,11 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       </div>
     </div>
     <div id="f-out"><p class="fstatus">Search for a series you liked, or pick a mood. Matches from your own library come first, then new series from AniList.</p></div>
+  </section>
+
+  <section class="sec" id="sec-stats" hidden>
+    <div class="shead"><h2>Reading stats</h2><button class="link" data-view="home">Back</button></div>
+    <div id="stats-out"></div>
   </section>
 
   <section class="sec" id="sec-settings" hidden>
@@ -303,7 +356,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       </div>
       <div class="panel">
         <h3 style="margin:0 0 6px">Where to open chapters first</h3>
-        <p class="sub" style="margin:0 0 10px">"Read" opens the exact chapter when the release has a direct link (MangaDex or official). Otherwise it opens your page for that series on the first site below that has it.</p>
+        <p class="sub" style="margin:0 0 10px">"Read" opens your page for the series on the first site below that has it. If another of your sites has a later chapter, that one wins. When you are only one chapter behind and there is a direct link (MangaDex or official), it opens that chapter.</p>
         <div class="order" id="order"></div>
       </div>
       <div class="panel">
@@ -326,7 +379,10 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
 <script>
 (() => {
   const CFG = window.NC_CONFIG || {};
-  const SOURCE_NAMES = { weebcentral: "Weeb Central", mgeko: "mgeko", mangadex: "MangaDex", comick: "Comick", mangakakalot: "Mangakakalot" };
+  const SOURCE_NAMES = { comix: "Comix", mangadex: "MangaDex", weebcentral: "Weeb Central", mgeko: "mgeko", mangakakalot: "Mangakakalot", comick: "Comick", manhuarmtl: "ManhuaRMTL" };
+  const PREF_DEFAULT = ["comix", "mangadex", "weebcentral", "mgeko", "mangakakalot", "comick", "manhuarmtl"];
+  const LISTS = [["reading", "Reading"], ["plan", "Plan to read"], ["hold", "On hold"], ["completed", "Completed"], ["dropped", "Dropped"]];
+  const LIST_NAME = Object.fromEntries(LISTS);
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = v => { const m = String(v ?? "").match(/\d+(?:\.\d+)?/); return m ? +m[0] : null; };
@@ -349,7 +405,11 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   // ---------- local state
   const KEY = "nc.v1";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
-  const st = Object.assign({ progress: {}, hidden: {}, pref: ["weebcentral", "mgeko", "mangadex", "comick", "mangakakalot"], lastVisit: null, theme: null, pending: {}, lastSync: {} }, load());
+  const st = Object.assign({ progress: {}, hidden: {}, pref: PREF_DEFAULT.slice(), lastVisit: null, theme: null, pending: {}, lastSync: {},
+    lists: {}, score: {}, fav: {}, notes: {}, readAt: {}, log: {}, srcLatest: {}, prefV: 0 }, load());
+  // Dec 2026: new reading-site order (Comix first); sites added later are appended
+  if (st.prefV < 2) { st.pref = PREF_DEFAULT.slice(); st.prefV = 2; }
+  for (const k of PREF_DEFAULT) if (!st.pref.includes(k)) st.pref.push(k);
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
   const prevVisit = st.lastVisit ? new Date(st.lastVisit) : null;
   st.lastVisit = new Date().toISOString(); save();
@@ -361,7 +421,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     return fetch("data/details.json", { cache: "no-cache" }).then(r => r.json()).then(d => (DETAILS = d)).catch(() => (DETAILS = {}));
   }
   const FEED_MAX = 15;
-  let ui = { tab: "all", kind: "", sort: "update", q: "", feedLimit: 30 };
+  let ui = { tab: "all", kind: "", sort: "update", q: "", feedLimit: 30, f: { list: "", genre: "", tag: "", status: "", anime: "", site: "", len: "", rhythm: "" } };
 
   // ---------- model
   const rel = s => REL.series[s.id] || {};
@@ -373,21 +433,84 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   }
   const behindOf = s => { const l = latestOf(s); return l == null ? 0 : Math.max(0, Math.round((l - progressOf(s)) * 10) / 10); };
   const isFresh = s => { const d = rel(s).date; return d && prevVisit && new Date(d) > prevVisit; };
+  const SHELF = { reading: "reading", plan_to_read: "plan", on_hold: "hold", completed: "completed", dropped: "dropped" };
+  function listOf(s) {
+    if (st.lists[s.id]) return st.lists[s.id];
+    for (const k of ["comix", "comick", "mangadex"]) { const sh = ((s.sources || {})[k] || {}).shelf; if (SHELF[sh] && sh !== "reading") return SHELF[sh]; }
+    return "reading";
+  }
+  const lengthOf = s => latestOf(s) ?? s.chapters ?? null;
+  // how often new chapters come, from the releases seen so far
+  const DAY = 864e5;
+  function rhythmOf(s) {
+    if (s._rh && s._rh.at === REL.checked) return s._rh;
+    const r = rel(s), days = new Set();
+    for (const h of (r.history || [])) if (h.date) days.add(h.date.slice(0, 10));
+    if (r.date) days.add(r.date.slice(0, 10));
+    const ev = [...days].map(d => new Date(d + "T12:00:00Z").getTime()).sort((a, b) => a - b);
+    const out = { at: REL.checked, n: ev.length, state: "unknown" };
+    const last = ev.length ? ev[ev.length - 1] : null;
+    if (last) out.since = (Date.now() - last) / DAY;
+    if (ev.length >= 3) {
+      const gaps = ev.slice(1).map((t, i) => (t - ev[i]) / DAY).sort((a, b) => a - b);
+      out.med = gaps[Math.floor(gaps.length / 2)];
+      out.next = last + out.med * DAY;
+    }
+    if (["finished", "cancelled"].includes(s.status)) out.state = s.status;
+    else if (s.status === "hiatus") out.state = "hiatus";
+    else if (out.since == null) out.state = "unknown";
+    else if (out.med != null) out.state = out.since <= out.med * 1.6 + 3 ? "regular" : out.since <= Math.max(out.med * 3, 30) ? "late" : "stalled";
+    else out.state = out.since > 120 ? "stalled" : "unknown";
+    return (s._rh = out);
+  }
+  const RHYTHM_NAME = { regular: "On schedule", late: "Running late", stalled: "Possibly on hiatus", hiatus: "On hiatus", finished: "Finished", cancelled: "Cancelled", unknown: "Not enough data" };
+  function rhythmText(s) {
+    const h = rhythmOf(s), d = x => x < 1.5 ? "a day" : Math.round(x) + " days";
+    if (h.state === "finished") return "Finished.";
+    if (h.state === "cancelled") return "Cancelled.";
+    let t = h.med != null ? `Usually every ${h.med < 1.5 ? "day" : "~" + d(h.med)}` : "";
+    if (h.since != null) t += (t ? " · " : "") + `last chapter ${d(h.since)} ago`;
+    if (h.state === "regular" && h.next) t += ` · next expected around ${new Date(Math.max(h.next, Date.now())).toLocaleDateString(undefined, { day: "numeric", month: "short" })}`;
+    if (h.state === "late") t += " · running late";
+    if (h.state === "stalled") t += " · possibly on hiatus";
+    if (h.state === "hiatus") t = "Marked as on hiatus" + (h.since != null ? ` · last chapter ${d(h.since)} ago` : "");
+    return t || "Not enough release data yet.";
+  }
   function coverHtml(s, cls) {
     const init = esc((s.title || "?").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase());
     return `<span class="ph">${init}</span>${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}`;
   }
+  // which of your sites to open: the first in your order, unless another site is known to have a later chapter
+  function bestSource(s) {
+    const have = st.pref.filter(n => s.sources && s.sources[n] && s.sources[n].url);
+    if (!have.length) return null;
+    const lat = n => num(((st.srcLatest || {})[s.id] || {})[n] ?? s.sources[n].latest);
+    const first = have[0], top = Math.max(...have.map(n => lat(n) ?? -1));
+    if (lat(first) == null || lat(first) >= top) return first;
+    return have.find(n => lat(n) === top);
+  }
   function readTarget(s) {
     const r = rel(s), b = behindOf(s);
     if (r.exact && r.url && b > 0 && b <= 1.01) return { url: r.url, label: "Read ch. " + fmtCh(r.latest) };
-    for (const name of st.pref) if (s.sources[name] && s.sources[name].url) return { url: s.sources[name].url, label: b > 0 ? "Continue on " + SOURCE_NAMES[name] : "Open on " + SOURCE_NAMES[name] };
+    const name = bestSource(s);
+    if (name) return { url: s.sources[name].url, label: b > 0 ? "Continue on " + SOURCE_NAMES[name] : "Open on " + SOURCE_NAMES[name] };
     if (r.url) return { url: r.url, label: "Open release" };
     const l = s.links || {};
     return { url: l.mangadex || l.mangaupdates || l.anilist || "#", label: "Open" };
   }
+  const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
+  function logRead(s, from, to) {
+    const n = Math.round((to - from) * 10) / 10;
+    if (!(n > 0) || n > 400) return;   // big jumps are corrections, not reading
+    const d = dayKey(), day = st.log[d] || (st.log[d] = {});
+    day[s.id] = Math.round(((day[s.id] || 0) + Math.max(1, Math.round(n))) * 10) / 10;
+    st.readAt[s.id] = new Date().toISOString();
+  }
   function setProgress(s, value, quiet) {
+    logRead(s, progressOf(s), value);
+    if (value > progressOf(s) && listOf(s) === "plan") st.lists[s.id] = "reading";
     st.progress[s.id] = value; save();
-    if (AL.token && s.al_id) alSave(s.al_id, Math.floor(value)).catch(() => {});
+    if (AL.token && s.al_id) alSave(s.al_id, Math.floor(value), s).catch(() => {});
     if (!quiet) toast(`${s.title.slice(0, 40)}: ch. ${fmtCh(value)}`);
     render();
   }
@@ -447,14 +570,22 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     $("kinds").innerHTML = kinds.map(([v, l]) => `<button class="chip" data-kind="${v}" aria-pressed="${ui.kind === v}">${l}</button>`).join("");
     const fn = TABS.find(t => t[0] === ui.tab)[2];
     const q = ui.q.trim().toLowerCase();
+    renderFilters();
     let list = LIB.filter(s => (ui.tab === "hidden" ? st.hidden[s.id] : !st.hidden[s.id] && fn(s)) && (!ui.kind || s.kind === ui.kind) &&
-      (!q || [s.title, s.orig, ...(s.alt || [])].join(" ").toLowerCase().includes(q)));
+      (!q || [s.title, s.orig, ...(s.alt || [])].join(" ").toLowerCase().includes(q)) && passFilters(s));
     const rating = s => s.rating.mu ?? (s.rating.al != null ? s.rating.al / 10 : null) ?? s.rating.md ?? 0;
     const sorts = {
       update: (a, b) => (new Date(rel(b).date || 0)) - (new Date(rel(a).date || 0)) || a.title.localeCompare(b.title),
       behind: (a, b) => behindOf(b) - behindOf(a),
       rating: (a, b) => rating(b) - rating(a),
-      title: (a, b) => a.title.localeCompare(b.title)
+      title: (a, b) => a.title.localeCompare(b.title),
+      length: (a, b) => (lengthOf(b) ?? -1) - (lengthOf(a) ?? -1),
+      short: (a, b) => (lengthOf(a) ?? 1e9) - (lengthOf(b) ?? 1e9),
+      year: (a, b) => (b.year || 0) - (a.year || 0),
+      old: (a, b) => (a.year || 9999) - (b.year || 9999),
+      read: (a, b) => String(st.readAt[b.id] || "").localeCompare(String(st.readAt[a.id] || "")),
+      mine: (a, b) => (st.score[b.id] || 0) - (st.score[a.id] || 0) || rating(b) - rating(a),
+      popular: (a, b) => (b.popularity || 0) - (a.popularity || 0)
     };
     list.sort(sorts[ui.sort]);
     if (ui.tab === "all") {
@@ -469,12 +600,71 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       const pct = l ? Math.min(100, Math.round((p / l) * 100)) : 0;
       const stl = { hiatus: "Hiatus", finished: "Finished", cancelled: "Cancelled" }[s.status];
       return `<div class="cardwrap${s.pending ? " pending" : ""}">${s.pending ? "" : `<button class="rm" data-remove="${esc(s.id)}" aria-label="Remove ${esc(s.title)}" title="Remove from tracker">✕</button>`}<button class="card" ${s.pending ? "" : `data-open="${esc(s.id)}"`}>
-        <span class="cover">${coverHtml(s)}${b > 0 ? `<span class="badge">+${fmtCh(b)}</span>` : ""}${stl ? `<span class="st">${stl}</span>` : ""}${l ? `<span class="bar2"><span style="width:${pct}%"></span></span>` : ""}</span>
+        <span class="cover">${coverHtml(s)}${b > 0 ? `<span class="badge">+${fmtCh(b)}</span>` : ""}${stl ? `<span class="st">${stl}</span>` : ""}${s.pending ? "" : iconsOf(s)}${l ? `<span class="bar2"><span style="width:${pct}%"></span></span>` : ""}</span>
         <span class="ctitle">${esc(s.title)}</span>
         <span class="cmeta"><span>${l != null ? `${fmtCh(p)} / ${fmtCh(l)}` : "—"}</span><span>${esc(ago(rel(s).date))}</span></span>
       </button></div>`;
     }).join("") : `<p class="empty">Nothing here.</p>`;
   }
+  function iconsOf(s) {
+    const a = [];
+    if (st.fav[s.id]) a.push(`<span class="fav" title="Favourite">♥</span>`);
+    if (st.score[s.id]) a.push(`<span title="Your score">★${st.score[s.id]}</span>`);
+    if (s.anime) a.push(`<span title="Anime: ${esc(s.anime.status)}">${s.anime.status === "aired" ? "ANIME" : s.anime.status === "airing" ? "AIRING" : "ANIME SOON"}</span>`);
+    const h = rhythmOf(s);
+    if (h.state === "stalled") a.push(`<span class="late" title="No new chapter for a long time">PAUSED?</span>`);
+    const l = listOf(s);
+    if (l !== "reading") a.push(`<span>${esc(LIST_NAME[l].toUpperCase())}</span>`);
+    return a.length ? `<span class="ic">${a.join("")}</span>` : "";
+  }
+  // ---------- library filters (genre, tag, status, anime, site, length, my lists)
+  let FOPT = null;
+  function filterOptions() {
+    if (FOPT && FOPT.n === LIB.length) return FOPT;
+    const g = new Map(), t = new Map();
+    for (const s of LIB) { for (const x of s.genres || []) g.set(x, (g.get(x) || 0) + 1); for (const x of s.tags || []) t.set(x, (t.get(x) || 0) + 1); }
+    const top = m => [...m].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
+    return (FOPT = { n: LIB.length, genres: top(g).sort((a, b) => a[0].localeCompare(b[0])), tags: top(t).slice(0, 80).sort((a, b) => a[0].localeCompare(b[0])) });
+  }
+  const LEN = { a: [0, 50], b: [50, 150], c: [150, 300], d: [300, 1e9] };
+  function passFilters(s) {
+    const f = ui.f;
+    if (f.list && (f.list === "fav" ? !st.fav[s.id] : f.list === "rated" ? !st.score[s.id] : listOf(s) !== f.list)) return false;
+    if (f.genre && !(s.genres || []).includes(f.genre)) return false;
+    if (f.tag && !(s.tags || []).includes(f.tag)) return false;
+    if (f.status && (f.status === "ongoing" ? !["ongoing", ""].includes(s.status || "") : s.status !== f.status)) return false;
+    if (f.rhythm && rhythmOf(s).state !== f.rhythm) return false;
+    if (f.anime === "yes" && !s.anime) return false;
+    if (f.anime === "now" && !(s.anime && s.anime.status !== "aired")) return false;
+    if (f.anime === "no" && s.anime) return false;
+    if (f.anime === "novel" && !s.novel) return false;
+    if (f.site && !(s.sources || {})[f.site]) return false;
+    if (f.len) { const n = lengthOf(s); if (n == null || n < LEN[f.len][0] || n >= LEN[f.len][1]) return false; }
+    return true;
+  }
+  function renderFilters() {
+    const o = filterOptions(), f = ui.f;
+    const sel = (key, label, opts) => `<select data-filter="${key}" aria-label="${esc(label)}" class="${f[key] ? "on" : ""}"><option value="">${esc(label)}</option>${opts.map(([v, l]) => `<option value="${esc(v)}" ${f[key] === v ? "selected" : ""}>${esc(l)}</option>`).join("")}</select>`;
+    const sites = Object.keys(SOURCE_NAMES).filter(k => LIB.some(s => (s.sources || {})[k]));
+    const any = Object.values(f).some(Boolean);
+    const html = `<span class="lbl">Filter</span>` +
+      sel("list", "All my lists", [...LISTS, ["fav", "♥ Favourites"], ["rated", "★ Rated by me"]]) +
+      sel("genre", "Any genre", o.genres.map(([g, n]) => [g, `${g} (${n})`])) +
+      sel("tag", "Any tag", o.tags.map(([g, n]) => [g, `${g} (${n})`])) +
+      sel("status", "Any status", [["ongoing", "Ongoing"], ["finished", "Finished"], ["hiatus", "On hiatus"], ["cancelled", "Cancelled"]]) +
+      sel("rhythm", "Any release pace", [["regular", "On schedule"], ["late", "Running late"], ["stalled", "Possibly on hiatus"]]) +
+      sel("anime", "Anime / novel", [["yes", "Has an anime"], ["now", "Anime airing or announced"], ["no", "No anime"], ["novel", "Has a novel"]]) +
+      sel("len", "Any length", [["a", "Under 50 chapters"], ["b", "50–150"], ["c", "150–300"], ["d", "300+"]]) +
+      sel("site", "Any site", sites.map(k => [k, SOURCE_NAMES[k]])) +
+      (any ? `<button class="link" id="f-clear" style="font-size:13px">Clear filters</button>` : "");
+    if ($("filters2")._h !== html) { $("filters2").innerHTML = html; $("filters2")._h = html; }
+  }
+  document.addEventListener("change", e => {
+    const fsel = e.target.closest("[data-filter]");
+    if (fsel) { ui.f[fsel.dataset.filter] = fsel.value; renderShelf(); }
+  });
+  document.addEventListener("click", e => { if (e.target.closest("#f-clear")) { for (const k in ui.f) ui.f[k] = ""; renderShelf(); } });
+
   function render() {
     $("checked").textContent = REL.checked ? "Checked " + ago(REL.checked) : "";
     renderFeed(); renderShelf();
@@ -574,6 +764,8 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
             ${ratings.map(x => `<span class="pill">★ ${esc(x)}</span>`).join("")}
           </div>
           <div class="pills" style="margin-top:6px">${(s.genres || []).map(g => `<span class="pill">${esc(g)}</span>`).join("")}</div>
+          ${(s.tags || []).length ? `<div class="pills" style="margin-top:6px">${s.tags.slice(0, 8).map(g => `<span class="pill" style="opacity:.8">#${esc(g)}</span>`).join("")}</div>` : ""}
+          ${lengthOf(s) ? `<div class="sub" style="margin-top:8px">${fmtCh(lengthOf(s))} chapters${s.volumes ? ` · ${s.volumes} volumes` : ""}</div>` : ""}
         </div>
       </div>
       <div class="dsec">
@@ -587,6 +779,18 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
           <button class="btn" data-set="${esc(s.id)}">Set</button>
         </div>
       </div>
+      <div class="dsec"><h3>My list</h3>
+        <div class="mylist">${LISTS.map(([k, l]) => `<button class="chip" data-mylist="${k}" data-sid="${esc(s.id)}" aria-pressed="${listOf(s) === k}">${l}</button>`).join("")}
+          <button class="chip" data-fav="${esc(s.id)}" aria-pressed="${!!st.fav[s.id]}">♥ Favourite</button></div>
+        <div class="stars" style="margin-top:10px" role="group" aria-label="My score">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(n => `<button data-star="${n}" data-sid="${esc(s.id)}" class="${(st.score[s.id] || 0) >= n ? "on" : ""}" aria-label="Score ${n} of 10">★</button>`).join("")}
+          <span class="val">${st.score[s.id] ? st.score[s.id] + "/10" : "not rated"}</span>${st.score[s.id] ? ` <button class="link" data-star="0" data-sid="${esc(s.id)}" style="font-size:13px;margin-left:8px">clear</button>` : ""}</div>
+        <label class="field" style="margin-top:10px" for="notes">Notes<textarea class="notes" id="notes" data-notes="${esc(s.id)}" placeholder="Anything to remember: where the story is, why you paused, what a friend said…">${esc(st.notes[s.id] || "")}</textarea></label>
+      </div>
+      <div class="dsec"><h3>Release pace</h3><p class="desc ${["stalled", "late"].includes(rhythmOf(s).state) ? "warnline" : ""}" style="margin:0">${esc(rhythmText(s))}</p></div>
+      ${s.anime || s.novel ? `<div class="dsec"><h3>Other versions</h3><div class="facts">
+        ${s.anime ? `<div><b>Anime</b><span>${esc({ aired: "Aired", airing: "Airing now", announced: "Announced" }[s.anime.status] || s.anime.status)}${s.anime.seasons ? ` · ${s.anime.seasons} season${s.anime.seasons > 1 ? "s" : ""}` : ""}${s.anime.movies ? ` · ${s.anime.movies} film${s.anime.movies > 1 ? "s" : ""}` : ""}${s.anime.episodes ? ` · ${s.anime.episodes} episodes` : ""}${s.anime.year ? ` · latest ${s.anime.year}` : ""}${s.anime.url ? ` · <a href="${esc(s.anime.url)}" target="_blank" rel="noopener">AniList ↗</a>` : ""}</span></div>` : ""}
+        ${s.novel ? `<div><b>Novel</b><span>${esc(s.novel.status ? s.novel.status.replace(/_/g, " ") : "exists")}${s.novel.url ? ` · <a href="${esc(s.novel.url)}" target="_blank" rel="noopener">AniList ↗</a>` : ""}</span></div>` : ""}
+      </div></div>` : ""}
       ${r.latest != null ? `<div class="dsec"><h3>Latest release</h3>
         <div class="hist">${(r.history && r.history.length ? r.history : [r]).slice(0, 8).map(h => `<div><span>Ch. ${esc(h.chapter ?? fmtCh(h.latest))}${h.group ? " · " + esc(h.group) : ""}</span><span>${esc(ago(h.date))}${h.url ? ` · <a href="${esc(h.url)}" target="_blank" rel="noopener">${h.exact ? "read" : "group site"} ↗</a>` : ""}</span></div>`).join("")}</div></div>` : ""}
       <div class="dsec"><h3>Your sites</h3><div class="srcs">${srcs.join("") || `<p class="sub">No saved link.</p>`}${extra.join("")}</div></div>
@@ -617,16 +821,74 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     else if (t.dataset.tab) { ui.tab = t.dataset.tab; renderShelf(); }
     else if (t.dataset.kind !== undefined) { ui.kind = t.dataset.kind; render(); }
   });
+  const ALSTATUS = { reading: "CURRENT", plan: "PLANNING", hold: "PAUSED", completed: "COMPLETED", dropped: "DROPPED" };
+  document.addEventListener("click", e => {
+    const ml = e.target.closest("[data-mylist]"), fv = e.target.closest("[data-fav]"), sr = e.target.closest("[data-star]");
+    const s = (ml || fv || sr) && LIB.find(x => x.id === (ml || sr ? (ml || sr).dataset.sid : fv.dataset.fav)); if (!s) return;
+    if (ml) { st.lists[s.id] = ml.dataset.mylist; toast(`${s.title.slice(0, 40)} → ${LIST_NAME[ml.dataset.mylist]}`); }
+    if (fv) { if (st.fav[s.id]) delete st.fav[s.id]; else st.fav[s.id] = new Date().toISOString(); }
+    if (sr) { const n = +sr.dataset.star; if (n) st.score[s.id] = n; else delete st.score[s.id]; }
+    save(); if (AL.token && s.al_id && (ml || sr)) alSave(s.al_id, Math.floor(progressOf(s)), s).catch(() => {});
+    render();
+  });
+  document.addEventListener("input", e => {
+    const n = e.target.closest("[data-notes]"); if (!n) return;
+    const v = n.value.trim(); if (v) st.notes[n.dataset.notes] = v.slice(0, 4000); else delete st.notes[n.dataset.notes];
+    clearTimeout(n._t); n._t = setTimeout(save, 400);
+  });
   $("scrim").addEventListener("click", closeDrawer);
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); } });
   $("q").addEventListener("input", e => { ui.q = e.target.value; render(); });
   $("sort").addEventListener("change", e => { ui.sort = e.target.value; renderShelf(); });
   $("feed-more").addEventListener("click", () => { ui.feedLimit = 1e9; renderFeed(); });
 
+  // ---------- reading stats
+  function renderStats() {
+    const live = LIB.filter(s => !st.hidden[s.id]);
+    const days = Object.keys(st.log).sort();
+    const dayTotal = d => Object.values(st.log[d] || {}).reduce((a, b) => a + b, 0);
+    const total = live.reduce((a, s) => a + Math.max(0, progressOf(s)), 0);
+    const backlog = live.filter(s => ["reading", "hold"].includes(listOf(s))).reduce((a, s) => a + behindOf(s), 0);
+    const byList = Object.fromEntries(LISTS.map(([k]) => [k, 0])); for (const s of live) byList[listOf(s)]++;
+    const scores = Object.entries(st.score).filter(([id]) => live.some(s => s.id === id)).map(([, v]) => v);
+    let streak = 0; for (let d = new Date(); ; d = new Date(d - DAY)) { if (dayTotal(dayKey(d)) > 0) streak++; else if (dayKey(d) !== dayKey()) break; if (streak > 3650) break; }
+    const week = d => { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+    const weeks = []; for (let i = 11; i >= 0; i--) { const x = new Date(Date.now() - i * 7 * DAY); weeks.push(week(dayKey(x))); }
+    const wsum = Object.fromEntries(weeks.map(w => [w, 0])); for (const d of days) { const w = week(d); if (w in wsum) wsum[w] += dayTotal(d); }
+    const months = []; for (let i = 11; i >= 0; i--) { const x = new Date(); x.setUTCDate(1); x.setUTCMonth(x.getUTCMonth() - i); months.push(x.toISOString().slice(0, 7)); }
+    const msum = Object.fromEntries(months.map(m => [m, 0])); for (const d of days) if (d.slice(0, 7) in msum) msum[d.slice(0, 7)] += dayTotal(d);
+    const bars = (obj, fmt) => { const mx = Math.max(1, ...Object.values(obj)); return `<div class="bars">${Object.entries(obj).map(([k, v]) => `<div title="${esc(fmt(k))}: ${fmtCh(v)} chapters"><i style="height:${Math.round(v / mx * 100)}%"></i><small>${esc(fmt(k))}</small></div>`).join("")}</div>`; };
+    const hbars = (pairs, unit) => { const mx = Math.max(1, ...pairs.map(x => x[1])); return `<div class="hbars">${pairs.map(([k, v]) => `<div><span>${esc(k)}</span><i style="width:${Math.round(v / mx * 100)}%"></i><em>${esc(Math.round(v).toLocaleString())}${unit || ""}</em></div>`).join("")}</div>`; };
+    // what you read: genres and types weighted by chapters read
+    const gw = new Map(), kw = new Map();
+    for (const s of live) { const p = Math.max(0, progressOf(s)); if (!p) continue; for (const g of s.genres || []) gw.set(g, (gw.get(g) || 0) + p); const k = s.kind || "other"; kw.set(k, (kw.get(k) || 0) + p); }
+    const monthNow = dayKey().slice(0, 7), perSeries = new Map();
+    for (const d of days) if (d.startsWith(monthNow)) for (const [id, n] of Object.entries(st.log[d])) perSeries.set(id, (perSeries.get(id) || 0) + n);
+    const topMonth = [...perSeries].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([id, n]) => [(LIB.find(s => s.id === id) || { title: id }).title, n]);
+    const kpi = (v, l) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+    $("stats-out").innerHTML = `
+      <div class="kpis">
+        ${kpi(live.length, "series tracked")}${kpi(byList.reading, "reading")}${kpi(byList.completed, "completed")}
+        ${kpi(Math.round(total).toLocaleString(), "chapters read in total")}${kpi(Math.round(backlog).toLocaleString(), "unread chapters in Reading + On hold")}
+        ${kpi(fmtCh(dayTotal(dayKey())), "chapters today")}${kpi(streak + (streak === 1 ? " day" : " days"), "reading streak")}
+        ${kpi(scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : "–", `average of your ${scores.length} scores`)}
+      </div>
+      <div class="stats">
+        <div class="panel"><h3 style="margin:0 0 4px">Chapters per week</h3><p class="sub" style="margin:0">Last 12 weeks</p>${bars(wsum, k => +k.slice(8) + "/" + +k.slice(5, 7))}</div>
+        <div class="panel"><h3 style="margin:0 0 4px">Chapters per month</h3><p class="sub" style="margin:0">Last 12 months</p>${bars(msum, k => new Date(k + "-15").toLocaleDateString(undefined, { month: "short" }))}</div>
+        <div class="panel"><h3 style="margin:0 0 10px">My lists</h3>${hbars(LISTS.map(([k, l]) => [l, byList[k]]), "")}<p class="sub" style="margin:10px 0 0">${Object.keys(st.fav).length} favourites · ${scores.length} rated</p></div>
+        <div class="panel"><h3 style="margin:0 0 10px">What you read most</h3><p class="sub" style="margin:0 0 8px">Genres, weighted by chapters read</p>${hbars([...gw].sort((a, b) => b[1] - a[1]).slice(0, 10), " ch")}</div>
+        <div class="panel"><h3 style="margin:0 0 10px">Manga, manhwa, manhua</h3>${hbars([...kw].sort((a, b) => b[1] - a[1]), " ch")}</div>
+        <div class="panel"><h3 style="margin:0 0 10px">Most read this month</h3>${topMonth.length ? hbars(topMonth, " ch") : `<p class="sub" style="margin:0">Nothing logged yet this month.</p>`}</div>
+      </div>
+      <p class="sub" style="margin-top:14px">Chapters count from the day you mark them here (Read, +1, Caught up, Set). ${days.length ? `History starts ${esc(days[0])}.` : "Nothing logged yet."} Totals use your current progress in every series. Saved in this browser; “Copy progress” in Settings takes it to another device.</p>`;
+  }
+
   // settings
   let view = "home";
   function showView(v) {
     view = v;
+    $("sec-stats").hidden = v !== "stats"; if (v === "stats") renderStats();
     $("sec-settings").hidden = v !== "settings"; $("sec-find").hidden = v !== "find";
     $("sec-new").hidden = v !== "home"; $("sec-shelf").hidden = v !== "home";
     if (v === "settings") renderSettings();
@@ -635,6 +897,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   }
   $("open-settings").addEventListener("click", () => showView(view === "settings" ? "home" : "settings"));
   $("open-find").addEventListener("click", () => showView(view === "find" ? "home" : "find"));
+  $("open-stats").addEventListener("click", () => showView(view === "stats" ? "home" : "stats"));
   $("close-settings").addEventListener("click", () => showView("home"));
   document.addEventListener("click", e => { const v = e.target.closest("[data-view]"); if (v) showView(v.dataset.view); });
   function renderSettings() {
@@ -659,12 +922,15 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     st.theme = cur === "light" ? "dark" : "light"; document.documentElement.dataset.theme = st.theme; save();
   });
   $("export").addEventListener("click", async () => {
-    const txt = JSON.stringify({ progress: st.progress, hidden: st.hidden, pref: st.pref });
+    const txt = JSON.stringify({ progress: st.progress, hidden: st.hidden, pref: st.pref, lists: st.lists, score: st.score, fav: st.fav, notes: st.notes, readAt: st.readAt, log: st.log });
     try { await navigator.clipboard.writeText(txt); toast("Progress copied — paste it on the other device"); } catch (e) { prompt("Copy this:", txt); }
   });
   $("import").addEventListener("click", async () => {
     let txt = ""; try { txt = await navigator.clipboard.readText(); } catch (e) { txt = prompt("Paste your progress here:") || ""; }
-    try { const d = JSON.parse(txt); Object.assign(st.progress, d.progress || {}); Object.assign(st.hidden, d.hidden || {}); if (d.pref) st.pref = d.pref; save(); render(); toast("Progress imported"); }
+    try { const d = JSON.parse(txt); Object.assign(st.progress, d.progress || {}); Object.assign(st.hidden, d.hidden || {}); if (d.pref) st.pref = d.pref;
+      for (const k of ["lists", "score", "fav", "notes", "readAt"]) Object.assign(st[k], d[k] || {});
+      for (const [day, m] of Object.entries(d.log || {})) { const cur = st.log[day] || (st.log[day] = {}); for (const [id, n] of Object.entries(m)) cur[id] = Math.max(cur[id] || 0, n); }
+      save(); render(); toast("Progress imported"); }
     catch (e) { toast("That didn't look like copied progress"); }
   });
 
@@ -682,8 +948,11 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     AL.progress = {};
     for (const l of d.MediaListCollection.lists) for (const e of l.entries) AL.progress[e.mediaId] = e.progress;
   }
-  function alSave(mediaId, progress) {
-    return alQuery("mutation($m:Int,$p:Int){ SaveMediaListEntry(mediaId:$m, progress:$p, status:CURRENT){ id } }", { m: mediaId, p: progress }).then(() => { AL.progress[mediaId] = progress; });
+  function alSave(mediaId, progress, s) {
+    s = s || LIB.find(x => x.al_id === mediaId);
+    const status = s ? ALSTATUS[listOf(s)] || "CURRENT" : "CURRENT", score = s && st.score[s.id] ? st.score[s.id] * 10 : null;
+    return alQuery("mutation($m:Int,$p:Int,$s:MediaListStatus,$r:Int){ SaveMediaListEntry(mediaId:$m, progress:$p, status:$s, scoreRaw:$r){ id } }", { m: mediaId, p: progress, s: status, r: score })
+      .then(() => { AL.progress[mediaId] = progress; });
   }
   $("al-connect").addEventListener("click", async () => {
     if (!AL.user) { location.href = `https://anilist.co/api/v2/oauth/authorize?client_id=${encodeURIComponent(CFG.ANILIST_CLIENT_ID)}&response_type=token`; return; }
@@ -712,7 +981,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
 
 
   // ---------- sync from reading sites (bookmarklet → #sync=…)
-  const SYNC_SITES = { mangadex: "MangaDex", mgeko: "mgeko", weebcentral: "Weeb Central" };
+  const SYNC_SITES = { comix: "Comix", mangadex: "MangaDex", weebcentral: "Weeb Central", mgeko: "mgeko", mangakakalot: "Mangakakalot", comick: "Comick" };
   let BM_CODE = null;
   function loadBookmarklet() {
     if (BM_CODE) return;
@@ -728,19 +997,21 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   });
   const normT = t => String(t || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
   function syncIndex() {
-    const idx = { md: new Map(), mg: [], wc: new Map(), title: new Map() };
+    const idx = { md: new Map(), mg: [], wc: new Map(), title: new Map(), slug: { comix: new Map(), mangakakalot: new Map(), comick: new Map() } };
     for (const s of LIB) {
       if (s.md_id) idx.md.set(s.md_id, s);
+      for (const site of ["comix", "mangakakalot", "comick"]) { const u = ((s.sources || {})[site] || {}).url || ""; const m = u.match(/\/(?:title|manga|comic)\/([^/?#]+)/); if (m) idx.slug[site].set(m[1], s); }
       const mg = ((s.sources.mgeko || {}).url || "").match(/\/manga\/([^/]+)/); if (mg) idx.mg.push([mg[1], s]);
       const wc = ((s.sources.weebcentral || {}).url || "").match(/series\/([A-Z0-9]+)/); if (wc) idx.wc.set(wc[1], s);
       for (const tt of [s.title, s.orig, ...(s.alt || [])]) { const n = normT(tt); if (n.length >= 4 && !idx.title.has(n)) idx.title.set(n, s); }
     }
     return idx;
   }
-  function matchItem(idx, site, key, title) {
+  function matchItem(idx, site, key, title, extra) {
     let s = null;
     if (site === "mangadex") s = idx.md.get(key);
     else if (site === "weebcentral") s = idx.wc.get(key);
+    else if (idx.slug[site]) s = idx.slug[site].get(key) || (extra && extra.md ? idx.md.get(extra.md) : null);
     else if (site === "mgeko") {
       const hit = idx.mg.find(([k]) => k === key) || idx.mg.find(([k]) => (key.length >= 20 && k.startsWith(key)) || (k.length >= 20 && key.startsWith(k)));
       s = hit ? hit[1] : null;
@@ -764,8 +1035,10 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     const idx = syncIndex(), fwd = [], missing = [], seen = new Set();
     let same = 0, unknown = 0;
     for (const it of p.items) {
-      const [key, v, title, status] = it;
-      const s = matchItem(idx, p.site, String(key), title);
+      const [key, v, title, status, extra] = it;
+      const s = matchItem(idx, p.site, String(key), title, extra);
+      if (s && extra && extra.latest != null) { const m = st.srcLatest[s.id] || (st.srcLatest[s.id] = {}); m[p.site] = extra.latest; }
+      if (s && status && !st.lists[s.id] && SHELF[status] && SHELF[status] !== "reading") st.lists[s.id] = SHELF[status];
       if (!s) { if (!["dropped", "completed"].includes(status)) missing.push({ title: title || String(key), v }); continue; }
       if (seen.has(s.id) || st.hidden[s.id]) continue;
       seen.add(s.id);
@@ -1085,7 +1358,48 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
         spec.groups.length > 1 && full.length < 6 && libList.length ? "Few series in your library hit every pick, so partial matches are included." : "");
     } catch (e) { $("f-out").dataset.busy = "0"; $("f-out").innerHTML = `<p class="fstatus">Couldn't reach AniList (${esc(e.message)}). Try again in a minute.</p>`; }
   }
-  function rerunFind() { if (FIND.mode === "feel") runFeel(); else if (FIND.seed) runLike(FIND.seed); }
+  // "For you": a taste profile from what you rate highly, favourite, or have read most of
+  function tasteSeeds() {
+    return LIB.filter(s => !st.hidden[s.id] && s.al_id).map(s => {
+      const sc = st.score[s.id], p = Math.max(0, progressOf(s)), l = listOf(s);
+      let w = (sc ? (sc - 5.5) * 2 : 0) + (st.fav[s.id] ? 6 : 0) + Math.min(p, 200) / 50 + (l === "completed" && p > 10 ? 1.5 : 0);
+      if (l === "dropped") w = Math.min(w, -1);
+      return { s, w };
+    }).filter(x => x.w > 0.5).sort((a, b) => b.w - a.w).slice(0, 60);
+  }
+  async function runYou() {
+    const run = ++FIND.run;
+    $("f-out").dataset.busy = "1"; fstatus("Working out your taste…");
+    try {
+      await loadLibTags();
+      if (run !== FIND.run) return;
+      const seeds = tasteSeeds();
+      if (seeds.length < 3) { $("f-out").dataset.busy = "0"; $("f-out").innerHTML = `<p class="fstatus">Not enough to go on yet. Rate a few series or mark favourites in their panel, or read a bit more, then try again.</p>`; return; }
+      const g = new Map(), t = new Map();
+      for (const { s, w } of seeds) { const pr = profileOf(s); for (const x of pr.g) g.set(x, (g.get(x) || 0) + w); for (const [n, r] of pr.t) t.set(n, (t.get(n) || 0) + w * r / 100); }
+      const maxT = Math.max(1, ...t.values());
+      const prof = { g: new Set([...g].sort((a, b) => b[1] - a[1]).slice(0, 5).map(x => x[0])), t: new Map([...t].sort((a, b) => b[1] - a[1]).slice(0, 15).map(([n, v]) => [n, Math.round(100 * v / maxT)])) };
+      const mine = libByAl();
+      const libList = LIB.filter(s => !st.hidden[s.id] && kindOkLib(s) && (listOf(s) === "plan" || progressOf(s) <= 0) && listOf(s) !== "dropped")
+        .map(s => { const r = simLike(prof, profileOf(s)); return { s, sc: r.s, why: r.why }; }).filter(x => x.sc >= 0.25).sort((a, b) => b.sc - a.sc).slice(0, 24);
+      fstatus("Asking AniList for series like your favourites…");
+      const top = seeds.slice(0, 6);
+      const recs = await Promise.all(top.map(x => alPub(`query($id:Int){Media(id:$id){id recommendations(sort:RATING_DESC,perPage:15){nodes{rating mediaRecommendation{${MF} isAdult}}}}}`, { id: x.s.al_id }).catch(() => null)));
+      const tt = [...prof.t.keys()].slice(0, 3);
+      const pairs = tt.length > 1 ? tt.slice(1).map(x => [tt[0], x]) : tt.length ? [[tt[0]]] : [];
+      const pages = await Promise.all(pairs.map(tp => alPub(`query($t:[String],$c:CountryCode){Page(perPage:30){media(type:MANGA,format_in:[MANGA,ONE_SHOT],isAdult:false,tag_in:$t,countryOfOrigin:$c,minimumTagRank:55,sort:[SCORE_DESC]){${MF}}}}`, { t: tp, c: KIND_TO_C[FIND.kind] || null }).catch(() => null)));
+      if (run !== FIND.run) return;
+      const found = new Map();
+      recs.forEach((d, i) => { for (const n of ((d && d.Media.recommendations.nodes) || [])) { const m = n.mediaRecommendation; if (!m || m.isAdult || n.rating <= 0 || mine.has(m.id) || !kindOkMedia(m)) continue;
+        const cur = found.get(m.id) || { m, sc: 0, why: [], from: [] }; cur.sc += 1 + n.rating / 200; cur.from.push(top[i].s.title); found.set(m.id, cur); } });
+      for (const pg of pages) for (const m of ((pg && pg.Page.media) || [])) { if (mine.has(m.id) || !kindOkMedia(m)) continue; const cur = found.get(m.id) || { m, sc: 0, why: [], from: [] }; found.set(m.id, cur); }
+      const newList = [...found.values()].map(x => { const r = simLike(prof, profileOfMedia(x.m)); x.sc += r.s * 2 + (x.m.averageScore || 60) / 200; x.why = x.from.length ? ["because you liked " + x.from.slice(0, 2).join(" & ")] : r.why; return x; })
+        .sort((a, b) => b.sc - a.sc).slice(0, 30);
+      renderFindResults({ lib: "already saved but not started, closest to your taste", new: "picks from AniList readers and your top tags" }, libList, newList,
+        `Your taste right now: ${[...prof.g, ...[...prof.t.keys()].slice(0, 6)].map(esc).join(", ")}.`);
+    } catch (e) { $("f-out").dataset.busy = "0"; $("f-out").innerHTML = `<p class="fstatus">Couldn't reach AniList (${esc(e.message)}). Try again in a minute.</p>`; }
+  }
+  function rerunFind() { if (FIND.mode === "feel") runFeel(); else if (FIND.mode === "you") runYou(); else if (FIND.seed) runLike(FIND.seed); }
   function openNew(id) {
     const m = FIND.media.get(+id); if (!m) return;
     openId = null;
@@ -1121,7 +1435,8 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     if (fm) {
       FIND.mode = fm.dataset.fmode;
       document.querySelectorAll("[data-fmode]").forEach(b => b.setAttribute("aria-pressed", b === fm));
-      $("f-like-box").hidden = FIND.mode !== "like"; $("f-feel-box").hidden = FIND.mode !== "feel";
+      $("f-like-box").hidden = FIND.mode !== "like"; $("f-feel-box").hidden = FIND.mode !== "feel"; $("f-you-box").hidden = FIND.mode !== "you";
+      if (FIND.mode === "you") { runYou(); return; }
       $("f-out").dataset.busy = "0";
       $("f-out").innerHTML = `<p class="fstatus">${FIND.mode === "like" ? "Search for a series you liked." : "Pick a mood, or describe what you're in the mood for."}</p>`;
       if (FIND.mode === "feel" && (FIND.moods.size || $("f-feel").value.trim())) runFeel();

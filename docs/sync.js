@@ -1,5 +1,5 @@
 /* Next Chapter — "Sync from this site" bookmarklet.
-   Runs on MangaDex, mgeko or Weeb Central while you're logged in, reads how far you've got in every
+   Runs on Comix, MangaDex, Weeb Central, mgeko, Mangakakalot or Comick while you're logged in, reads how far you've got in every
    series you follow there, then gives you a button that opens the tracker with the results.
    Nothing is sent anywhere else: the data travels in the tracker link itself (#sync=…).
    No innerHTML on purpose — MangaDex enforces Trusted Types. */
@@ -55,7 +55,7 @@
       const RATINGS = "contentRating[]=safe&contentRating[]=suggestive&contentRating[]=erotica&contentRating[]=pornographic";
       const api = async p => {
         for (let t = 0; t < 4; t++) {
-          const r = await fetch("https://api.mangadex.org" + p, { headers: H });
+          const r = await fetch("https://api.mangadex.org" + p, { headers: H, credentials: "include" });   // MangaDex's bot check needs its cookie
           if (r.status === 401) throw new Error("Your MangaDex login needs refreshing — reload this page and click the bookmark again.");
           if (r.status === 429) { await sleep(2000 * (t + 1)); continue; }
           return r.json();
@@ -90,6 +90,59 @@
         const v = ns.length ? Math.max(...ns) : rs.length;
         return [id, v, titles[id] || "", statuses[id]];
       });
+    }
+
+    else if (host === "comix.to" || host === "comix.ws") {
+      site = "comix"; label = "Comix";
+      say("Reading your Comix library…");
+      const H = { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" };
+      const SH = { 1: "reading", 2: "completed", 3: "on_hold", 4: "dropped", 5: "plan_to_read" };
+      for (let p = 1; p <= 100 && !stopped; p++) {
+        const j = await fetch(`/api/v1/user/following-titles?page=${p}&limit=30`, { credentials: "include", headers: H }).then(r => r.json());
+        if (!j.result) throw new Error("Log in to Comix first, then click the bookmark again.");
+        for (const it of j.result.items) {
+          const bm = it.bookmarkPivot || {}, md = ((it.links || {}).md || "").split("/title/")[1] || null;
+          items.push([String(it.url || "").replace(/^\/title\//, ""), bm.userChapter ? +bm.userChapter : 0, it.title, SH[bm.folderId] || "reading", { md, latest: it.latestChapter }]);
+        }
+        say(`Reading your Comix library… ${items.length}`); progress(p, j.result.meta.lastPage || p);
+        if (!j.result.meta.hasNext) break;
+      }
+      if (!items.length) throw new Error("No followed titles found on Comix.");
+    }
+
+    else if (host.includes("mangakakalot")) {
+      site = "mangakakalot"; label = "Mangakakalot";
+      say("Reading your Mangakakalot bookmarks…");
+      const seen = new Set();
+      for (let p = 1; p <= 100 && !stopped; p++) {
+        const d = parse(await fetch("/bookmark?page=" + p, { credentials: "include" }).then(r => r.text()));
+        let added = 0;
+        d.querySelectorAll(".user-bookmark-item").forEach(it => {
+          const a = it.querySelector(".bm-title a"); if (!a) return;
+          const slug = ((a.getAttribute("href") || "").match(/\/manga\/([^/?#]+)/) || [])[1]; if (!slug || seen.has(slug)) return;
+          seen.add(slug); added++;
+          const sp = [...it.querySelectorAll(".user-bookmark-item-right > span")].filter(x => !x.classList.contains("bm-title") && !x.classList.contains("chapter-datecreate"));
+          items.push([slug, num(sp[0] && sp[0].textContent), a.textContent.trim(), null, { latest: num(sp[1] && sp[1].textContent) }]);
+        });
+        if (!added) break;
+        say(`Reading your Mangakakalot bookmarks… ${items.length}`);
+      }
+      if (!items.length) throw new Error("No bookmarks found — are you logged in to Mangakakalot?");
+    }
+
+    else if (host === "comick.dev" || host.endsWith(".comick.dev")) {
+      site = "comick"; label = "Comick";
+      say("Reading your Comick list…");
+      const who = await fetch("https://api.comick.dev/v2.0/sessions/whoami", { credentials: "include" }).then(r => r.json()).catch(() => null);
+      const uid = who && who.identity && who.identity.id;
+      if (!uid) throw new Error("Log in to Comick first, then click the bookmark again.");
+      const F = await fetch(`https://api.comick.dev/user/${uid}/follows`, { credentials: "include" }).then(r => r.json());
+      for (const f of F || []) {
+        const c = f.md_comics || {};
+        const en = (c.md_titles || []).find(t => t.lang === "en");
+        items.push([c.slug, num(f.chap), (en && en.title) || c.title, f.type === 5 ? "plan_to_read" : "reading", { latest: c.last_chapter }]);
+      }
+      if (!items.length) throw new Error("Your Comick list is empty.");
     }
 
     else if (host.includes("mgeko")) {
@@ -149,7 +202,7 @@
     }
 
     else {
-      say("Open MangaDex, mgeko or Weeb Central (logged in), then click this bookmark there.");
+      say("Open Comix, MangaDex, Weeb Central, mgeko, Mangakakalot or Comick (logged in), then click this bookmark there.");
       progress(0, 1);
       return;
     }

@@ -197,20 +197,35 @@ def mu_search(title):
 def al_media(ids):
     out = {}
     ids = [int(i) for i in ids if str(i).isdigit()]
-    for i in range(0, len(ids), 40):
-        chunk = ids[i:i + 40]
-        q = "query {" + " ".join(f'm{x}: Media(id: {x}, type: MANGA) {{ id averageScore status chapters countryOfOrigin siteUrl title {{ english romaji }} }}' for x in chunk) + "}"
-        throttle("al", 1.5)
-        try:
-            r = S.post(AL, json={"query": q}, timeout=40)
-            data = (r.json() or {}).get("data") or {}
-        except Exception:
-            data = {}
+    for i in range(0, len(ids), 15):
+        chunk = ids[i:i + 15]
+        q = "query {" + " ".join(f'm{x}: Media(id: {x}, type: MANGA) {{ id averageScore popularity status chapters volumes countryOfOrigin siteUrl genres '
+                                 f'tags {{ name rank isMediaSpoiler }} title {{ english romaji }} '
+                                 f'relations {{ edges {{ relationType node {{ id type format status episodes siteUrl startDate {{ year }} title {{ english romaji }} }} }} }} }}' for x in chunk) + "}"
+        data = {}
+        for attempt in range(4):
+            throttle("al", 2.0)
+            try:
+                r = S.post(AL, json={"query": q}, timeout=40)
+                if r.status_code == 429:
+                    time.sleep(30 * (attempt + 1)); continue
+                data = (r.json() or {}).get("data") or {}
+            except Exception:
+                data = {}
+            break
         for v in data.values():
             if v:
                 out[v["id"]] = {"al_id": v["id"], "al_score": v.get("averageScore"), "al_status": v.get("status"),
-                                "al_chapters": v.get("chapters"), "al_url": v.get("siteUrl"), "country": v.get("countryOfOrigin"),
-                                "al_title_en": (v.get("title") or {}).get("english")}
+                                "al_chapters": v.get("chapters"), "al_volumes": v.get("volumes"), "al_url": v.get("siteUrl"),
+                                "country": v.get("countryOfOrigin"), "al_popularity": v.get("popularity"),
+                                "al_title_en": (v.get("title") or {}).get("english"), "al_genres": v.get("genres") or [],
+                                "al_tags": [t["name"] for t in (v.get("tags") or []) if (t.get("rank") or 0) >= 60 and not t.get("isMediaSpoiler")][:12],
+                                "al_relations": [{"rel": e.get("relationType"), "type": (e.get("node") or {}).get("type"), "format": (e.get("node") or {}).get("format"),
+                                                  "status": (e.get("node") or {}).get("status"), "episodes": (e.get("node") or {}).get("episodes"),
+                                                  "year": ((e.get("node") or {}).get("startDate") or {}).get("year"), "url": (e.get("node") or {}).get("siteUrl"),
+                                                  "title": ((e.get("node") or {}).get("title") or {}).get("english") or ((e.get("node") or {}).get("title") or {}).get("romaji")}
+                                                 for e in ((v.get("relations") or {}).get("edges") or [])
+                                                 if (e.get("node") or {}).get("type") == "ANIME" or (e.get("node") or {}).get("format") == "NOVEL"]}
     return out
 
 
@@ -326,7 +341,82 @@ def main():
         attach(t, "mgeko", {"url": f"https://www.mgeko.cc/manga/{g['slug']}/", "latest": g["latest"], "last_read": g.get("last_read")})
     print("mgeko done")
 
-    # 4) enrich: MangaDex stats + latest English chapter, MangaUpdates, AniList
+    # 4) comix (gives MangaDex / MangaUpdates / AniList ids directly), mangakakalot, comick
+    def by_hint(h):
+        """'md-1234abcd' / 'mu-123' ids from the previous library (lists read in the browser were matched against it)."""
+        if not h:
+            return None
+        if h.startswith("md-"):
+            return next((k for k in lib if k.startswith("md:" + h[3:])), None)
+        if h.startswith("mu-"):
+            k = "mu:" + h[3:]
+            return k if k in lib else next((k2 for k2, e in lib.items() if str(e.get("mu_id")) == h[3:]), None)
+        return None
+
+    def hint_links(k, mu=None, al=None):
+        links = lib[k].setdefault("links", {})
+        if mu and not links.get("mu"):
+            links["mu"] = mu
+        if al and not str(links.get("al", "")).isdigit():
+            links["al"] = str(al)
+
+    cx = src.get("comix", [])
+    missing = [x["md_id"] for x in cx if x.get("md_id") and "md:" + x["md_id"] not in lib]
+    for mid, e in md_by_ids(missing).items():
+        e["sources"] = {}
+        lib["md:" + mid] = e
+        index("md:" + mid)
+    for x in cx:
+        payload = {"url": f"https://comix.to/title/{x['slug']}", "latest": x.get("latest"), "last_read": x.get("last_read"), "shelf": x.get("shelf")}
+        k = "md:" + x["md_id"] if x.get("md_id") and "md:" + x["md_id"] in lib else None
+        if k:
+            lib[k]["sources"]["comix"] = payload
+        else:
+            attach(x["title"], "comix", payload)
+            k = lookup(x["title"])
+        if k:
+            hint_links(k, x.get("mu"), x.get("al"))
+    print("comix done")
+
+    for x in src.get("mangakakalot", []):
+        slug = x.get("slug")
+        payload = {"url": f"https://www.mangakakalot.gg/manga/{slug}" if slug else None, "last_read": x.get("last_read")}
+        k = by_hint(x.get("lib"))
+        if k:
+            if slug:
+                lib[k]["sources"]["mangakakalot"] = payload
+            continue
+        if slug:
+            attach(x.get("title") or slug_title(slug), "mangakakalot", payload)
+    print("mangakakalot done")
+
+    for x in src.get("comick", []):
+        payload = {"url": f"https://comick.dev/comic/{x['slug']}", "shelf": x.get("shelf")}
+        k = by_hint(x.get("lib"))
+        if k:
+            lib[k]["sources"]["comick"] = payload
+            continue
+        title = x.get("title") or slug_title(x["slug"])
+        k0 = lookup(title) or (lookup(x["alt"]) if x.get("alt") else None)
+        if k0:
+            lib[k0]["sources"]["comick"] = payload
+        else:
+            attach(x.get("alt") or title, "comick", payload)
+    print("comick done")
+
+    # 5) enrich: MangaDex stats + latest English chapter, MangaUpdates, AniList
+    prev = {}
+    if OUT.exists():
+        for e in json.loads(OUT.read_text(encoding="utf-8")).get("series", []):
+            for kk in ([e.get("md_id")] if e.get("md_id") else []) + [norm(e.get("title"))]:
+                if kk:
+                    prev.setdefault(kk, e)
+    for e in lib.values():
+        old = prev.get(e.get("md_id")) or prev.get(norm(e.get("title")))
+        if old:
+            for f in ("mu_id", "al_id"):
+                if not e.get(f) and old.get(f):
+                    e[f] = old[f]
     mids = [e["md_id"] for e in lib.values() if e.get("md_id")]
     stats = md_stats(mids)
     al_ids = set()
@@ -354,7 +444,7 @@ def main():
         if e.get("al_id") in al:
             e.update(al[e["al_id"]])
 
-    # 5) derived fields: latest known chapter, progress, how far behind
+    # 6) derived fields: latest known chapter, progress, how far behind
     for e in lib.values():
         cands = [chap_num(e.get("mu_latest")), chap_num((e.get("md_latest") or {}).get("chapter")), chap_num(e.get("md_last_chapter"))]
         cands += [chap_num(s.get("latest")) for s in e["sources"].values()]

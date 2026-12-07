@@ -42,6 +42,29 @@ def status(e):
     return "ongoing" if s else ""
 
 
+def adaptations(e):
+    """Anime and light novel versions, from AniList's relations of the manga."""
+    rel = e.get("al_relations") or []
+    anime = [r for r in rel if r.get("type") == "ANIME" and r.get("rel") in ("ADAPTATION", "ALTERNATIVE", "SPIN_OFF", "SOURCE", "PARENT", "SEQUEL", "PREQUEL", "SIDE_STORY", "OTHER")]
+    main_anime = [r for r in anime if r.get("rel") == "ADAPTATION" and r.get("format") in ("TV", "TV_SHORT", "ONA", "MOVIE")] or \
+                 [r for r in anime if r.get("format") in ("TV", "TV_SHORT", "ONA", "MOVIE")]
+    out = {}
+    if main_anime:
+        st = [r.get("status") for r in main_anime]
+        out["anime"] = {
+            "status": "airing" if "RELEASING" in st else "announced" if "NOT_YET_RELEASED" in st else "aired",
+            "seasons": sum(1 for r in main_anime if r.get("format") in ("TV", "TV_SHORT", "ONA")),
+            "movies": sum(1 for r in main_anime if r.get("format") == "MOVIE"),
+            "episodes": sum(r.get("episodes") or 0 for r in main_anime),
+            "year": max((r.get("year") or 0) for r in main_anime) or None,
+            "url": next((r.get("url") for r in sorted(main_anime, key=lambda r: r.get("year") or 0, reverse=True) if r.get("url")), None),
+        }
+    novel = [r for r in rel if r.get("format") == "NOVEL" and r.get("rel") in ("SOURCE", "ADAPTATION", "ALTERNATIVE", "PARENT")]
+    if novel:
+        out["novel"] = {"status": (novel[0].get("status") or "").lower(), "url": novel[0].get("url")}
+    return out
+
+
 def main():
     full = json.loads(FULL.read_text(encoding="utf-8"))["series"]
     extra = json.loads(EXTRA.read_text(encoding="utf-8")) if EXTRA.exists() else {"series": [], "overrides": {}}
@@ -54,19 +77,23 @@ def main():
         seen.add(k)
         e.update(extra.get("overrides", {}).get(k, {}))
         title = e.get("al_title_en") or e.get("en_title") or e.get("title")
-        src = {name: {kk: vv for kk, vv in s.items() if kk in ("url", "last_read")} for name, s in (e.get("sources") or {}).items()}
+        src = {name: {kk: vv for kk, vv in s.items() if kk in ("url", "last_read", "latest", "shelf") and vv not in (None, "")}
+               for name, s in (e.get("sources") or {}).items() if s.get("url")}
         rec = {
             "id": k, "title": title, "orig": e.get("title") if e.get("title") != title else None,
             "alt": [a for a in (e.get("alt") or [])[:8] if a and a.isascii()][:4],
             "cover": e.get("cover") or e.get("mu_cover"), "kind": kind(e), "status": status(e),
             "year": e.get("year") or e.get("mu_year"),
-            "genres": (e.get("mu_genres") or e.get("tags") or [])[:6],
+            "genres": list(dict.fromkeys((e.get("mu_genres") or []) + (e.get("al_genres") or []) or (e.get("tags") or [])))[:8],
+            "tags": list(dict.fromkeys((e.get("al_tags") or []) + [t for t in (e.get("tags") or []) if t not in ("Long Strip", "Full Color", "Web Comic", "Official Colored")]))[:12],
             "desc": (e.get("description") or "")[:400],
             "rating": {"mu": e.get("mu_rating"), "al": e.get("al_score"), "md": round(e["md_rating"], 2) if e.get("md_rating") else None},
             "md_id": e.get("md_id"), "mu_id": e.get("mu_id"), "al_id": e.get("al_id"),
             "links": {"mangadex": f"https://mangadex.org/title/{e['md_id']}" if e.get("md_id") else None,
                       "mangaupdates": e.get("mu_url"), "anilist": e.get("al_url")},
             "sources": src,
+            "chapters": num(e.get("latest")), "volumes": e.get("al_volumes"), "popularity": e.get("al_popularity") or e.get("md_follows"),
+            **adaptations(e),
             "imported_last_read": e.get("last_read"),
             "progress_known": bool(e.get("progress_known")),
             # where progress starts: what MangaDex / mgeko / Weeb Central say you have read; only assume caught up if nothing is known
@@ -81,7 +108,7 @@ def main():
                            "group": mdl.get("group") if exact else None, "url": mdl.get("url") if exact else None,
                            "exact": bool(exact), "history": []}
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    details = {r["id"]: {"desc": r.pop("desc"), "genres": r.pop("genres")} for r in out}   # loaded only when a series is opened
+    details = {r["id"]: {"desc": r.pop("desc"), "genres": r["genres"]} for r in out}   # loaded only when a series is opened
     (OUT.parent / "details.json").write_text(json.dumps(details, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     OUT.write_text(json.dumps({"series": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if REL.exists():   # keep what the release checker already found, only fill gaps
