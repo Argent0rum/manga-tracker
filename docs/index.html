@@ -992,7 +992,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
 
 
   // ---------- sync from reading sites (bookmarklet → #sync=…)
-  const SYNC_SITES = { comix: "Comix", mangadex: "MangaDex", weebcentral: "Weeb Central", mgeko: "mgeko", mangakakalot: "Mangakakalot", comick: "Comick" };
+  const SYNC_SITES = { comix: "Comix", mangadex: "MangaDex", weebcentral: "Weeb Central", mgeko: "mgeko", mangakakalot: "Mangakakalot", comick: "Comick", manhuarmtl: "ManhuaRMTL" };
   let BM_CODE = null;
   function loadBookmarklet() {
     if (BM_CODE) return;
@@ -1008,10 +1008,10 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   });
   const normT = t => String(t || "").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
   function syncIndex() {
-    const idx = { md: new Map(), mg: [], wc: new Map(), title: new Map(), slug: { comix: new Map(), mangakakalot: new Map(), comick: new Map() } };
+    const idx = { md: new Map(), mg: [], wc: new Map(), title: new Map(), slug: { comix: new Map(), mangakakalot: new Map(), comick: new Map(), manhuarmtl: new Map() } };
     for (const s of LIB) {
       if (s.md_id) idx.md.set(s.md_id, s);
-      for (const site of ["comix", "mangakakalot", "comick"]) { const u = ((s.sources || {})[site] || {}).url || ""; const m = u.match(/\/(?:title|manga|comic)\/([^/?#]+)/); if (m) idx.slug[site].set(m[1], s); }
+      for (const site of ["comix", "mangakakalot", "comick", "manhuarmtl"]) { const u = ((s.sources || {})[site] || {}).url || ""; const m = u.match(/\/(?:title|manga|comic)\/([^/?#]+)/); if (m) idx.slug[site].set(m[1], s); }
       const mg = ((s.sources.mgeko || {}).url || "").match(/\/manga\/([^/]+)/); if (mg) idx.mg.push([mg[1], s]);
       const wc = ((s.sources.weebcentral || {}).url || "").match(/series\/([A-Z0-9]+)/); if (wc) idx.wc.set(wc[1], s);
       for (const tt of [s.title, s.orig, ...(s.alt || [])]) { const n = normT(tt); if (n.length >= 4 && !idx.title.has(n)) idx.title.set(n, s); }

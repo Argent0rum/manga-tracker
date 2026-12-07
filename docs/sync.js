@@ -1,5 +1,5 @@
 /* Next Chapter — "Sync from this site" bookmarklet.
-   Runs on Comix, MangaDex, Weeb Central, mgeko, Mangakakalot or Comick while you're logged in, reads how far you've got in every
+   Runs on Comix, MangaDex, Weeb Central, mgeko, Mangakakalot, Comick or ManhuaRMTL while you're logged in, reads how far you've got in every
    series you follow there, then gives you a button that opens the tracker with the results.
    Nothing is sent anywhere else: the data travels in the tracker link itself (#sync=…).
    No innerHTML on purpose — MangaDex enforces Trusted Types. */
@@ -145,6 +145,27 @@
       if (!items.length) throw new Error("Your Comick list is empty.");
     }
 
+    else if (host === "manhuarmtl.com") {
+      site = "manhuarmtl"; label = "ManhuaRMTL";
+      if (!/user-settings/.test(location.pathname) || !/bookmark/.test(location.search)) {
+        location.href = "/user-settings/?tab=bookmark";
+        throw new Error("Opening your bookmarks — when the page has loaded, click the bookmark again.");
+      }
+      say("Reading your ManhuaRMTL bookmarks…");
+      const seen = new Set();
+      for (const a of document.querySelectorAll('a[href*="/manga/"]')) {
+        const m = (a.getAttribute("href") || "").match(/\/manga\/([^/?#]+)\/?$/);
+        const title = a.textContent.replace(/\s+/g, " ").trim();
+        if (!m || !title || /^(reading|read later|on hold|completed|re-reading|dropped|new)( new)?$/i.test(title) || seen.has(m[1])) continue;
+        let box = a; for (let i = 0; i < 6 && box && !/Latest:/i.test(box.textContent); i++) box = box.parentElement;
+        const t = box ? box.textContent.replace(/\s+/g, " ") : "";
+        const rd = (t.match(/Read:\s*Chapter\s*([\d.]+)/i) || [])[1], lt = (t.match(/Latest:\s*Chapter\s*([\d.]+)/i) || [])[1];
+        seen.add(m[1]);
+        items.push([m[1], rd ? +rd : 0, title, null, { latest: lt ? +lt : null }]);
+      }
+      if (!items.length) throw new Error("No bookmarks found on this page — are you logged in to ManhuaRMTL?");
+    }
+
     else if (host.includes("mgeko")) {
       site = "mgeko"; label = "mgeko";
       say("Reading your mgeko bookmarks…");
@@ -202,7 +223,7 @@
     }
 
     else {
-      say("Open Comix, MangaDex, Weeb Central, mgeko, Mangakakalot or Comick (logged in), then click this bookmark there.");
+      say("Open Comix, MangaDex, Weeb Central, mgeko, Mangakakalot, Comick or ManhuaRMTL (logged in), then click this bookmark there.");
       progress(0, 1);
       return;
     }
