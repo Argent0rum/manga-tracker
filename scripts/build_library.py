@@ -194,13 +194,16 @@ def mu_search(title):
 
 
 # ---------------- AniList
+# external links that are not places to read the series
+NOT_READING = {"Twitter", "X", "Instagram", "YouTube", "Facebook", "TikTok", "Official Site", "Wikipedia", "Pixiv", "Fanbox", "Patreon",
+               "Weibo", "Bilibili Space", "Discord", "Reddit", "Threads", "Bluesky", "Amazon", "BookWalker", "Kindle"}
 def al_media(ids):
     out = {}
     ids = [int(i) for i in ids if str(i).isdigit()]
     for i in range(0, len(ids), 15):
         chunk = ids[i:i + 15]
         q = "query {" + " ".join(f'm{x}: Media(id: {x}, type: MANGA) {{ id averageScore popularity status chapters volumes countryOfOrigin siteUrl genres '
-                                 f'tags {{ name rank isMediaSpoiler }} title {{ english romaji }} '
+                                 f'tags {{ name rank isMediaSpoiler }} title {{ english romaji }} externalLinks {{ site url type language isDisabled }} '
                                  f'relations {{ edges {{ relationType node {{ id type format status episodes siteUrl startDate {{ year }} title {{ english romaji }} }} }} }} }}' for x in chunk) + "}"
         data = {}
         for attempt in range(4):
@@ -219,6 +222,8 @@ def al_media(ids):
                                 "al_chapters": v.get("chapters"), "al_volumes": v.get("volumes"), "al_url": v.get("siteUrl"),
                                 "country": v.get("countryOfOrigin"), "al_popularity": v.get("popularity"),
                                 "al_title_en": (v.get("title") or {}).get("english"), "al_genres": v.get("genres") or [],
+                                "al_links": [{"site": l.get("site"), "url": l.get("url"), "lang": l.get("language")} for l in (v.get("externalLinks") or [])
+                                             if l.get("url") and not l.get("isDisabled") and l.get("type") != "SOCIAL" and l.get("site") not in NOT_READING],
                                 "al_tags": [t["name"] for t in (v.get("tags") or []) if (t.get("rank") or 0) >= 60 and not t.get("isMediaSpoiler")][:12],
                                 "al_relations": [{"rel": e.get("relationType"), "type": (e.get("node") or {}).get("type"), "format": (e.get("node") or {}).get("format"),
                                                   "status": (e.get("node") or {}).get("status"), "episodes": (e.get("node") or {}).get("episodes"),
@@ -460,6 +465,17 @@ def main():
         e["progress_known"] = bool(reads)   # MangaDex read markers, mgeko "continue" chapter, Weeb Central last read
         if e["progress_known"] and e["latest"]:
             e["behind"] = round(e["latest"] - (e["last_read"] or 0), 1)
+        # official places to read it (backup if the reading sites get taken down): AniList's links + MangaDex's official English / raw links
+        off, seen = [], set()
+        for l in e.get("al_links") or []:
+            if l["url"] not in seen:
+                seen.add(l["url"]); off.append({"site": l["site"], "url": l["url"], "lang": l.get("lang")})
+        ml = e.get("links") or {}
+        for key, site, lang in (("engtl", "Official English", "English"), ("raw", "Original (raw)", None)):
+            u = ml.get(key)
+            if u and u.startswith("http") and u not in seen:
+                seen.add(u); off.append({"site": site, "url": u, "lang": lang})
+        e["official"] = sorted(off, key=lambda l: (l.get("lang") not in (None, "English"), l.get("lang") != "English"))[:6]
         e.pop("links", None)
 
     OUT.parent.mkdir(exist_ok=True)

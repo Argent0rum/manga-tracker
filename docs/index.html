@@ -406,7 +406,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   const KEY = "nc.v1";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
   const st = Object.assign({ progress: {}, hidden: {}, pref: PREF_DEFAULT.slice(), lastVisit: null, theme: null, pending: {}, lastSync: {},
-    lists: {}, score: {}, fav: {}, notes: {}, readAt: {}, log: {}, srcLatest: {}, prefV: 0 }, load());
+    lists: {}, score: {}, fav: {}, notes: {}, readAt: {}, log: {}, srcLatest: {}, down: {}, prefV: 0 }, load());
   // Dec 2026: new reading-site order (Comix first); sites added later are appended
   if (st.prefV < 2) { st.pref = PREF_DEFAULT.slice(); st.prefV = 2; }
   for (const k of PREF_DEFAULT) if (!st.pref.includes(k)) st.pref.push(k);
@@ -481,8 +481,10 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     return `<span class="ph">${init}</span>${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}`;
   }
   // which of your sites to open: the first in your order, unless another site is known to have a later chapter
+  // a site is skipped when you mark it as down in Settings, or when GitHub's checks find it gone 3 times in a row
+  const siteDown = n => st.down[n] === true || (st.down[n] !== false && !!((REL.sites || {})[n] || {}).down);
   function bestSource(s) {
-    const have = st.pref.filter(n => s.sources && s.sources[n] && s.sources[n].url);
+    const have = st.pref.filter(n => s.sources && s.sources[n] && s.sources[n].url && !siteDown(n));
     if (!have.length) return null;
     const lat = n => num(((st.srcLatest || {})[s.id] || {})[n] ?? s.sources[n].latest);
     const first = have[0], top = Math.max(...have.map(n => lat(n) ?? -1));
@@ -494,6 +496,8 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     if (r.exact && r.url && b > 0 && b <= 1.01) return { url: r.url, label: "Read ch. " + fmtCh(r.latest) };
     const name = bestSource(s);
     if (name) return { url: s.sources[name].url, label: b > 0 ? "Continue on " + SOURCE_NAMES[name] : "Open on " + SOURCE_NAMES[name] };
+    const off = (s.official || [])[0];
+    if (off) return { url: off.url, label: "Read on " + off.site };
     if (r.url) return { url: r.url, label: "Open release" };
     const l = s.links || {};
     return { url: l.mangadex || l.mangaupdates || l.anilist || "#", label: "Open" };
@@ -638,7 +642,9 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     if (f.anime === "now" && !(s.anime && s.anime.status !== "aired")) return false;
     if (f.anime === "no" && s.anime) return false;
     if (f.anime === "novel" && !s.novel) return false;
-    if (f.site && !(s.sources || {})[f.site]) return false;
+    if (f.site === "official") { if (!(s.official || []).length) return false; }
+    else if (f.site === "noofficial") { if ((s.official || []).length) return false; }
+    else if (f.site && !(s.sources || {})[f.site]) return false;
     if (f.len) { const n = lengthOf(s); if (n == null || n < LEN[f.len][0] || n >= LEN[f.len][1]) return false; }
     return true;
   }
@@ -655,7 +661,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       sel("rhythm", "Any release pace", [["regular", "On schedule"], ["late", "Running late"], ["stalled", "Possibly on hiatus"]]) +
       sel("anime", "Anime / novel", [["yes", "Has an anime"], ["now", "Anime airing or announced"], ["no", "No anime"], ["novel", "Has a novel"]]) +
       sel("len", "Any length", [["a", "Under 50 chapters"], ["b", "50–150"], ["c", "150–300"], ["d", "300+"]]) +
-      sel("site", "Any site", sites.map(k => [k, SOURCE_NAMES[k]])) +
+      sel("site", "Any site", sites.map(k => [k, SOURCE_NAMES[k]]).concat([["official", "Has an official link"], ["noofficial", "No official link"]])) +
       (any ? `<button class="link" id="f-clear" style="font-size:13px">Clear filters</button>` : "");
     if ($("filters2")._h !== html) { $("filters2").innerHTML = html; $("filters2")._h = html; }
   }
@@ -750,7 +756,8 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     const s = Object.assign({}, s0, (DETAILS || {})[id] || {});
     const r = rel(s), b = behindOf(s), tgt = readTarget(s), p = progressOf(s);
     const ratings = [s.rating.mu != null ? `MU ${s.rating.mu}` : "", s.rating.al != null ? `AniList ${s.rating.al}%` : "", s.rating.md != null ? `MD ${s.rating.md}` : ""].filter(Boolean);
-    const srcs = Object.entries(s.sources || {}).map(([k, v]) => `<a class="src" href="${esc(v.url)}" target="_blank" rel="noopener"><b>${esc(SOURCE_NAMES[k] || k)}</b><span>${v.last_read ? "read up to " + esc(v.last_read) + " · " : ""}open ↗</span></a>`);
+    const srcs = Object.entries(s.sources || {}).sort((a, b) => st.pref.indexOf(a[0]) - st.pref.indexOf(b[0])).map(([k, v]) => `<a class="src" href="${esc(v.url)}" target="_blank" rel="noopener"${siteDown(k) ? ' style="opacity:.55"' : ""}><b>${esc(SOURCE_NAMES[k] || k)}${siteDown(k) ? " (down)" : ""}</b><span>${v.last_read ? "read up to " + esc(v.last_read) + " · " : ""}${v.latest ? "has " + esc(v.latest) + " · " : ""}open ↗</span></a>`);
+    const offl = (s.official || []).map(l => `<a class="src" href="${esc(l.url)}" target="_blank" rel="noopener"><b>${esc(l.site)}</b><span>official${l.lang ? " · " + esc(l.lang) : ""} ↗</span></a>`);
     const extra = Object.entries(s.links || {}).filter(([k, v]) => v && !(s.sources || {})[k]).map(([k, v]) => `<a class="src" href="${esc(v)}" target="_blank" rel="noopener"><b>${esc({ mangadex: "MangaDex", mangaupdates: "MangaUpdates", anilist: "AniList" }[k] || k)}</b><span>info ↗</span></a>`);
     $("drawer").innerHTML = `
       <button class="ibtn close" data-close aria-label="Close">✕</button>
@@ -794,6 +801,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       ${r.latest != null ? `<div class="dsec"><h3>Latest release</h3>
         <div class="hist">${(r.history && r.history.length ? r.history : [r]).slice(0, 8).map(h => `<div><span>Ch. ${esc(h.chapter ?? fmtCh(h.latest))}${h.group ? " · " + esc(h.group) : ""}</span><span>${esc(ago(h.date))}${h.url ? ` · <a href="${esc(h.url)}" target="_blank" rel="noopener">${h.exact ? "read" : "group site"} ↗</a>` : ""}</span></div>`).join("")}</div></div>` : ""}
       <div class="dsec"><h3>Your sites</h3><div class="srcs">${srcs.join("") || `<p class="sub">No saved link.</p>`}${extra.join("")}</div></div>
+      <div class="dsec"><h3>Official / backup</h3>${offl.length ? `<div class="srcs">${offl.join("")}</div>` : `<p class="sub" style="margin:0">No official link known yet. MangaUpdates (above) lists the publisher.</p>`}</div>
       ${s.desc ? `<div class="dsec"><h3>About</h3><p class="desc">${esc(s.desc)}</p></div>` : ""}
       <div class="dsec"><button class="btn sm" data-hide="${esc(s.id)}">${st.hidden[s.id] ? "Put back in tracker" : "Remove from tracker"}</button></div>`;
   }
@@ -901,7 +909,8 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   $("close-settings").addEventListener("click", () => showView("home"));
   document.addEventListener("click", e => { const v = e.target.closest("[data-view]"); if (v) showView(v.dataset.view); });
   function renderSettings() {
-    $("order").innerHTML = st.pref.map((k, i) => `<div><span>${i + 1}. ${esc(SOURCE_NAMES[k] || k)}</span><span><button class="btn sm" data-up="${i}" ${i ? "" : "disabled"} aria-label="Move up">↑</button> <button class="btn sm" data-down="${i}" ${i < st.pref.length - 1 ? "" : "disabled"} aria-label="Move down">↓</button></span></div>`).join("");
+    $("order").innerHTML = st.pref.map((k, i) => { const auto = ((REL.sites || {})[k] || {}).down; return `<div><span>${i + 1}. ${esc(SOURCE_NAMES[k] || k)}${siteDown(k) ? ` <span class="warnline">· down${st.down[k] ? " (you)" : auto ? " (checks)" : ""}</span>` : ""}</span><span><button class="btn sm" data-sitedown="${k}" title="${siteDown(k) ? "Use this site again" : "Skip this site (e.g. it was taken down)"}">${siteDown(k) ? "Use again" : "Mark down"}</button> <button class="btn sm" data-up="${i}" ${i ? "" : "disabled"} aria-label="Move up">↑</button> <button class="btn sm" data-down="${i}" ${i < st.pref.length - 1 ? "" : "disabled"} aria-label="Move down">↓</button></span></div>`; }).join("") +
+      `<p class="sub" style="margin:10px 0 0">If a site is taken down, Read skips it and uses your next site, or an official one (each series' panel lists its official links). Sites that stop answering are marked down automatically after a few checks.</p>`;
     const can = !!CFG.ANILIST_CLIENT_ID;
     $("al-status").textContent = AL.user ? `Connected as ${AL.user.name}. Progress for series that are on AniList is saved there and syncs to your other devices.`
       : can ? "Connect your AniList account to sync progress between phone and PC." : "AniList isn't set up yet for this site — progress is saved in this browser for now.";
@@ -913,6 +922,8 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     loadBookmarklet();
   }
   $("order").addEventListener("click", e => {
+    const sd = e.target.closest("[data-sitedown]");
+    if (sd) { const k = sd.dataset.sitedown; if (siteDown(k)) st.down[k] = false; else st.down[k] = true; save(); renderSettings(); render(); return; }
     const u = e.target.closest("[data-up]"), d = e.target.closest("[data-down]");
     const i = u ? +u.dataset.up : d ? +d.dataset.down : -1; if (i < 0) return;
     const j = u ? i - 1 : i + 1; [st.pref[i], st.pref[j]] = [st.pref[j], st.pref[i]]; save(); renderSettings(); render();

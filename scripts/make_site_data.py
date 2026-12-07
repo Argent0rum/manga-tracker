@@ -92,6 +92,7 @@ def main():
             "links": {"mangadex": f"https://mangadex.org/title/{e['md_id']}" if e.get("md_id") else None,
                       "mangaupdates": e.get("mu_url"), "anilist": e.get("al_url")},
             "sources": src,
+            "official": [{"site": l["site"], "url": l["url"], **({"lang": l["lang"]} if l.get("lang") else {})} for l in (e.get("official") or [])],
             "chapters": num(e.get("latest")), "volumes": e.get("al_volumes"), "popularity": e.get("al_popularity") or e.get("md_follows"),
             **adaptations(e),
             "imported_last_read": e.get("last_read"),

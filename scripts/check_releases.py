@@ -21,6 +21,8 @@ GROUPS = ROOT / "data" / "groups.json"
 MD = "https://api.mangadex.org"
 MU = "https://api.mangaupdates.com/v1"
 RATINGS = ["safe", "suggestive", "erotica", "pornographic"]
+SITES = {"comix": "https://comix.to/", "mangadex": "https://mangadex.org/", "weebcentral": "https://weebcentral.com/", "mgeko": "https://www.mgeko.cc/",
+         "mangakakalot": "https://www.mangakakalot.gg/", "comick": "https://comick.dev/", "manhuarmtl": "https://manhuarmtl.com/"}
 S = requests.Session()
 S.headers["User-Agent"] = "manga-tracker (github.com/Argent0rum/manga-tracker)"
 
@@ -136,6 +138,20 @@ def main():
                                                                  "exact": True, "via": "mangadex"}):
                 new += 1
         time.sleep(0.3)
+
+    # 3) are the reading sites still up? (a site counts as down after 3 failed checks in a row: no answer, or "gone")
+    sites = rel.setdefault("sites", {})
+    for name, url in SITES.items():
+        ok, code = True, None
+        try:
+            r = S.get(url, timeout=25, allow_redirects=True)
+            code = r.status_code
+            ok = code not in (404, 410, 451) and code < 500
+        except requests.RequestException as ex:
+            ok, code = False, type(ex).__name__
+        cur = sites.setdefault(name, {"fails": 0})
+        cur["fails"] = 0 if ok else cur.get("fails", 0) + 1
+        cur.update({"code": code, "at": iso(now), "down": cur["fails"] >= 3})
 
     rel["checked"] = iso(now)
     REL.write_text(json.dumps(rel, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
