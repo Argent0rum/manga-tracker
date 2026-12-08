@@ -916,7 +916,9 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   document.addEventListener("click", e => { const v = e.target.closest("[data-view]"); if (v) showView(v.dataset.view); });
   function renderSettings() {
     $("order").innerHTML = st.pref.map((k, i) => { const auto = ((REL.sites || {})[k] || {}).down; return `<div><span>${i + 1}. ${esc(SOURCE_NAMES[k] || k)}${siteDown(k) ? ` <span class="warnline">· down${st.down[k] ? " (you)" : auto ? " (checks)" : ""}</span>` : ""}</span><span><button class="btn sm" data-sitedown="${k}" title="${siteDown(k) ? "Use this site again" : "Skip this site (e.g. it was taken down)"}">${siteDown(k) ? "Use again" : "Mark down"}</button> <button class="btn sm" data-up="${i}" ${i ? "" : "disabled"} aria-label="Move up">↑</button> <button class="btn sm" data-down="${i}" ${i < st.pref.length - 1 ? "" : "disabled"} aria-label="Move down">↓</button></span></div>`; }).join("") +
-      `<p class="sub" style="margin:10px 0 0">If a site is taken down, Read skips it and uses your next site, or an official one (each series' panel lists its official links). Sites that stop answering are marked down automatically after a few checks.</p>`;
+      `<p class="sub" style="margin:10px 0 0">If a site is taken down, Read skips it and uses your next site, or an official one (each series' panel lists its official links). Sites that stop answering are marked down automatically after a few checks.</p>` +
+      (() => { const a = (window.LIBSTATUS || {}).anilist; if (!a || !a.total) return "";
+        return `<p class="sub" style="margin:8px 0 0">AniList details (anime, novel, official links, tags): <b>${a.done >= a.total ? "all " + a.total + " series up to date ✓" : a.done + " of " + a.total + " series fetched"}</b>${a.done >= a.total ? "" : " — the rest are fetched a little with every new-chapter check."}</p>`; })();
     const can = !!CFG.ANILIST_CLIENT_ID;
     $("al-status").textContent = AL.user ? `Connected as ${AL.user.name}. Progress for series that are on AniList is saved there and syncs to your other devices.`
       : can ? "Connect your AniList account to sync progress between phone and PC." : "AniList isn't set up yet for this site — progress is saved in this browser for now.";
@@ -1508,7 +1510,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     fetch("data/library.json", { cache: "no-cache" }).then(r => r.json()),
     fetch("data/releases.json", { cache: "no-cache" }).then(r => r.json()).catch(() => ({ series: {} }))
   ]).then(([lib, rel]) => {
-    LIB = lib.series; REL = rel;
+    LIB = lib.series; REL = rel; window.LIBSTATUS = lib.status || {};
     for (const al of Object.keys(st.pending)) if (LIB.some(s => String(s.al_id) === al) || Date.now() - st.pending[al].at > 3 * 864e5) delete st.pending[al];
     for (const id of Object.keys(st.hidden)) if (!LIB.some(s => s.id === id)) delete st.hidden[id];
     save(); render(); alInit(); readSyncHash();

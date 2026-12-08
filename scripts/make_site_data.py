@@ -117,7 +117,9 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     details = {r["id"]: {"desc": r.pop("desc"), "genres": r["genres"]} for r in out}   # loaded only when a series is opened
     (OUT.parent / "details.json").write_text(json.dumps(details, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    OUT.write_text(json.dumps({"series": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    with_al = [e for e in full if e.get("al_id")]
+    meta = {"anilist": {"done": sum(1 for e in with_al if e.get("al_refreshed")), "total": len(with_al)}}
+    OUT.write_text(json.dumps({"series": out, "status": meta}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if REL.exists():   # keep what the release checker already found, only fill gaps
         rel = json.loads(REL.read_text(encoding="utf-8"))
         for k, v in rel_seed.items():
