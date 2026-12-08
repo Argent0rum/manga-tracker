@@ -6,5 +6,19 @@
   }
  },
  "series": [],
- "removed": []
+ "removed": [],
+ "attach": {
+  "md-5ac45000": {
+   "mgeko": {
+    "url": "https://www.mgeko.cc/manga/king-of-manifestations/",
+    "last_read": 34.5
+   }
+  },
+  "md-b90f2953": {
+   "mgeko": {
+    "url": "https://www.mgeko.cc/manga/life-and-death-the-awakening/",
+    "last_read": 55.0
+   }
+  }
+ }
 }
