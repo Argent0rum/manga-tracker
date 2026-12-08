@@ -228,15 +228,6 @@ def al_media(ids):
     main_q = lambda x: (f'm{x}: Media(id: {x}, type: MANGA) {{ id averageScore popularity status chapters volumes countryOfOrigin siteUrl genres '
                         f'tags {{ name rank isMediaSpoiler }} title {{ english romaji }} '
                         f'relations {{ edges {{ relationType node {{ id type format status episodes siteUrl startDate {{ year }} title {{ english romaji }} }} }} }} }}')
-    links = {}
-    for i in range(0, len(ids), 25):   # official links, in a separate light query so a problem here can't cost the rest
-        j = al_post("query {" + " ".join(f"m{x}: Media(id: {x}, type: MANGA) {{ id externalLinks {{ site url type language }} }}" for x in ids[i:i + 25]) + "}")
-        if j and j.get("errors") and i == 0:
-            print("AniList links query:", str(j["errors"])[:300], file=sys.stderr)
-        for v in ((j or {}).get("data") or {}).values():
-            if v:
-                links[v["id"]] = v.get("externalLinks") or []
-    print(f"AniList: links for {len(links)}/{len(ids)}", file=sys.stderr)
     for i in range(0, len(ids), 10):
         j = al_post("query {" + " ".join(main_q(x) for x in ids[i:i + 10]) + "}")
         if j and j.get("errors") and not any((j.get("data") or {}).values()):
@@ -248,8 +239,6 @@ def al_media(ids):
                                 "al_chapters": v.get("chapters"), "al_volumes": v.get("volumes"), "al_url": v.get("siteUrl"),
                                 "country": v.get("countryOfOrigin"), "al_popularity": v.get("popularity"),
                                 "al_title_en": (v.get("title") or {}).get("english"), "al_genres": v.get("genres") or [],
-                                "al_links": [{"site": l.get("site"), "url": l.get("url"), "lang": l.get("language")} for l in links.get(v["id"], [])
-                                             if l.get("url") and l.get("type") != "SOCIAL" and l.get("site") not in NOT_READING],
                                 "al_tags": [t["name"] for t in (v.get("tags") or []) if (t.get("rank") or 0) >= 60 and not t.get("isMediaSpoiler")][:12],
                                 "al_relations": [{"rel": e.get("relationType"), "type": (e.get("node") or {}).get("type"), "format": (e.get("node") or {}).get("format"),
                                                   "status": (e.get("node") or {}).get("status"), "episodes": (e.get("node") or {}).get("episodes"),
@@ -257,6 +246,15 @@ def al_media(ids):
                                                   "title": ((e.get("node") or {}).get("title") or {}).get("english") or ((e.get("node") or {}).get("title") or {}).get("romaji")}
                                                  for e in ((v.get("relations") or {}).get("edges") or [])
                                                  if (e.get("node") or {}).get("type") == "ANIME" or (e.get("node") or {}).get("format") == "NOVEL"]}
+    got = [x for x in ids if x in out]
+    for i in range(0, len(got), 25):   # official links, in a separate light query so a problem here can't cost the rest
+        j = al_post("query {" + " ".join(f"m{x}: Media(id: {x}, type: MANGA) {{ id externalLinks {{ site url type language }} }}" for x in got[i:i + 25]) + "}")
+        if j and j.get("errors") and i == 0:
+            print("AniList links query:", str(j["errors"])[:300], file=sys.stderr)
+        for v in ((j or {}).get("data") or {}).values():
+            if v and v["id"] in out:
+                out[v["id"]]["al_links"] = [{"site": l.get("site"), "url": l.get("url"), "lang": l.get("language")} for l in (v.get("externalLinks") or [])
+                                            if l.get("url") and l.get("type") != "SOCIAL" and l.get("site") not in NOT_READING]
     print(f"AniList: details for {len(out)}/{len(ids)}", file=sys.stderr)
     return out
 
@@ -453,6 +451,10 @@ def main():
             for f in ("mu_id", "al_id"):
                 if not e.get(f) and old.get(f):
                     e[f] = old[f]
+            if old.get("al_id") and old.get("al_id") == e.get("al_id"):   # keep last time's AniList details if AniList is slow this run
+                for f, v in old.items():
+                    if (f.startswith("al_") or f == "al_refreshed") and f not in e:
+                        e[f] = v
     mids = [e["md_id"] for e in lib.values() if e.get("md_id")]
     stats = md_stats(mids)
     al_ids = set()

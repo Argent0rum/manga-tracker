@@ -16,7 +16,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +26,8 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - run: python -u scripts/refresh_anilist.py
+        env:
+          AL_BUDGET: "2400"
       - run: python scripts/make_site_data.py
       - name: Save
         run: |
