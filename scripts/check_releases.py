@@ -1,8 +1,10 @@
 """Looks for new chapters of everything in the library and records them in docs/data/releases.json.
 
-Sources (both are public APIs, no login needed):
+Sources (no login needed):
   * MangaUpdates "today's releases" list: who released which chapter (scanlation groups and official).
   * MangaDex chapter feed: exact chapter links for chapters hosted or linked on MangaDex.
+  * Your own series pages on Weeb Central, mgeko and Mangakakalot: chapters only those sites have.
+    (Comix, Comick and ManhuaRMTL refuse automatic visitors; the Sync bookmark covers them.)
 Runs every two hours in GitHub Actions ("Check releases").
 """
 import json
@@ -67,6 +69,90 @@ def add_release(state, key, rel):
     s.update({"latest": num(top["chapter"]), "chapter": top["chapter"], "date": top.get("date"), "group": top.get("group"),
               "url": top.get("url"), "exact": top.get("exact", False)})
     return True
+
+
+SITE_NAMES = {"weebcentral": "Weeb Central", "mgeko": "mgeko", "mangakakalot": "Mangakakalot"}
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+
+
+def fmt(n):
+    return str(int(n)) if float(n).is_integer() else str(n)
+
+
+def page_weebcentral(html, url):
+    m = re.search(r'href="((?:https://weebcentral\.com)?/chapters/[A-Z0-9]+)"(.{0,1500}?)(?:Chapter|Episode)\s*([\d.]+)', html, re.S)
+    if not m:
+        return None
+    t = re.search(r'datetime="([^"]+)"', html[m.end():m.end() + 1500])
+    link = m.group(1) if m.group(1).startswith("http") else "https://weebcentral.com" + m.group(1)
+    return {"chapter": float(m.group(3)), "url": link, "date": (t.group(1)[:19] + "Z") if t else None}
+
+
+def page_mgeko(html, url):
+    slug = url.rstrip("/").split("/")[-1]
+    nums = [(float(n.replace("-", ".")), path) for path, n in re.findall(r'href="(/reader/[^"]*?' + re.escape(slug) + r'[^"]*?-chapter-([\d]+(?:[.-]\d+)?)[^"]*)"', html)]
+    nums = [(n, p) for n, p in nums if n < 5000]
+    if not nums:
+        return None
+    n, path = max(nums)
+    return {"chapter": n, "url": "https://www.mgeko.cc" + path}
+
+
+def page_mangakakalot(html, url):
+    """Mangakakalot loads its chapter list from a small JSON API; url is that API address."""
+    try:
+        ch = (json.loads(html).get("data") or {}).get("chapters") or []
+    except ValueError:
+        return None
+    if not ch:
+        return None
+    c = max(ch, key=lambda c: c.get("chapter_num") or 0)
+    slug = url.split("/api/manga/")[1].split("/")[0]
+    return {"chapter": float(c["chapter_num"]), "url": f"https://www.mangakakalot.gg/manga/{slug}/{c.get('chapter_slug')}",
+            "date": (c.get("updated_at") or "")[:19] + "Z" if c.get("updated_at") else None}
+
+
+PARSERS = {"weebcentral": page_weebcentral, "mgeko": page_mgeko, "mangakakalot": page_mangakakalot}
+
+
+def check_site_pages(lib, budget=900):
+    """Latest chapter on each of your pages on these sites. A site that keeps refusing (bot check) is skipped for this run."""
+    import threading
+    out, lock, end = {}, threading.Lock(), time.time() + budget
+
+    def run(site):
+        sess = requests.Session()
+        sess.headers.update({"User-Agent": BROWSER_UA, "Accept-Language": "en"})
+        refused = 0
+        jobs = [(s["id"], src["url"]) for s in lib for k, src in (s.get("sources") or {}).items() if k == site and src.get("url")]
+        if site == "mangakakalot":
+            jobs = [(sid, f"https://www.mangakakalot.gg/api/manga/{u.rstrip('/').split('/')[-1]}/chapters?limit=5&offset=0") for sid, u in jobs]
+        for sid, url in jobs:
+            if time.time() > end or refused >= 5:
+                break
+            time.sleep(1.0)
+            try:
+                r = sess.get(url, timeout=25)
+            except requests.RequestException:
+                refused += 1; continue
+            if r.status_code != 200 or "Just a moment" in r.text[:3000]:
+                refused += 1; continue
+            refused = 0
+            try:
+                v = PARSERS[site](r.text, url)
+            except Exception:
+                v = None
+            if v:
+                with lock:
+                    out.setdefault(sid, {})[site] = v
+        print(f"{site}: checked {len(jobs)} pages, refused streak {refused}", file=sys.stderr)
+
+    ts = [threading.Thread(target=run, args=(k,)) for k in PARSERS]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    return out
 
 
 def group_site(gid, cache):
@@ -139,7 +225,21 @@ def main():
                 new += 1
         time.sleep(0.3)
 
-    # 3) are the reading sites still up? (a site counts as down after 3 failed checks in a row: no answer, or "gone")
+    # 3) your series' own pages on Weeb Central, mgeko and Mangakakalot (they answer automatic visitors), to catch
+    #    chapters only those sites have. One request per second per site, the three sites at the same time.
+    found = check_site_pages(lib)
+    for sid, per in found.items():
+        st = state.setdefault(sid, {"history": []})
+        st["sites"] = {**(st.get("sites") or {}), **{k: v["chapter"] for k, v in per.items()}}
+        best = max(per.items(), key=lambda kv: kv[1]["chapter"])
+        if best[1]["chapter"] > (st.get("latest") or 0):
+            v = best[1]
+            if add_release(state, sid, {"chapter": fmt(v["chapter"]), "group": SITE_NAMES[best[0]], "date": v.get("date") or iso(now),
+                                        "url": v.get("url"), "exact": bool(v.get("url")), "via": best[0]}):
+                new += 1
+    print("site pages:", {k: sum(1 for per in found.values() if k in per) for k in SITE_NAMES})
+
+    # 4) are the reading sites still up? (a site counts as down after 3 failed checks in a row: no answer, or "gone")
     sites = rel.setdefault("sites", {})
     for name, url in SITES.items():
         ok, code = True, None
