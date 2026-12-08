@@ -197,45 +197,58 @@ def mu_search(title):
 # external links that are not places to read the series
 NOT_READING = {"Twitter", "X", "Instagram", "YouTube", "Facebook", "TikTok", "Official Site", "Wikipedia", "Pixiv", "Fanbox", "Patreon",
                "Weibo", "Bilibili Space", "Discord", "Reddit", "Threads", "Bluesky", "Amazon", "BookWalker", "Kindle"}
+AL_DEADLINE = [None]   # AniList lookups give up after this many seconds in one run, keeping what they have
+
+
+def al_post(q, budget=1500):
+    """One AniList query. Waits as long as AniList asks when it is busy (429); gives up after 3 tries or when the run's AniList time is used up."""
+    if AL_DEADLINE[0] is None:
+        AL_DEADLINE[0] = time.time() + budget
+    for attempt in range(3):
+        if time.time() > AL_DEADLINE[0]:
+            return None
+        throttle("al", 2.2)
+        try:
+            r = S.post(AL, json={"query": q}, timeout=30)
+        except Exception:
+            time.sleep(5); continue
+        if r.status_code == 429:
+            time.sleep(min(90, int(r.headers.get("Retry-After") or 60))); continue
+        try:
+            return r.json() or {}
+        except Exception:
+            return None
+    return None
+
+
 def al_media(ids):
     out = {}
     ids = [int(i) for i in ids if str(i).isdigit()]
-
-    def fetch(chunk):
-        """One AniList request; if AniList refuses it (too complex, or an error), split it in half and try again."""
-        q = "query {" + " ".join(f'm{x}: Media(id: {x}, type: MANGA) {{ id averageScore popularity status chapters volumes countryOfOrigin siteUrl genres '
-                                 f'tags {{ name rank isMediaSpoiler }} title {{ english romaji }} externalLinks {{ site url type language isDisabled }} '
-                                 f'relations {{ edges {{ relationType node {{ id type format status episodes siteUrl startDate {{ year }} title {{ english romaji }} }} }} }} }}' for x in chunk) + "}"
-        for attempt in range(5):
-            throttle("al", 2.0)
-            try:
-                r = S.post(AL, json={"query": q}, timeout=40)
-                if r.status_code == 429:
-                    time.sleep(30 * (attempt + 1)); continue
-                j = r.json() or {}
-            except Exception:
-                time.sleep(5); continue
-            data = j.get("data") or {}
-            if j.get("errors") and not any(data.values()):
-                if len(chunk) > 1:
-                    half = len(chunk) // 2
-                    return {**fetch(chunk[:half]), **fetch(chunk[half:])}
-                print("AniList refused", chunk[0], str(j["errors"])[:200])
-                return {}
-            return data
-        print("AniList unreachable for", len(chunk), "ids")
-        return {}
-
-    for i in range(0, len(ids), 8):
-        data = fetch(ids[i:i + 8])
+    main_q = lambda x: (f'm{x}: Media(id: {x}, type: MANGA) {{ id averageScore popularity status chapters volumes countryOfOrigin siteUrl genres '
+                        f'tags {{ name rank isMediaSpoiler }} title {{ english romaji }} '
+                        f'relations {{ edges {{ relationType node {{ id type format status episodes siteUrl startDate {{ year }} title {{ english romaji }} }} }} }} }}')
+    links = {}
+    for i in range(0, len(ids), 25):   # official links, in a separate light query so a problem here can't cost the rest
+        j = al_post("query {" + " ".join(f"m{x}: Media(id: {x}, type: MANGA) {{ id externalLinks {{ site url type language }} }}" for x in ids[i:i + 25]) + "}")
+        if j and j.get("errors") and i == 0:
+            print("AniList links query:", str(j["errors"])[:300])
+        for v in ((j or {}).get("data") or {}).values():
+            if v:
+                links[v["id"]] = v.get("externalLinks") or []
+    print(f"AniList: links for {len(links)}/{len(ids)}")
+    for i in range(0, len(ids), 10):
+        j = al_post("query {" + " ".join(main_q(x) for x in ids[i:i + 10]) + "}")
+        if j and j.get("errors") and not any((j.get("data") or {}).values()):
+            print("AniList details query:", str(j["errors"])[:300])
+        data = (j or {}).get("data") or {}
         for v in data.values():
             if v:
                 out[v["id"]] = {"al_id": v["id"], "al_score": v.get("averageScore"), "al_status": v.get("status"),
                                 "al_chapters": v.get("chapters"), "al_volumes": v.get("volumes"), "al_url": v.get("siteUrl"),
                                 "country": v.get("countryOfOrigin"), "al_popularity": v.get("popularity"),
                                 "al_title_en": (v.get("title") or {}).get("english"), "al_genres": v.get("genres") or [],
-                                "al_links": [{"site": l.get("site"), "url": l.get("url"), "lang": l.get("language")} for l in (v.get("externalLinks") or [])
-                                             if l.get("url") and not l.get("isDisabled") and l.get("type") != "SOCIAL" and l.get("site") not in NOT_READING],
+                                "al_links": [{"site": l.get("site"), "url": l.get("url"), "lang": l.get("language")} for l in links.get(v["id"], [])
+                                             if l.get("url") and l.get("type") != "SOCIAL" and l.get("site") not in NOT_READING],
                                 "al_tags": [t["name"] for t in (v.get("tags") or []) if (t.get("rank") or 0) >= 60 and not t.get("isMediaSpoiler")][:12],
                                 "al_relations": [{"rel": e.get("relationType"), "type": (e.get("node") or {}).get("type"), "format": (e.get("node") or {}).get("format"),
                                                   "status": (e.get("node") or {}).get("status"), "episodes": (e.get("node") or {}).get("episodes"),
