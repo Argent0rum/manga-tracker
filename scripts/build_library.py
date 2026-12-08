@@ -7,6 +7,7 @@ plus rating, status, cover and the latest chapter. Runs in GitHub Actions ("Buil
 import difflib
 import json
 import re
+import sys
 import time
 import unicodedata
 from pathlib import Path
@@ -231,15 +232,15 @@ def al_media(ids):
     for i in range(0, len(ids), 25):   # official links, in a separate light query so a problem here can't cost the rest
         j = al_post("query {" + " ".join(f"m{x}: Media(id: {x}, type: MANGA) {{ id externalLinks {{ site url type language }} }}" for x in ids[i:i + 25]) + "}")
         if j and j.get("errors") and i == 0:
-            print("AniList links query:", str(j["errors"])[:300])
+            print("AniList links query:", str(j["errors"])[:300], file=sys.stderr)
         for v in ((j or {}).get("data") or {}).values():
             if v:
                 links[v["id"]] = v.get("externalLinks") or []
-    print(f"AniList: links for {len(links)}/{len(ids)}")
+    print(f"AniList: links for {len(links)}/{len(ids)}", file=sys.stderr)
     for i in range(0, len(ids), 10):
         j = al_post("query {" + " ".join(main_q(x) for x in ids[i:i + 10]) + "}")
         if j and j.get("errors") and not any((j.get("data") or {}).values()):
-            print("AniList details query:", str(j["errors"])[:300])
+            print("AniList details query:", str(j["errors"])[:300], file=sys.stderr)
         data = (j or {}).get("data") or {}
         for v in data.values():
             if v:
@@ -256,7 +257,7 @@ def al_media(ids):
                                                   "title": ((e.get("node") or {}).get("title") or {}).get("english") or ((e.get("node") or {}).get("title") or {}).get("romaji")}
                                                  for e in ((v.get("relations") or {}).get("edges") or [])
                                                  if (e.get("node") or {}).get("type") == "ANIME" or (e.get("node") or {}).get("format") == "NOVEL"]}
-    print(f"AniList: details for {len(out)}/{len(ids)}")
+    print(f"AniList: details for {len(out)}/{len(ids)}", file=sys.stderr)
     return out
 
 
