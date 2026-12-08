@@ -1,15 +1,11 @@
-# Adds or removes series when the website opens an "[add]" / "[remove]" issue.
+# Adds or removes series when the website opens an "[add]" / "[remove]" issue (all open ones, oldest first).
 # Only issues opened by the repository owner are processed.
 name: Add or remove series
 
 on:
   issues:
     types: [opened]
-  workflow_dispatch:          # re-run a request whose issue didn't get processed: give its number
-    inputs:
-      issue:
-        description: "Issue number"
-        required: true
+  workflow_dispatch:          # handles every open request
 
 permissions:
   contents: write
@@ -23,39 +19,16 @@ jobs:
   handle:
     if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, '[add]') || startsWith(github.event.issue.title, '[remove]')))
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main          # the newest data, not the version from when the request was opened
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Read the request
+      - name: Handle every open request
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NUM: ${{ github.event.issue.number || inputs.issue }}
-        run: |
-          gh api repos/${{ github.repository }}/issues/$NUM > issue.json
-          python -c "import json;i=json.load(open('issue.json'));assert i['user']['login']=='${{ github.repository_owner }}', 'not the owner';open('body.txt','w').write(i['body'] or '');open('title.txt','w').write(i['title'])"
-          echo "NUM=$NUM" >> $GITHUB_ENV
-      - name: Update library
-        id: run
-        run: |
-          ISSUE_BODY="$(cat body.txt)" python scripts/issue_command.py > reply.txt
-          cat reply.txt
-      - name: Save
-        run: |
-          TITLE="$(cat title.txt)"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs/data import
-          if ! git diff --cached --quiet; then
-            git commit -m "$TITLE"
-            git pull --rebase
-            git push
-          fi
-      - name: Reply and close
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          gh issue comment $NUM --repo ${{ github.repository }} --body-file reply.txt
-          gh issue close $NUM --repo ${{ github.repository }}
+        run: bash scripts/process_requests.sh

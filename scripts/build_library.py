@@ -200,22 +200,34 @@ NOT_READING = {"Twitter", "X", "Instagram", "YouTube", "Facebook", "TikTok", "Of
 def al_media(ids):
     out = {}
     ids = [int(i) for i in ids if str(i).isdigit()]
-    for i in range(0, len(ids), 15):
-        chunk = ids[i:i + 15]
+
+    def fetch(chunk):
+        """One AniList request; if AniList refuses it (too complex, or an error), split it in half and try again."""
         q = "query {" + " ".join(f'm{x}: Media(id: {x}, type: MANGA) {{ id averageScore popularity status chapters volumes countryOfOrigin siteUrl genres '
                                  f'tags {{ name rank isMediaSpoiler }} title {{ english romaji }} externalLinks {{ site url type language isDisabled }} '
                                  f'relations {{ edges {{ relationType node {{ id type format status episodes siteUrl startDate {{ year }} title {{ english romaji }} }} }} }} }}' for x in chunk) + "}"
-        data = {}
-        for attempt in range(4):
+        for attempt in range(5):
             throttle("al", 2.0)
             try:
                 r = S.post(AL, json={"query": q}, timeout=40)
                 if r.status_code == 429:
                     time.sleep(30 * (attempt + 1)); continue
-                data = (r.json() or {}).get("data") or {}
+                j = r.json() or {}
             except Exception:
-                data = {}
-            break
+                time.sleep(5); continue
+            data = j.get("data") or {}
+            if j.get("errors") and not any(data.values()):
+                if len(chunk) > 1:
+                    half = len(chunk) // 2
+                    return {**fetch(chunk[:half]), **fetch(chunk[half:])}
+                print("AniList refused", chunk[0], str(j["errors"])[:200])
+                return {}
+            return data
+        print("AniList unreachable for", len(chunk), "ids")
+        return {}
+
+    for i in range(0, len(ids), 8):
+        data = fetch(ids[i:i + 8])
         for v in data.values():
             if v:
                 out[v["id"]] = {"al_id": v["id"], "al_score": v.get("averageScore"), "al_status": v.get("status"),
@@ -231,6 +243,7 @@ def al_media(ids):
                                                   "title": ((e.get("node") or {}).get("title") or {}).get("english") or ((e.get("node") or {}).get("title") or {}).get("romaji")}
                                                  for e in ((v.get("relations") or {}).get("edges") or [])
                                                  if (e.get("node") or {}).get("type") == "ANIME" or (e.get("node") or {}).get("format") == "NOVEL"]}
+    print(f"AniList: details for {len(out)}/{len(ids)}")
     return out
 
 
