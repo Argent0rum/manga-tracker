@@ -5,6 +5,7 @@ its time budget (AL_BUDGET seconds), oldest first, saves, and the next run carri
 for a few minutes each time, so the whole library stays fresh without a slow full rebuild."""
 import json
 import os
+import signal
 import sys
 import time
 from datetime import datetime, timezone
@@ -24,6 +25,20 @@ for e in ser:
     by.setdefault(int(e["al_id"]), []).append(e)
 todo = list(dict.fromkeys(int(e["al_id"]) for e in ser))
 done = 0
+
+
+def save():
+    LIBF.write_text(json.dumps(lib, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def stop(*_):   # hard stop at the end of the budget, keeping everything fetched so far
+    save()
+    print(f"AniList: time up after {done} series", file=sys.stderr)
+    sys.exit(0)
+
+
+signal.signal(signal.SIGALRM, stop)
+signal.alarm(budget + 30)
 for i in range(0, len(todo), 10):
     if time.time() > end - 20:
         break
@@ -43,6 +58,8 @@ for i in range(0, len(todo), 10):
             e["official"] = sorted(off, key=lambda l: (l.get("lang") not in (None, "English"), l.get("lang") != "English"))[:6]
             e["al_refreshed"] = now
         done += 1
-LIBF.write_text(json.dumps(lib, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"AniList: {done} series refreshed so far ({i + len(chunk)} tried)", file=sys.stderr, flush=True)
+    save()
+save()
 left = sum(1 for e in ser if not e.get("al_refreshed"))
 print(f"AniList: refreshed {done} series this run; {left} never refreshed yet", file=sys.stderr)

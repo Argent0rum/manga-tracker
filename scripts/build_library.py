@@ -210,9 +210,11 @@ def al_post(q, budget=1500):
             return None
         throttle("al", 2.2)
         try:
-            r = S.post(AL, json={"query": q}, timeout=30)
-        except Exception:
-            time.sleep(5); continue
+            r = S.post(AL, json={"query": q}, timeout=(10, 25))
+        except Exception as ex:
+            print("AniList:", type(ex).__name__, file=sys.stderr); time.sleep(5); continue
+        if r.status_code != 200:
+            print("AniList: HTTP", r.status_code, r.headers.get("Retry-After"), file=sys.stderr, flush=True)
         if r.status_code == 429:
             time.sleep(min(90, int(r.headers.get("Retry-After") or 60))); continue
         try:
