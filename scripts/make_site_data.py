@@ -77,9 +77,13 @@ def main():
         seen.add(k)
         e.update(extra.get("overrides", {}).get(k, {}))
         for site_name, link in (extra.get("attach", {}).get(k) or {}).items():   # site links added by "Add all"
-            e.setdefault("sources", {}).setdefault(site_name, link)
+            have = e.setdefault("sources", {}).get(site_name)
+            if not have:
+                e["sources"][site_name] = link
+            elif link.get("url") and link["url"] != have.get("url"):   # a second page for the same series on that site
+                e["sources"][site_name] = {**have, "also": sorted(set((have.get("also") or []) + [link["url"]]))}
         title = e.get("al_title_en") or e.get("en_title") or e.get("title")
-        src = {name: {kk: vv for kk, vv in s.items() if kk in ("url", "last_read", "latest", "shelf") and vv not in (None, "")}
+        src = {name: {kk: vv for kk, vv in s.items() if kk in ("url", "last_read", "latest", "shelf", "also") and vv not in (None, "", [])}
                for name, s in (e.get("sources") or {}).items() if s.get("url")}
         rec = {
             "id": k, "title": title, "orig": e.get("title") if e.get("title") != title else None,
