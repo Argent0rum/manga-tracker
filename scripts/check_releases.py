@@ -228,8 +228,20 @@ def main():
     # 3) your series' own pages on Weeb Central, mgeko and Mangakakalot (they answer automatic visitors), to catch
     #    chapters only those sites have. One request per second per site, the three sites at the same time.
     found = check_site_pages(lib)
+    site_groups = set(SITE_NAMES.values())
+
+    def known(st):   # newest chapter from MangaUpdates / MangaDex, to sanity-check the sites' own numbering
+        return max([num(h.get("chapter")) or 0 for h in st.get("history", []) if h.get("group") not in site_groups] or [0])
+
+    def sane(st, n):
+        k = known(st)
+        return n < 2000 and (not k or n <= k * 1.5 + 30)
+
     for sid, per in found.items():
         st = state.setdefault(sid, {"history": []})
+        per = {k: v for k, v in per.items() if sane(st, v["chapter"])}   # odd numbering (e.g. 2014 for a chapter) is ignored
+        if not per:
+            continue
         st["sites"] = {**(st.get("sites") or {}), **{k: v["chapter"] for k, v in per.items()}}
         best = max(per.items(), key=lambda kv: kv[1]["chapter"])
         if best[1]["chapter"] > (st.get("latest") or 0):
@@ -238,6 +250,15 @@ def main():
                                         "url": v.get("url"), "exact": bool(v.get("url")), "via": best[0]}):
                 new += 1
     print("site pages:", {k: sum(1 for per in found.values() if k in per) for k in SITE_NAMES})
+    for sid, st in state.items():   # clean up odd site numbers recorded before this check existed
+        bad = [h for h in st.get("history", []) if h.get("group") in site_groups and not sane(st, num(h.get("chapter")) or 0)]
+        if bad:
+            st["history"] = [h for h in st["history"] if h not in bad]
+            st["sites"] = {k: v for k, v in (st.get("sites") or {}).items() if sane(st, v)}
+            if st["history"]:
+                top = st["history"][0]
+                st.update({"latest": num(top["chapter"]), "chapter": top["chapter"], "date": top.get("date"), "group": top.get("group"),
+                           "url": top.get("url"), "exact": top.get("exact", False)})
 
     # 4) are the reading sites still up? (a site counts as down after 3 failed checks in a row: no answer, or "gone")
     sites = rel.setdefault("sites", {})
