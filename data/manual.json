@@ -323,6 +323,78 @@
      "title": "Ascendance of a Bookworm: Adopted Daughter of an Archduke"
     }
    ]
+  },
+  {
+   "title": "Clevatess -Majuu no Ou to Akago to Shikabane no Yuusha- (Official Colored)",
+   "alt": [
+    "クレバテス−魔獣の王と赤子と屍の勇者−【フルカラー版】",
+    "Clevatess -Majuu no Ou to Akago to Shikabane no Yuusha- [Full Color–ban]",
+    "Clevatess -The King of Devil Beast, The baby, and The Brave of Undead-",
+    "Clevatess: The King of Dark Beasts, the Baby, and the Undead Hero (Official Colored)",
+    "Clevatess -The Devil Beast King, The Baby, & The Corpse Hero- [Full Color Version]"
+   ],
+   "sources": {
+    "comick": {
+     "url": "https://comick.dev/comic/clevatess-majuu-no-ou-to-akago-to-shikabane-no-yuusha-official-colored",
+     "latest": 104.0
+    }
+   },
+   "last_read": 0,
+   "progress_known": false,
+   "md_id": "068aad88-5372-47d0-a80a-02d4b28e0ea7",
+   "cover": "https://uploads.mangadex.org/covers/068aad88-5372-47d0-a80a-02d4b28e0ea7/54446252-6f7b-4632-ba69-07150f8ecc1a.jpg.256.jpg",
+   "lang": "ja",
+   "status": "ongoing",
+   "year": 2020,
+   "description": "He killed the heroes, killed the king, the devil beast then found the “baby of fate”…\n\nHaving both superior intellect and destructive power, such is Clevatess, the devil beast king. Angered by the 13 heroes' attempt to take his life, he had decided to bring ruin upon humanity, but he gets entrusted with an unexpected nuisance: a newborn human baby. Is this the tale of a world close to apocalypse or a diary of new-era childcare?",
+   "tags": [
+    "Official Colored",
+    "Monsters",
+    "Action",
+    "Demons",
+    "Magic",
+    "Gore",
+    "Drama",
+    "Fantasy",
+    "Supernatural"
+   ],
+   "mu_id": 15952708241,
+   "md_latest": null,
+   "latest": 104.0,
+   "mu_url": "https://www.mangaupdates.com/series/7bttwgh/clevatess-majuu-no-ou-to-akago-to-shikabane-no-yuusha",
+   "mu_title": "Clevatess - Majuu no Ou to Akago to Shikabane no Yuusha",
+   "mu_rating": 6.74,
+   "mu_latest": 104,
+   "mu_status": "14 Volumes (Ongoing)",
+   "mu_completed": false,
+   "mu_type": "Manga",
+   "mu_year": "2020",
+   "mu_genres": [
+    "Action",
+    "Adventure",
+    "Drama",
+    "Fantasy",
+    "Horror",
+    "Mature",
+    "Seinen"
+   ],
+   "mu_cover": "https://cdn.mangaupdates.com/image/i505069.jpg",
+   "mu_alt": [
+    "Clevatess",
+    "Clevatess - Monster Iblis, Bayi, dan Prajurit Zombi",
+    "Clevatess -Majū no Ō to Akago to Shikabane no Yūsha-",
+    "Clevatess -The Devil Beast King, The Baby, & The Corpse Hero-",
+    "Clevatess -The King of Devil Beast, The baby, and The Brave of Undead-",
+    "Clevatess -The King of Devil Beasts, The Baby and the Brave of Undead-",
+    "Clevatess: The King of Dark Beasts, the Baby, and the Undead Hero",
+    "كليفيتس - ملك وحوش الشيطان، والطفل، وشجاع الموتى الأحياء",
+    "كليفيتس: ملك الوحوش المظلمة، والطفل، وبطل الموتى الأحياء",
+    "เคลวาเทส อสูรจอมราชัน",
+    "クレバテス-魔獣の王と赤子と屍の勇者-",
+    "クレバテス−魔獣の王と赤子と屍の勇者−",
+    "클레바테스 -마수의 왕과 아기와 시체의 용사-",
+    "클레바테스-마수왕과 아기와 시체용사"
+   ]
   }
  ],
  "removed": [],
@@ -337,6 +409,18 @@
    "mgeko": {
     "url": "https://www.mgeko.cc/manga/life-and-death-the-awakening/",
     "last_read": 55.0
+   }
+  },
+  "md-95264f28": {
+   "comick": {
+    "url": "https://comick.dev/comic/houseki-no-kuni-minimalist-color",
+    "latest": 108.0
+   }
+  },
+  "md-df3f7834": {
+   "comick": {
+    "url": "https://comick.dev/comic/lord-of-the-mysteries-remake",
+    "latest": 24.0
    }
   }
  }
