@@ -2,7 +2,7 @@
 
 My manga / manhwa / manhua tracker: **https://argent0rum.github.io/manga-tracker/**
 
-- **New chapters** – every 2 hours GitHub checks MangaUpdates (who released what) and MangaDex (exact chapter links) for everything in the library.
+- **New chapters** – GitHub checks every hour from about 06:50 to 01:40 Riga time (MangaUpdates, MangaDex, and your pages on Weeb Central, mgeko and Mangakakalot). The ↻ **Check now** button starts a check straight away.
 - **Read** – opens your page for that series on your first site that has it (Comix → MangaDex → Weeb Central → mgeko → Mangakakalot → Comick by default, order set in Settings); if another of your sites is known to have a later chapter, that one wins. One chapter behind with a direct link → opens that chapter. Opening a chapter marks it read.
 - **Progress** – saved in the browser, and on AniList once connected (Settings).
 - **My lists** – Reading / Plan to read / On hold / Completed / Dropped, favourites, your own score (1–10) and notes, per series.
