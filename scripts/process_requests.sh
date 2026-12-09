@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Works through every open "[add]" / "[remove]" request (issues opened by the repository owner), oldest first.
+# Works through every open "[add]" / "[remove]" request (issues opened by the repository owner), oldest first,
+# then answers "[check]" requests (the website's "Check now" button) by looking for new chapters right away.
 # Each one is saved and pushed before the next, then answered and closed. Requests that GitHub's queue
 # skipped are picked up by the next run, because every run (and every release check) sweeps them all.
 set -euo pipefail
@@ -8,7 +9,7 @@ git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 nums=$(gh api "repos/$REPO/issues?state=open&creator=$OWNER&per_page=100" \
   -q '[.[] | select(.pull_request == null) | select(.title | startswith("[add]") or startswith("[remove]")) | .number] | sort | .[]')
-[ -z "$nums" ] && { echo "No open requests."; exit 0; }
+[ -z "$nums" ] && echo "No open add / remove requests."
 for NUM in $nums; do
   echo "::group::Request #$NUM"
   gh api "repos/$REPO/issues/$NUM" > issue.json
@@ -44,4 +45,25 @@ P
     fi
   fi
   echo "::endgroup::"
+done
+
+# "Check now": one check answers every open [check] request. CHECK_DONE=1 means this run has just checked.
+checks=$(gh api "repos/$REPO/issues?state=open&creator=$OWNER&per_page=100" \
+  -q '[.[] | select(.pull_request == null) | select(.title | startswith("[check]")) | .number] | sort | .[]')
+[ -z "$checks" ] && exit 0
+if [ "${CHECK_DONE:-0}" = "1" ]; then
+  msg="Checked just now, together with the regular check. Reload the site in a minute or two to see anything new."
+else
+  git pull -q --rebase origin main || true
+  found=$(python scripts/check_releases.py | tail -1)
+  git add docs/data data
+  if ! git diff --cached --quiet; then
+    git commit -q -m "New releases $(date -u +%Y-%m-%dT%H:%MZ) (check now)"
+    for try in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
+  fi
+  msg="Checked just now: ${found/releases recorded/new chapters found}. Reload the site in a minute or two to see them."
+fi
+for NUM in $checks; do
+  gh issue comment "$NUM" --repo "$REPO" --body "$msg"
+  gh issue close "$NUM" --repo "$REPO"
 done

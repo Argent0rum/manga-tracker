@@ -1,6 +1,7 @@
-# Adds or removes series when the website opens an "[add]" / "[remove]" issue (all open ones, oldest first).
+# Adds or removes series when the website opens an "[add]" / "[remove]" issue (all open ones, oldest first),
+# and checks for new chapters right away when it opens a "[check]" issue (the "Check now" button).
 # Only issues opened by the repository owner are processed.
-name: Add or remove series
+name: Add or remove series, check now
 
 on:
   issues:
@@ -17,7 +18,7 @@ concurrency:
 
 jobs:
   handle:
-    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, '[add]') || startsWith(github.event.issue.title, '[remove]')))
+    if: github.event_name == 'workflow_dispatch' || (github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, '[add]') || startsWith(github.event.issue.title, '[remove]') || startsWith(github.event.issue.title, '[check]')))
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

@@ -1,11 +1,12 @@
-# Looks for new chapters every two hours and saves them to docs/data/releases.json.
+# Looks for new chapters every hour (GitHub sometimes runs scheduled checks late or skips one when it is busy;
+# the website's "Check now" button starts one straight away) and saves them to docs/data/releases.json.
 # Run by hand: Actions → "Check releases" → Run workflow.
 name: Check releases
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: "11 */2 * * *"
+    - cron: "23 * * * *"
 
 permissions:
   contents: write
@@ -47,4 +48,5 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHECK_DONE: "1"
         run: bash scripts/process_requests.sh
