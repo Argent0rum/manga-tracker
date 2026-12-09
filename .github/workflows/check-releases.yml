@@ -1,4 +1,4 @@
-# Looks for new chapters every hour during the day and once at night (GitHub sometimes runs scheduled checks late or skips one when it is busy;
+# Looks for new chapters every hour from morning to night (GitHub sometimes runs scheduled checks late or skips one when it is busy;
 # the website's "Check now" button starts one straight away) and saves them to docs/data/releases.json.
 # Run by hand: Actions → "Check releases" → Run workflow.
 name: Check releases
@@ -6,9 +6,10 @@ name: Check releases
 on:
   workflow_dispatch:
   schedule:
-    # Hours are UTC. In Riga time (winter): every hour from 06:23 to 00:23, plus one night check at 03:23
-    # (an hour later in summer). Fewer night checks = fewer visits to the reading sites, less chance of being blocked.
-    - cron: "23 1,4-22 * * *"
+    # Hours are UTC. In Riga time (winter): every hour from 06:50 to 00:50, last check 01:40, none in between
+    # (an hour later in summer). No night checks = fewer visits to the reading sites, less chance of being blocked.
+    - cron: "50 4-22 * * *"
+    - cron: "40 23 * * *"
 
 permissions:
   contents: write
