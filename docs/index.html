@@ -929,9 +929,11 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
         return `<p class="sub" style="margin:8px 0 0">AniList details (anime, novel, official links, tags): <b>${a.done >= a.total ? "all " + a.total + " series up to date ✓" : a.done + " of " + a.total + " series fetched"}</b>${a.done >= a.total ? "" : " — the rest are fetched a little with every new-chapter check."}</p>`; })();
     const can = !!CFG.ANILIST_CLIENT_ID;
     $("al-status").textContent = AL.user ? `Connected as ${AL.user.name}. Progress for series that are on AniList is saved there and syncs to your other devices.`
+      : AL.busy ? "Connecting to AniList…" + (alWait.until > Date.now() ? " AniList asked us to wait a moment, this carries on by itself." : "")
+      : AL.error ? `Couldn't reach AniList (${AL.error}). Press Try again.`
       : can ? "Connect your AniList account to sync progress between phone and PC." : "AniList isn't set up yet for this site — progress is saved in this browser for now.";
-    $("al-connect").textContent = AL.user ? "Refresh from AniList" : "Connect AniList";
-    $("al-connect").disabled = !can;
+    $("al-connect").textContent = AL.user ? "Refresh from AniList" : AL.busy ? "Connecting…" : AL.token ? "Try again" : "Connect AniList";
+    $("al-connect").disabled = !can || !!AL.busy;
     $("al-copy").hidden = !AL.user; $("al-logout").hidden = !AL.user;
     const last = Object.entries(SYNC_SITES).map(([k, label]) => `<div><span>${esc(label)}</span><span>${st.lastSync[k] ? "synced " + esc(ago(st.lastSync[k])) : "not synced yet"}</span></div>`);
     $("sync-last").innerHTML = last.join("");
@@ -995,6 +997,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       .then(() => { AL.progress[mediaId] = progress; });
   }
   $("al-connect").addEventListener("click", async () => {
+    if (!AL.user && AL.token) { alConnect(); return; }   // already logged in on AniList: just load, no new login
     if (!AL.user) { location.href = `https://anilist.co/api/v2/oauth/authorize?client_id=${encodeURIComponent(CFG.ANILIST_CLIENT_ID)}&response_type=token`; return; }
     try { await alLoad(); render(); renderSettings(); toast("Synced with AniList"); } catch (e) { toast("AniList: " + e.message); }
   });
@@ -1028,10 +1031,22 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   async function alInit() {
     const m = location.hash.match(/access_token=([^&]+)/);
     if (m) { try { localStorage.setItem(ALK, m[1]); } catch (e) {} history.replaceState(null, "", location.pathname); }
-    let tok = null; try { tok = localStorage.getItem(ALK); } catch (e) {}
+    let tok = m ? m[1] : null; if (!tok) try { tok = localStorage.getItem(ALK); } catch (e) {}
     if (!tok) return;
     AL.token = tok;
-    try { await alLoad(); render(); } catch (e) { AL = { token: null, user: null, progress: {} }; }
+    if (m) showView("settings");   // back from AniList's login: show where it says "Connected"
+    await alConnect(!!m);
+  }
+  // loads your AniList account; a busy AniList is waited out, only a refused login forgets the saved login
+  async function alConnect(loud = true) {
+    AL.busy = true; AL.error = null; renderSettings();
+    const tick = setInterval(() => { if (view === "settings") renderSettings(); }, 3000);
+    try { await alLoad(); render(); if (loud) toast(`Connected to AniList as ${AL.user.name}`); }
+    catch (e) {
+      if (/unauthori[sz]ed|invalid token|401/i.test(e.message)) { try { localStorage.removeItem(ALK); } catch (x) {} AL = { token: null, user: null, progress: {} }; if (loud) toast("AniList login expired, press Connect AniList again"); }
+      else { AL.error = e.message || "no answer"; if (loud) toast("Couldn't reach AniList, press Try again in Settings"); }
+    }
+    clearInterval(tick); AL.busy = false; renderSettings();
   }
 
 
