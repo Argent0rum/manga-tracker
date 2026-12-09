@@ -963,10 +963,23 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
 
   // ---------- AniList
   const ALK = "nc.anilist";
-  async function alQuery(query, variables) {
+  // AniList allows a set number of requests a minute (30 at the moment). Its answers say how many are left,
+  // so we only wait when the allowance is used up, and only as long as AniList says.
+  const alWait = { until: 0 };
+  async function alRaw(query, variables) {
+    const pause = alWait.until - Date.now(); if (pause > 0) await new Promise(res => setTimeout(res, pause));
     const r = await fetch("https://graphql.anilist.co", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: "Bearer " + AL.token }, body: JSON.stringify({ query, variables }) });
-    if (r.status === 429) { await new Promise(res => setTimeout(res, 61000)); return alQuery(query, variables); }
-    const j = await r.json(); if (j.errors) throw new Error(j.errors[0].message); return j.data;
+    const left = +(r.headers.get("X-RateLimit-Remaining") ?? 9), reset = +(r.headers.get("X-RateLimit-Reset") || 0);
+    if (r.status === 429) {
+      alWait.until = Date.now() + 1000 * (+(r.headers.get("Retry-After")) || 60) + 500;
+      return alRaw(query, variables);
+    }
+    if (left <= 1) alWait.until = reset ? reset * 1000 + 500 : Date.now() + 60000;
+    return r.json();
+  }
+  async function alQuery(query, variables) {
+    const j = await alRaw(query, variables); if (j.errors && !j.data) throw new Error(j.errors[0].message);
+    if (j.errors && Object.values(j.data || {}).every(v => v == null)) throw new Error(j.errors[0].message); return j.data;
   }
   async function alLoad() {
     const v = await alQuery("{ Viewer { id name } }");
@@ -987,15 +1000,30 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   });
   $("al-logout").addEventListener("click", () => { try { localStorage.removeItem(ALK); } catch (e) {} AL = { token: null, user: null, progress: {} }; renderSettings(); render(); });
   $("al-copy").addEventListener("click", async () => {
-    const todo = LIB.filter(s => s.al_id && !st.hidden[s.id] && AL.progress[s.al_id] == null);
-    const bar = $("al-bar"), fill = bar.querySelector("span"); bar.hidden = false; $("al-copy").disabled = true;
-    let done = 0;
-    for (const s of todo) {
-      try { await alSave(s.al_id, Math.floor(progressOf(s))); } catch (e) {}
-      done++; fill.style.width = Math.round(done / todo.length * 100) + "%";
-      await new Promise(r => setTimeout(r, 750));
+    // series not on your AniList yet; stopping half-way is fine, pressing again carries on where it stopped
+    const seen = new Set(), todo = LIB.filter(s => s.al_id && !st.hidden[s.id] && AL.progress[s.al_id] == null && !seen.has(s.al_id) && seen.add(s.al_id));
+    const bar = $("al-bar"), fill = bar.querySelector("span"), btn = $("al-copy"), label = btn.textContent;
+    bar.hidden = false; btn.disabled = true;
+    let done = 0, ok = 0;
+    const show = () => { fill.style.width = Math.round(done / Math.max(1, todo.length) * 100) + "%"; btn.textContent = `Copying… ${done} of ${todo.length}`; };
+    show();
+    // 10 series per request instead of one: the same number of requests a minute moves 10 times as many series
+    for (let i = 0; i < todo.length; i += 10) {
+      const part = todo.slice(i, i + 10), vars = {}, defs = [], body = [];
+      part.forEach((s, k) => {
+        const status = ALSTATUS[listOf(s)] || "CURRENT", score = st.score[s.id] ? st.score[s.id] * 10 : null;
+        Object.assign(vars, { ["m" + k]: s.al_id, ["p" + k]: Math.floor(progressOf(s)), ["s" + k]: status, ["r" + k]: score });
+        defs.push(`$m${k}:Int,$p${k}:Int,$s${k}:MediaListStatus,$r${k}:Int`);
+        body.push(`e${k}: SaveMediaListEntry(mediaId:$m${k}, progress:$p${k}, status:$s${k}, scoreRaw:$r${k}){ id }`);
+      });
+      try {
+        const j = await alRaw(`mutation(${defs.join(",")}){ ${body.join(" ")} }`, vars);
+        part.forEach((s, k) => { if (j.data && j.data["e" + k]) { AL.progress[s.al_id] = vars["p" + k]; ok++; } });
+      } catch (e) {}
+      done += part.length; show();
     }
-    $("al-copy").disabled = false; toast(`Copied ${done} series to AniList`);
+    btn.disabled = false; btn.textContent = label; bar.hidden = true;
+    toast(ok === todo.length ? `Copied ${ok} series to AniList` : `Copied ${ok} of ${todo.length} series; press again to retry the rest`);
   });
   async function alInit() {
     const m = location.hash.match(/access_token=([^&]+)/);
