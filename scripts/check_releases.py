@@ -23,7 +23,7 @@ GROUPS = ROOT / "data" / "groups.json"
 MD = "https://api.mangadex.org"
 MU = "https://api.mangaupdates.com/v1"
 RATINGS = ["safe", "suggestive", "erotica", "pornographic"]
-SITES = {"comix": "https://comix.to/", "mangadex": "https://mangadex.org/", "weebcentral": "https://weebcentral.com/", "mgeko": "https://www.mgeko.cc/",
+SITES = {"comix": "https://comix.li/", "mangadex": "https://mangadex.org/", "weebcentral": "https://weebcentral.com/", "mgeko": "https://www.mgeko.cc/",
          "mangakakalot": "https://www.mangakakalot.gg/", "comick": "https://comick.dev/", "manhuarmtl": "https://manhuarmtl.com/"}
 S = requests.Session()
 S.headers["User-Agent"] = "manga-tracker (github.com/Argent0rum/manga-tracker)"

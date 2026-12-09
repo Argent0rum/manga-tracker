@@ -399,7 +399,7 @@ def main():
         lib["md:" + mid] = e
         index("md:" + mid)
     for x in cx:
-        payload = {"url": f"https://comix.to/title/{x['slug']}", "latest": x.get("latest"), "last_read": x.get("last_read"), "shelf": x.get("shelf")}
+        payload = {"url": f"https://comix.li/title/{x['slug']}", "latest": x.get("latest"), "last_read": x.get("last_read"), "shelf": x.get("shelf")}
         k = "md:" + x["md_id"] if x.get("md_id") and "md:" + x["md_id"] in lib else None
         if k:
             lib[k]["sources"]["comix"] = payload

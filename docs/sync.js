@@ -92,7 +92,7 @@
       });
     }
 
-    else if (host === "comix.to" || host === "comix.ws") {
+    else if (host === "comix.li" || host === "comix.to" || host === "comix.ws") {
       site = "comix"; label = "Comix";
       say("Reading your Comix library…");
       const H = { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" };

@@ -116,7 +116,7 @@ def main():
 
 # ---------------- "Add all" from the Sync bookmark's review: many series from one reading site
 SITE_URL = {
-    "comix": lambda k: f"https://comix.to/title/{k}",
+    "comix": lambda k: f"https://comix.li/title/{k}",
     "mangadex": lambda k: f"https://mangadex.org/title/{k}",
     "weebcentral": lambda k: f"https://weebcentral.com/series/{k}",
     "mgeko": lambda k: f"https://www.mgeko.cc/manga/{k}/",
