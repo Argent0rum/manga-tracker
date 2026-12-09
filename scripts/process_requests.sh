@@ -61,7 +61,7 @@ else
     git commit -q -m "New releases $(date -u +%Y-%m-%dT%H:%MZ) (check now)"
     for try in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done
   fi
-  msg="Checked just now: ${found/releases recorded/new chapters found}. Reload the site in a minute or two to see them."
+  msg="Checked just now: ${found/ new releases recorded/ new chapter updates found}. Reload the site in a minute or two to see them."
 fi
 for NUM in $checks; do
   gh issue comment "$NUM" --repo "$REPO" --body "$msg"
