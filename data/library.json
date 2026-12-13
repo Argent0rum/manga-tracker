@@ -5539,7 +5539,7 @@
    "al_volumes": 17,
    "al_url": "https://anilist.co/manga/79865",
    "country": "JP",
-   "al_popularity": 65199,
+   "al_popularity": 65352,
    "al_title_en": "Ajin: Demi-Human",
    "al_genres": [
     "Action",
@@ -5691,7 +5691,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T21:58:43+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "md_id": "af7cc594-4f6a-4c0a-8f74-16748910dee5",
@@ -5852,7 +5852,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/34571",
    "country": "JP",
-   "al_popularity": 20864,
+   "al_popularity": 20887,
    "al_title_en": "Snow White with the Red Hair",
    "al_genres": [
     "Drama",
@@ -5933,7 +5933,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T21:58:43+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "md_id": "6f2b317e-17ff-491a-8f61-e6e591ae2df2",
@@ -6005,7 +6005,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/172407",
    "country": "JP",
-   "al_popularity": 9477,
+   "al_popularity": 9610,
    "al_genres": [
     "Comedy",
     "Romance"
@@ -6021,7 +6021,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T21:58:43+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "md_id": "792e28fb-27be-425d-b92a-64e2d5474657",
@@ -6130,7 +6130,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/144866",
    "country": "JP",
-   "al_popularity": 25958,
+   "al_popularity": 26003,
    "al_title_en": "Akane-banashi",
    "al_genres": [
     "Drama"
@@ -6220,7 +6220,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T21:58:43+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "md_id": "3bb0279f-a01d-4aa4-93e4-305800f4b83e",
@@ -6381,7 +6381,7 @@
    "al_volumes": 48,
    "al_url": "https://anilist.co/manga/51525",
    "country": "JP",
-   "al_popularity": 55389,
+   "al_popularity": 55515,
    "al_title_en": "Yona of the Dawn",
    "al_genres": [
     "Action",
@@ -6478,7 +6478,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T21:58:43+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "md_id": "8dfb1ccf-55a0-4f87-9805-f958e8399d86",
@@ -6666,7 +6666,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/201009",
    "country": "KR",
-   "al_popularity": 18059,
+   "al_popularity": 18896,
    "al_title_en": "The Patron of Villains",
    "al_genres": [
     "Action",
@@ -6720,7 +6720,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-08T21:58:43+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "md_id": "770c61b9-0ef2-460b-8c25-c10ab23349ce",
@@ -6813,11 +6813,11 @@
      "lang": "Japanese"
     }
    ],
-   "al_score": 78,
+   "al_score": 79,
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/98305",
    "country": "JP",
-   "al_popularity": 11489,
+   "al_popularity": 11523,
    "al_genres": [
     "Slice of Life"
    ],
@@ -6868,7 +6868,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "md_id": "fd72da46-b7f5-48a1-811c-b1be0bacf3a9",
@@ -6951,7 +6951,7 @@
    "al_volumes": 3,
    "al_url": "https://anilist.co/manga/175509",
    "country": "JP",
-   "al_popularity": 291,
+   "al_popularity": 297,
    "al_genres": [
     "Fantasy",
     "Romance"
@@ -6978,7 +6978,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "title": "akuyaku reijou desu ga watashi o anata no seidorei ni shite kudasai",
@@ -7033,7 +7033,7 @@
    "al_volumes": 5,
    "al_url": "https://anilist.co/manga/171022",
    "country": "JP",
-   "al_popularity": 2131,
+   "al_popularity": 2153,
    "al_title_en": "I Am a Villainess but Please Make Me Your Sex Slave!",
    "al_genres": [
     "Fantasy",
@@ -7059,7 +7059,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "md_id": "6df29d13-2dab-4ca6-a0b5-74070abf3e1d",
@@ -7195,7 +7195,7 @@
    "al_volumes": 6,
    "al_url": "https://anilist.co/manga/148305",
    "country": "JP",
-   "al_popularity": 11796,
+   "al_popularity": 11949,
    "al_title_en": "Within The Villainess",
    "al_genres": [
     "Drama",
@@ -7254,7 +7254,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:28:08+00:00"
   },
   {
    "md_id": "61b0d21c-b703-4999-910d-ebffc44791bb",
@@ -7370,7 +7370,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/117903",
    "country": "JP",
-   "al_popularity": 4532,
+   "al_popularity": 4564,
    "al_title_en": "From Bureaucrat to Villainess: Dad's Been Reincarnated!",
    "al_genres": [
     "Comedy",
@@ -7414,7 +7414,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "md_id": "30193c1f-1569-4c2d-8c29-8a365fec322b",
@@ -7513,7 +7513,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/143240",
    "country": "JP",
-   "al_popularity": 1341,
+   "al_popularity": 1351,
    "al_title_en": "An Archdemon's (Friend's) Dilemma: How to Babysit a Crybaby Knight",
    "al_genres": [
     "Comedy",
@@ -7538,7 +7538,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "md_id": "19374b31-fa8f-4a25-96b9-16bf14af1bbf",
@@ -7625,7 +7625,7 @@
    "al_volumes": 4,
    "al_url": "https://anilist.co/manga/104120",
    "country": "JP",
-   "al_popularity": 3172,
+   "al_popularity": 3177,
    "al_genres": [
     "Action",
     "Comedy",
@@ -7641,7 +7641,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "md_id": "e2a856b9-8ec2-4601-a735-28923cfde3e9",
@@ -7720,11 +7720,11 @@
      "lang": null
     }
    ],
-   "al_score": 61,
+   "al_score": 62,
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/206373",
    "country": "JP",
-   "al_popularity": 1118,
+   "al_popularity": 1184,
    "al_genres": [
     "Action",
     "Adventure",
@@ -7745,7 +7745,7 @@
     }
    ],
    "al_links": [],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "md_id": "ec2443fb-7a1f-4bff-ada9-2eec256d3ed6",
@@ -7887,7 +7887,7 @@
    "al_volumes": 1,
    "al_url": "https://anilist.co/manga/30965",
    "country": "JP",
-   "al_popularity": 4085,
+   "al_popularity": 4092,
    "al_genres": [
     "Drama",
     "Horror",
@@ -7899,7 +7899,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "md_id": "b22561f9-81f1-45f6-b2c0-f5b53cfaee19",
@@ -7999,7 +7999,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/136499",
    "country": "CN",
-   "al_popularity": 5885,
+   "al_popularity": 5997,
    "al_title_en": "All Hail The Sect Leader",
    "al_genres": [
     "Action",
@@ -8036,7 +8036,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T21:59:42+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "md_id": "d803df2d-9706-41ed-8b45-cc6fe3b10185",
@@ -8137,7 +8137,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/154056",
    "country": "JP",
-   "al_popularity": 2466,
+   "al_popularity": 2490,
    "al_title_en": "Almark",
    "al_genres": [
     "Fantasy"
@@ -8173,7 +8173,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "md_id": "bd9144b1-8602-4efb-bdb3-3dd08dbab521",
@@ -8263,7 +8263,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/181362",
    "country": "JP",
-   "al_popularity": 1954,
+   "al_popularity": 1980,
    "al_genres": [
     "Drama"
    ],
@@ -8292,7 +8292,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "md_id": "64edb636-7dd5-406e-90ae-98796f38f00a",
@@ -8361,7 +8361,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/119936",
    "country": "JP",
-   "al_popularity": 788,
+   "al_popularity": 789,
    "al_genres": [
     "Comedy",
     "Slice of Life"
@@ -8383,7 +8383,7 @@
     }
    ],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "md_id": "f323e102-8ffa-4541-9d80-f8e610fb825b",
@@ -8465,7 +8465,7 @@
    "al_volumes": 4,
    "al_url": "https://anilist.co/manga/182629",
    "country": "JP",
-   "al_popularity": 494,
+   "al_popularity": 497,
    "al_genres": [
     "Romance",
     "Slice of Life"
@@ -8473,7 +8473,7 @@
    "al_tags": [],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:05+00:00"
   },
   {
    "title": "an active hunter in hokkaido has been thrown into a different world",
@@ -8539,7 +8539,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/127734",
    "country": "JP",
-   "al_popularity": 5339,
+   "al_popularity": 5381,
    "al_title_en": "Hunting in Another World With My Elf Wife",
    "al_genres": [
     "Action",
@@ -8585,7 +8585,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "title": "An Old Man From The Countryside Becomes A Swords Saint: I Was Just A Rural Sword Teacher, But My Successful Students Won't Leave Me Alone!",
@@ -8648,7 +8648,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/145614",
    "country": "JP",
-   "al_popularity": 757,
+   "al_popularity": 758,
    "al_title_en": "From Old Country Bumpkin to Master Swordsman: My Hotshot Disciples Are All Grown Up Now, and They Won't Leave Me Alone",
    "al_genres": [
     "Action",
@@ -8700,7 +8700,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "md_id": "1d330951-583e-423e-9cd7-abcd6f761f53",
@@ -8806,7 +8806,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/174315",
    "country": "JP",
-   "al_popularity": 12737,
+   "al_popularity": 13058,
    "al_title_en": "My Sister's Best Friend",
    "al_genres": [
     "Comedy",
@@ -8839,7 +8839,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "md_id": "50e0025c-8747-4edd-987d-baabf2caeb67",
@@ -8970,7 +8970,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/158706",
    "country": "KR",
-   "al_popularity": 13222,
+   "al_popularity": 13545,
    "al_title_en": "The Perks of Being a Villainess",
    "al_genres": [
     "Fantasy",
@@ -9013,7 +9013,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "md_id": "ef1e89d8-2ea8-426d-80c8-0c87c9377334",
@@ -9110,7 +9110,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/213019",
    "country": "JP",
-   "al_popularity": 1143,
+   "al_popularity": 1170,
    "al_title_en": "Animal Signal",
    "al_genres": [
     "Comedy",
@@ -9149,7 +9149,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "md_id": "b5b21ce6-06ca-4eba-a33a-30bc77d3b3f6",
@@ -9256,7 +9256,7 @@
    "al_volumes": 3,
    "al_url": "https://anilist.co/manga/167103",
    "country": "JP",
-   "al_popularity": 1683,
+   "al_popularity": 1693,
    "al_genres": [
     "Action",
     "Adventure",
@@ -9297,7 +9297,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:39+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "md_id": "d042e605-a07a-4cd2-87d5-ebe53c0b135f",
@@ -9408,7 +9408,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/173492",
    "country": "JP",
-   "al_popularity": 5024,
+   "al_popularity": 5085,
    "al_title_en": "I'm That Monster Girl You Once Helped Out: A Middle-Aged Teacher Finds Unexpected Popularity in Another World",
    "al_genres": [
     "Comedy",
@@ -9436,7 +9436,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "md_id": "8bfa142d-c006-4b76-a6ac-3f7cff7eeed4",
@@ -9529,7 +9529,7 @@
    "al_chapters": 298,
    "al_url": "https://anilist.co/manga/118522",
    "country": "KR",
-   "al_popularity": 1080,
+   "al_popularity": 1081,
    "al_title_en": "ANZ",
    "al_genres": [
     "Action",
@@ -9541,7 +9541,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "md_id": "b73371d4-02dd-4db0-b448-d9afa3d698f1",
@@ -9647,7 +9647,7 @@
    "al_volumes": 40,
    "al_url": "https://anilist.co/manga/107279",
    "country": "JP",
-   "al_popularity": 26622,
+   "al_popularity": 26718,
    "al_title_en": "Aoashi",
    "al_genres": [
     "Sports"
@@ -9696,7 +9696,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "md_id": "ed5dddc0-999d-4fd2-a702-9fef1ec2c955",
@@ -9828,7 +9828,7 @@
    "al_volumes": 28,
    "al_url": "https://anilist.co/manga/132182",
    "country": "JP",
-   "al_popularity": 57114,
+   "al_popularity": 57302,
    "al_title_en": "Blue Box",
    "al_genres": [
     "Drama",
@@ -9959,7 +9959,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:29:10+00:00"
   },
   {
    "md_id": "5fc86cdc-ade2-472b-b077-c9f92beb213d",
@@ -10014,12 +10014,12 @@
    "al_volumes": 3,
    "al_url": "https://anilist.co/manga/183772",
    "country": "JP",
-   "al_popularity": 167,
+   "al_popularity": 168,
    "al_genres": [],
    "al_tags": [],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "md_id": "4cfc0ee2-facb-476c-97c5-83210adb3581",
@@ -10129,7 +10129,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/184487",
    "country": "KR",
-   "al_popularity": 2042,
+   "al_popularity": 2092,
    "al_title_en": "Hiding Out in an Apocalypse",
    "al_genres": [
     "Action"
@@ -10177,7 +10177,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "md_id": "69854e22-5bb8-4491-ab71-c8f8a0cb94d0",
@@ -10274,7 +10274,7 @@
    "al_chapters": 163,
    "al_url": "https://anilist.co/manga/155188",
    "country": "CN",
-   "al_popularity": 1256,
+   "al_popularity": 1258,
    "al_title_en": "Going Rogue in the Apocalypse",
    "al_genres": [
     "Action",
@@ -10301,7 +10301,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "title": "apotheosis",
@@ -10388,7 +10388,7 @@
    "al_chapters": 1311,
    "al_url": "https://anilist.co/manga/101408",
    "country": "CN",
-   "al_popularity": 13086,
+   "al_popularity": 13117,
    "al_title_en": "Principles of Heavens: Zen’s Cultivation of Immortality",
    "al_genres": [
     "Action",
@@ -10471,7 +10471,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "md_id": "144d51a6-03bd-4c0f-9db2-eb4fb2b989f0",
@@ -10567,7 +10567,7 @@
    "al_chapters": 120,
    "al_url": "https://anilist.co/manga/188273",
    "country": "KR",
-   "al_popularity": 2020,
+   "al_popularity": 2070,
    "al_title_en": "Light of Arad: Forerunner",
    "al_genres": [
     "Action",
@@ -10603,7 +10603,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "md_id": "18f5549a-9d1a-44a2-a8ca-aed2448e37c0",
@@ -10705,7 +10705,7 @@
    "al_volumes": 8,
    "al_url": "https://anilist.co/manga/126273",
    "country": "JP",
-   "al_popularity": 5747,
+   "al_popularity": 5805,
    "al_title_en": "The Daily Life of a Middle-Aged Online Shopper in Another World",
    "al_genres": [
     "Action",
@@ -10752,7 +10752,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:00:44+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "md_id": "8edf35b1-8948-45df-9971-981094126f48",
@@ -10862,7 +10862,7 @@
    "al_volumes": 12,
    "al_url": "https://anilist.co/manga/30081",
    "country": "JP",
-   "al_popularity": 18648,
+   "al_popularity": 18675,
    "al_title_en": "Aria",
    "al_genres": [
     "Adventure",
@@ -11003,7 +11003,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "md_id": "248525ed-ad1c-4ddc-a834-5d6ce66a3ad2",
@@ -11111,7 +11111,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/96834",
    "country": "JP",
-   "al_popularity": 23261,
+   "al_popularity": 23334,
    "al_title_en": "Arifureta: From Commonplace to World’s Strongest",
    "al_genres": [
     "Action",
@@ -11211,7 +11211,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "md_id": "a8dbdba7-6904-46cb-b03b-cf869b11110b",
@@ -11357,7 +11357,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/81233",
    "country": "JP",
-   "al_popularity": 9886,
+   "al_popularity": 9915,
    "al_title_en": "The Heroic Legend of Arslan",
    "al_genres": [
     "Action",
@@ -11464,7 +11464,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "md_id": "c66d2a14-e0a2-4488-9023-abdab7249d61",
@@ -11568,7 +11568,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/87466",
    "country": "JP",
-   "al_popularity": 7337,
+   "al_popularity": 7356,
    "al_title_en": "Arte",
    "al_genres": [
     "Drama",
@@ -11656,7 +11656,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:30:07+00:00"
   },
   {
    "md_id": "d6cdbe06-5b67-47f1-ad1d-24ceec1e2956",
@@ -11743,7 +11743,7 @@
    "al_volumes": 1,
    "al_url": "https://anilist.co/manga/181194",
    "country": "JP",
-   "al_popularity": 901,
+   "al_popularity": 911,
    "al_genres": [
     "Comedy",
     "Slice of Life"
@@ -11766,7 +11766,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "title": "ascension from water",
@@ -11820,11 +11820,11 @@
      "lang": "Chinese"
     }
    ],
-   "al_score": 62,
+   "al_score": 63,
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/188885",
    "country": "CN",
-   "al_popularity": 1019,
+   "al_popularity": 1031,
    "al_title_en": "From Water Monkey to Godhood",
    "al_genres": [
     "Action",
@@ -11848,7 +11848,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "md_id": "0fa5dab2-250a-4f69-bd15-9ceea54176fa",
@@ -11966,7 +11966,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/103655",
    "country": "JP",
-   "al_popularity": 16484,
+   "al_popularity": 16549,
    "al_title_en": "My Status as an Assassin Obviously Exceeds the Hero’s",
    "al_genres": [
     "Action",
@@ -12027,7 +12027,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "md_id": "877dae37-375d-4723-a84e-df09e5c9f3e9",
@@ -12182,7 +12182,7 @@
    "al_volumes": 3,
    "al_url": "https://anilist.co/manga/107775",
    "country": "JP",
-   "al_popularity": 776,
+   "al_popularity": 777,
    "al_genres": [
     "Action",
     "Adventure",
@@ -12209,7 +12209,7 @@
     }
    ],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "md_id": "1548a4c8-db3c-4bab-8916-a2c202160026",
@@ -12304,7 +12304,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/180766",
    "country": "JP",
-   "al_popularity": 1608,
+   "al_popularity": 1636,
    "al_genres": [
     "Action",
     "Adventure",
@@ -12339,7 +12339,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "md_id": "f16500be-1c51-486f-898c-1a4ab706b1b5",
@@ -12449,7 +12449,7 @@
    "al_chapters": 93,
    "al_url": "https://anilist.co/manga/117271",
    "country": "KR",
-   "al_popularity": 6128,
+   "al_popularity": 6139,
    "al_genres": [
     "Action",
     "Adventure",
@@ -12489,7 +12489,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-08T22:01:41+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "md_id": "dd5c4855-a8d4-4663-81c3-0df7b54ab8d9",
@@ -12572,7 +12572,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/213070",
    "country": "JP",
-   "al_popularity": 782,
+   "al_popularity": 802,
    "al_title_en": "Twilight Blade",
    "al_genres": [
     "Action",
@@ -12595,7 +12595,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "md_id": "f4b7f532-b2e1-4ef2-83d4-fbf94fac261e",
@@ -12706,7 +12706,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/184347",
    "country": "KR",
-   "al_popularity": 12975,
+   "al_popularity": 13239,
    "al_title_en": "Bad Born Blood",
    "al_genres": [
     "Action",
@@ -12765,7 +12765,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "md_id": "53af3221-b8db-476b-9a58-9f3e636b729e",
@@ -12872,7 +12872,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/162920",
    "country": "KR",
-   "al_popularity": 4050,
+   "al_popularity": 4087,
    "al_title_en": "Mr. Baek",
    "al_genres": [
     "Action"
@@ -12922,7 +12922,7 @@
      "lang": "Indonesian"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "md_id": "786c2268-2430-4731-b92d-101d7347bcf5",
@@ -13027,7 +13027,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/192888",
    "country": "KR",
-   "al_popularity": 3129,
+   "al_popularity": 3368,
    "al_title_en": "Eat Before You Go",
    "al_genres": [
     "Action",
@@ -13072,7 +13072,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:06+00:00"
   },
   {
    "md_id": "a892e04c-e20c-4fd3-9169-d620cee8dbd4",
@@ -13165,7 +13165,7 @@
    "al_volumes": 1,
    "al_url": "https://anilist.co/manga/139841",
    "country": "JP",
-   "al_popularity": 11000,
+   "al_popularity": 11030,
    "al_genres": [
     "Psychological",
     "Romance",
@@ -13181,7 +13181,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "md_id": "728698ee-f78f-4257-8b8d-212e0b3a6037",
@@ -13251,11 +13251,11 @@
      "lang": "Japanese"
     }
    ],
-   "al_score": 75,
+   "al_score": 76,
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/95443",
    "country": "JP",
-   "al_popularity": 1802,
+   "al_popularity": 1814,
    "al_genres": [
     "Drama",
     "Sports"
@@ -13277,7 +13277,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "md_id": "d0a47ac2-9a53-4133-84ba-2f3c011a5777",
@@ -13484,7 +13484,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/104730",
    "country": "JP",
-   "al_popularity": 6690,
+   "al_popularity": 6752,
    "al_title_en": "Handyman Saitou in Another World",
    "al_genres": [
     "Adventure",
@@ -13522,7 +13522,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "md_id": "801513ba-a712-498c-8f57-cae55b38cc92",
@@ -13663,7 +13663,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/30002",
    "country": "JP",
-   "al_popularity": 250694,
+   "al_popularity": 251041,
    "al_title_en": "Berserk",
    "al_genres": [
     "Action",
@@ -13796,7 +13796,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "md_id": "e7e950c1-bbc3-4579-a659-ac9ffacc4ab2",
@@ -13890,7 +13890,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/106805",
    "country": "JP",
-   "al_popularity": 2407,
+   "al_popularity": 2418,
    "al_genres": [
     "Action",
     "Adventure",
@@ -13919,7 +13919,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "md_id": "62de68ad-b08f-4fd7-a10e-711373bff38f",
@@ -14117,7 +14117,7 @@
    "al_chapters": 129,
    "al_url": "https://anilist.co/manga/170966",
    "country": "KR",
-   "al_popularity": 2478,
+   "al_popularity": 2508,
    "al_title_en": "The Legend of the Shining Sword",
    "al_genres": [
     "Action",
@@ -14148,7 +14148,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:40+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "md_id": "d41fe947-2e33-4b26-ac29-abc70fb08edb",
@@ -14258,7 +14258,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/182852",
    "country": "CN",
-   "al_popularity": 7443,
+   "al_popularity": 7644,
    "al_title_en": "Shut up, Evil Dragon, I Don't Want to Raise A Child with You Anymore",
    "al_genres": [
     "Action",
@@ -14285,7 +14285,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "md_id": "6fe9349a-8eeb-42cf-bead-e6f40b2653de",
@@ -14403,7 +14403,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "title": "Black but Pure White",
@@ -14454,7 +14454,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/216019",
    "country": "KR",
-   "al_popularity": 781,
+   "al_popularity": 877,
    "al_genres": [
     "Comedy",
     "Romance",
@@ -14474,7 +14474,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "md_id": "6c491ed0-1027-499b-83d4-c6ba248599d2",
@@ -14555,7 +14555,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/192395",
    "country": "KR",
-   "al_popularity": 272,
+   "al_popularity": 275,
    "al_genres": [
     "Action",
     "Adventure",
@@ -14575,7 +14575,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:31:10+00:00"
   },
   {
    "md_id": "6da0b34b-db19-491a-b85c-6e31e0986f15",
@@ -14690,7 +14690,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/30735",
    "country": "JP",
-   "al_popularity": 21161,
+   "al_popularity": 21214,
    "al_title_en": "Black Lagoon",
    "al_genres": [
     "Action",
@@ -14806,7 +14806,7 @@
      "lang": "German"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "c7e9c722-18bd-4b94-8c0f-90edf9e25b8c",
@@ -14891,7 +14891,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/125337",
    "country": "JP",
-   "al_popularity": 2290,
+   "al_popularity": 2307,
    "al_genres": [
     "Action",
     "Adventure",
@@ -14913,7 +14913,7 @@
     }
    ],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "e4d23997-f20f-4da6-b7b3-e463d92abd62",
@@ -15002,7 +15002,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/165852",
    "country": "JP",
-   "al_popularity": 2178,
+   "al_popularity": 2196,
    "al_title_en": "Blade & Bastard",
    "al_genres": [
     "Action",
@@ -15040,7 +15040,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "22af3a46-2215-4f3e-801c-6ca381e9126f",
@@ -15129,7 +15129,7 @@
    "al_chapters": 47,
    "al_url": "https://anilist.co/manga/170647",
    "country": "CN",
-   "al_popularity": 207,
+   "al_popularity": 208,
    "al_genres": [
     "Action",
     "Drama",
@@ -15149,7 +15149,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "b905f827-8d48-4948-b58c-0d6fd330d10d",
@@ -15261,7 +15261,7 @@
    "al_volumes": 10,
    "al_url": "https://anilist.co/manga/30149",
    "country": "JP",
-   "al_popularity": 67638,
+   "al_popularity": 67762,
    "al_title_en": "BLAME!",
    "al_genres": [
     "Action",
@@ -15378,7 +15378,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "f50750f4-b051-46c4-a2bb-b54e107aff7f",
@@ -15463,7 +15463,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/200493",
    "country": "KR",
-   "al_popularity": 623,
+   "al_popularity": 634,
    "al_genres": [
     "Action",
     "Fantasy"
@@ -15482,7 +15482,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:02:44+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "49e11a2c-5ca8-47c9-9d1b-39863b96cecf",
@@ -15605,7 +15605,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/43492",
    "country": "JP",
-   "al_popularity": 43460,
+   "al_popularity": 43521,
    "al_title_en": "Blue Exorcist",
    "al_genres": [
     "Action",
@@ -15744,7 +15744,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "1090afe3-3b91-4325-a9b4-d92875aa815e",
@@ -15844,7 +15844,7 @@
    "al_volumes": 10,
    "al_url": "https://anilist.co/manga/86890",
    "country": "JP",
-   "al_popularity": 14814,
+   "al_popularity": 14848,
    "al_title_en": "Blue Giant",
    "al_genres": [
     "Drama",
@@ -15892,7 +15892,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "a2b2d55a-4ce8-44fe-9232-d07aad412f63",
@@ -15972,7 +15972,7 @@
    "al_volumes": 11,
    "al_url": "https://anilist.co/manga/112524",
    "country": "JP",
-   "al_popularity": 3126,
+   "al_popularity": 3133,
    "al_genres": [
     "Drama",
     "Music",
@@ -15987,7 +15987,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "4141c5dc-c525-4df5-afd7-cc7d192a832f",
@@ -16111,7 +16111,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/106130",
    "country": "JP",
-   "al_popularity": 128117,
+   "al_popularity": 128458,
    "al_title_en": "Blue Lock",
    "al_genres": [
     "Action",
@@ -16229,7 +16229,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:32:09+00:00"
   },
   {
    "md_id": "f8e294c0-7c11-4c66-bdd7-4e25df52bf69",
@@ -16364,7 +16364,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/107237",
    "country": "JP",
-   "al_popularity": 78282,
+   "al_popularity": 78373,
    "al_title_en": "Blue Period",
    "al_genres": [
     "Drama",
@@ -16436,7 +16436,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "57dbd8a6-86c3-40af-bb28-9bfb931e7d0a",
@@ -16519,7 +16519,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/175995",
    "country": "JP",
-   "al_popularity": 1208,
+   "al_popularity": 1216,
    "al_genres": [
     "Action",
     "Adventure",
@@ -16528,7 +16528,7 @@
    "al_tags": [],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "2e0fdb3b-632c-4f8f-a311-5b56952db647",
@@ -16636,7 +16636,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/111258",
    "country": "JP",
-   "al_popularity": 21042,
+   "al_popularity": 21112,
    "al_title_en": "Bocchi the Rock!",
    "al_genres": [
     "Comedy",
@@ -16731,7 +16731,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "1bad66ee-4857-433e-a075-704d93672341",
@@ -16832,7 +16832,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/184093",
    "country": "JP",
-   "al_popularity": 2558,
+   "al_popularity": 2614,
    "al_genres": [
     "Comedy",
     "Romance"
@@ -16859,7 +16859,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "ead3f958-0d01-4c1f-b605-620eacb8ead0",
@@ -16960,7 +16960,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/176739",
    "country": "JP",
-   "al_popularity": 5862,
+   "al_popularity": 5946,
    "al_title_en": "My Teasing Fiancée",
    "al_genres": [
     "Comedy",
@@ -16987,7 +16987,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "31067b1a-f95e-4c09-b4d6-26373118a9f2",
@@ -17084,7 +17084,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/108924",
    "country": "JP",
-   "al_popularity": 7271,
+   "al_popularity": 7306,
    "al_genres": [
     "Comedy",
     "Drama",
@@ -17128,7 +17128,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:03:43+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "3df1a9a3-a1be-47a3-9e90-9b3e55b1d0ac",
@@ -17260,7 +17260,7 @@
    "al_volumes": 14,
    "al_url": "https://anilist.co/manga/101557",
    "country": "JP",
-   "al_popularity": 37163,
+   "al_popularity": 37301,
    "al_title_en": "The Dangers in My Heart",
    "al_genres": [
     "Comedy",
@@ -17344,7 +17344,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "55973f4c-d211-402f-9cc2-49a60bbaab95",
@@ -17436,7 +17436,7 @@
    "al_chapters": 20,
    "al_url": "https://anilist.co/manga/150684",
    "country": "JP",
-   "al_popularity": 3618,
+   "al_popularity": 3625,
    "al_genres": [
     "Comedy",
     "Fantasy",
@@ -17460,7 +17460,7 @@
      "lang": "French"
     }
    ],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "2e9e5116-1c90-45ca-a01e-ecae41476b9d",
@@ -17535,7 +17535,7 @@
    "al_chapters": 16,
    "al_url": "https://anilist.co/manga/113375",
    "country": "JP",
-   "al_popularity": 1029,
+   "al_popularity": 1031,
    "al_genres": [
     "Comedy",
     "Romance"
@@ -17543,7 +17543,7 @@
    "al_tags": [],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "e31b62b8-68ec-4bb6-bf7e-33db5be5e0b0",
@@ -17636,7 +17636,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/156867",
    "country": "JP",
-   "al_popularity": 6742,
+   "al_popularity": 6837,
    "al_title_en": "My Crush’s Crush",
    "al_genres": [
     "Comedy",
@@ -17647,9 +17647,9 @@
     "School Club",
     "Male Protagonist",
     "Bisexual",
-    "Yuri",
     "Seinen",
-    "Female Harem"
+    "Female Harem",
+    "Yuri"
    ],
    "al_relations": [
     {
@@ -17675,7 +17675,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:06+00:00"
   },
   {
    "md_id": "cf7b7869-3d9a-4c4d-bd06-249eba113558",
@@ -17776,7 +17776,7 @@
    "al_volumes": 3,
    "al_url": "https://anilist.co/manga/159308",
    "country": "JP",
-   "al_popularity": 10338,
+   "al_popularity": 10393,
    "al_genres": [
     "Comedy",
     "Romance",
@@ -17806,7 +17806,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "md_id": "c9d63397-b585-4250-9bae-c548defe1851",
@@ -17880,7 +17880,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_score": 66,
+   "al_score": 67,
    "al_status": "FINISHED",
    "al_chapters": 34,
    "al_volumes": 4,
@@ -17912,7 +17912,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "md_id": "5212cb19-2b38-4111-b618-28fe59d8d9cc",
@@ -17991,7 +17991,7 @@
    "al_tags": [],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "md_id": "e5e6b437-611a-4d7f-81a3-c3cd692fc885",
@@ -18064,7 +18064,7 @@
    "al_volumes": 3,
    "al_url": "https://anilist.co/manga/58226",
    "country": "JP",
-   "al_popularity": 15144,
+   "al_popularity": 15165,
    "al_genres": [
     "Comedy",
     "Romance",
@@ -18079,7 +18079,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "title": "book eaters",
@@ -18215,7 +18215,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/188178",
    "country": "JP",
-   "al_popularity": 3288,
+   "al_popularity": 3342,
    "al_title_en": "The Apothecary Is Gonna Make This Ragged Elf Happy",
    "al_genres": [
     "Drama",
@@ -18230,7 +18230,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "title": "boss in school season 3",
@@ -18290,7 +18290,7 @@
    "al_chapters": 81,
    "al_url": "https://anilist.co/manga/170804",
    "country": "KR",
-   "al_popularity": 559,
+   "al_popularity": 563,
    "al_genres": [
     "Action",
     "Drama"
@@ -18304,7 +18304,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-08T22:04:40+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "md_id": "23aadc44-d2fe-46ca-83a6-6c86fd36ee12",
@@ -18397,7 +18397,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/182951",
    "country": "JP",
-   "al_popularity": 1253,
+   "al_popularity": 1269,
    "al_title_en": "Every Adventure Needs a Weapon! —The Blacksmith Life of Rudy the Obsessed—",
    "al_genres": [
     "Adventure",
@@ -18421,7 +18421,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "md_id": "26dd4eae-1bf7-4834-986b-40914cbd5816",
@@ -18524,7 +18524,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/108801",
    "country": "JP",
-   "al_popularity": 6988,
+   "al_popularity": 7032,
    "al_title_en": "I Lost My Adventurer's License, but It's Fine Because I Have an Adorable Daughter Now",
    "al_genres": [
     "Action",
@@ -18573,7 +18573,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "md_id": "b787bfae-7b1c-4964-a910-718529bbd377",
@@ -18680,7 +18680,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/102476",
    "country": "JP",
-   "al_popularity": 8152,
+   "al_popularity": 8197,
    "al_title_en": "My Daughter Left the Nest and Returned an S-Rank Adventurer: The Black-Haired Valkyrie",
    "al_genres": [
     "Adventure",
@@ -18726,7 +18726,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "md_id": "97cf06a0-1cc7-4c46-be08-daf1b7040178",
@@ -18833,7 +18833,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/161408",
    "country": "JP",
-   "al_popularity": 2474,
+   "al_popularity": 2501,
    "al_title_en": "Hidden Class Gravity User",
    "al_genres": [
     "Drama",
@@ -18868,7 +18868,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:33:10+00:00"
   },
   {
    "title": "boundary labyrinth and magician of alien world",
@@ -18921,7 +18921,7 @@
    "al_tags": [],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "md_id": "c235406f-8e2d-4215-a351-265461fc6448",
@@ -19018,7 +19018,7 @@
    "al_chapters": 147,
    "al_url": "https://anilist.co/manga/125076",
    "country": "KR",
-   "al_popularity": 4971,
+   "al_popularity": 4995,
    "al_genres": [
     "Action",
     "Adventure",
@@ -19047,7 +19047,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "md_id": "287f20cd-df67-4f09-bca8-112431d87fda",
@@ -19186,7 +19186,7 @@
    "al_volumes": 3,
    "al_url": "https://anilist.co/manga/113535",
    "country": "JP",
-   "al_popularity": 2645,
+   "al_popularity": 2652,
    "al_title_en": "Mapping: The Trash-Tier Skill That Got Me Into a Top-Tier Party",
    "al_genres": [
     "Action",
@@ -19218,7 +19218,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "md_id": "d0ddd740-4b91-4c66-bfd0-b36a77f8e730",
@@ -19391,7 +19391,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/148677",
    "country": "KR",
-   "al_popularity": 8127,
+   "al_popularity": 8173,
    "al_title_en": "The Breaker: Eternal Force",
    "al_genres": [
     "Action"
@@ -19424,7 +19424,7 @@
      "lang": "French"
     }
    ],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "title": "brother in my hand",
@@ -19557,7 +19557,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/164961",
    "country": "JP",
-   "al_popularity": 6435,
+   "al_popularity": 6462,
    "al_title_en": "Bug Ego",
    "al_genres": [
     "Comedy",
@@ -19595,7 +19595,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "md_id": "cfd6471f-15b9-44da-9280-13439742969b",
@@ -19701,7 +19701,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/128783",
    "country": "KR",
-   "al_popularity": 3566,
+   "al_popularity": 3602,
    "al_title_en": "The Build Up",
    "al_genres": [
     "Action",
@@ -19742,7 +19742,7 @@
      "lang": "Spanish"
     }
    ],
-   "al_refreshed": "2026-12-09T03:55:18+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "md_id": "9ed16bc9-f570-4e71-8dda-aebc098b683b",
@@ -19863,7 +19863,7 @@
    "al_chapters": 202,
    "al_url": "https://anilist.co/manga/119521",
    "country": "KR",
-   "al_popularity": 48783,
+   "al_popularity": 49115,
    "al_title_en": "The Legend of the Northern Blade",
    "al_genres": [
     "Action",
@@ -19915,7 +19915,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "md_id": "7868f6e6-a827-43dd-8d8c-41de097d7e0e",
@@ -19992,7 +19992,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/196251",
    "country": "KR",
-   "al_popularity": 319,
+   "al_popularity": 333,
    "al_genres": [
     "Action",
     "Adventure",
@@ -20012,7 +20012,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "md_id": "7a34b48c-7932-4f40-9b8c-99682f59e550",
@@ -20096,7 +20096,7 @@
    "al_volumes": 3,
    "al_url": "https://anilist.co/manga/114907",
    "country": "JP",
-   "al_popularity": 1241,
+   "al_popularity": 1249,
    "al_title_en": "Aria of the Beech Forest",
    "al_genres": [
     "Fantasy",
@@ -20124,7 +20124,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "md_id": "53b28aad-67fd-4701-a963-f40e22b60a8f",
@@ -20197,7 +20197,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/199989",
    "country": "JP",
-   "al_popularity": 406,
+   "al_popularity": 412,
    "al_title_en": "BUNGO-unreal-",
    "al_genres": [
     "Comedy",
@@ -20215,7 +20215,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:34:08+00:00"
   },
   {
    "md_id": "3fba42cf-2ad6-4c30-a7ab-46cb8149208a",
@@ -20339,7 +20339,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/85307",
    "country": "JP",
-   "al_popularity": 47306,
+   "al_popularity": 47375,
    "al_title_en": "Bungo Stray Dogs",
    "al_genres": [
     "Action",
@@ -20520,7 +20520,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "md_id": "7f491e32-3934-4e1a-a8b5-2510aecd40d9",
@@ -20633,7 +20633,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/167165",
    "country": "KR",
-   "al_popularity": 13948,
+   "al_popularity": 14087,
    "al_title_en": "Cleric of Decay",
    "al_genres": [
     "Action",
@@ -20674,7 +20674,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "title": "but who ever said my face was ugly beneath the mask",
@@ -20811,7 +20811,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/170400",
    "country": "KR",
-   "al_popularity": 35392,
+   "al_popularity": 36110,
    "al_title_en": "The Stellar Swordmaster",
    "al_genres": [
     "Action",
@@ -20871,7 +20871,7 @@
      "lang": "Spanish"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "md_id": "819238d7-f4aa-4ba3-9a79-a695dc62200b",
@@ -20981,7 +20981,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/185702",
    "country": "KR",
-   "al_popularity": 7918,
+   "al_popularity": 8126,
    "al_title_en": "Special Civil Servant",
    "al_genres": [
     "Action",
@@ -21041,7 +21041,7 @@
      "lang": "Spanish"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "md_id": "5ca26e13-c7d4-46de-a035-90c9bc52e06d",
@@ -21137,7 +21137,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/186608",
    "country": "KR",
-   "al_popularity": 2819,
+   "al_popularity": 2929,
    "al_genres": [
     "Comedy",
     "Drama",
@@ -21162,7 +21162,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "md_id": "aeaae79a-4666-4a1c-8bb7-ffd3f6a65efb",
@@ -21289,7 +21289,7 @@
    "al_chapters": 97,
    "al_url": "https://anilist.co/manga/172630",
    "country": "KR",
-   "al_popularity": 240,
+   "al_popularity": 243,
    "al_genres": [
     "Action",
     "Fantasy"
@@ -21308,7 +21308,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "md_id": "6478cd0d-0756-4dee-a21f-ceb404f762ba",
@@ -21386,7 +21386,7 @@
    "al_volumes": 4,
    "al_url": "https://anilist.co/manga/170285",
    "country": "JP",
-   "al_popularity": 536,
+   "al_popularity": 539,
    "al_genres": [
     "Drama",
     "Thriller"
@@ -21400,7 +21400,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:21+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "md_id": "f5b4df91-7f9d-4951-9ed6-beaaa28e206c",
@@ -21494,7 +21494,7 @@
    "al_volumes": 3,
    "al_url": "https://anilist.co/manga/213403",
    "country": "JP",
-   "al_popularity": 926,
+   "al_popularity": 934,
    "al_title_en": "Cannon Master",
    "al_genres": [
     "Action",
@@ -21529,7 +21529,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:21+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "md_id": "43360955-a16e-43d7-aa9b-ff4111729d45",
@@ -21598,7 +21598,7 @@
    "al_volumes": 1,
    "al_url": "https://anilist.co/manga/195685",
    "country": "JP",
-   "al_popularity": 108,
+   "al_popularity": 107,
    "al_genres": [
     "Drama",
     "Romance"
@@ -21612,7 +21612,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:21+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "title": "capture the golem and escap",
@@ -21681,7 +21681,7 @@
    "al_chapters": 87,
    "al_url": "https://anilist.co/manga/124092",
    "country": "KR",
-   "al_popularity": 1823,
+   "al_popularity": 1826,
    "al_title_en": "Golem Dungeon Rush",
    "al_genres": [
     "Action",
@@ -21707,7 +21707,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:21+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "md_id": "29c7aced-e2cc-4963-9180-4b1192193b9e",
@@ -141044,7 +141044,7 @@
    "al_status": "RELEASING",
    "al_url": "https://anilist.co/manga/170400",
    "country": "KR",
-   "al_popularity": 35392,
+   "al_popularity": 36110,
    "al_title_en": "The Stellar Swordmaster",
    "al_genres": [
     "Action",
@@ -141104,7 +141104,7 @@
      "lang": "Spanish"
     }
    ],
-   "al_refreshed": "2026-12-09T03:56:16+00:00"
+   "al_refreshed": "2026-12-13T10:35:06+00:00"
   },
   {
    "md_id": "a1f9462a-a340-4098-81de-1f2536b2f782",
