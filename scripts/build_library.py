@@ -228,7 +228,7 @@ def al_media(ids):
     out = {}
     ids = [int(i) for i in ids if str(i).isdigit()]
     main_q = lambda x: (f'm{x}: Media(id: {x}, type: MANGA) {{ id averageScore popularity status chapters volumes countryOfOrigin siteUrl genres '
-                        f'tags {{ name rank isMediaSpoiler }} title {{ english romaji }} '
+                        f'tags {{ name rank isMediaSpoiler }} title {{ english romaji }} coverImage {{ large }} '
                         f'relations {{ edges {{ relationType node {{ id type format status episodes siteUrl startDate {{ year }} title {{ english romaji }} }} }} }} }}')
     for i in range(0, len(ids), 10):
         j = al_post("query {" + " ".join(main_q(x) for x in ids[i:i + 10]) + "}")
@@ -241,6 +241,7 @@ def al_media(ids):
                                 "al_chapters": v.get("chapters"), "al_volumes": v.get("volumes"), "al_url": v.get("siteUrl"),
                                 "country": v.get("countryOfOrigin"), "al_popularity": v.get("popularity"),
                                 "al_title_en": (v.get("title") or {}).get("english"), "al_genres": v.get("genres") or [],
+                                "al_cover": (v.get("coverImage") or {}).get("large"),
                                 "al_tags": [t["name"] for t in (v.get("tags") or []) if (t.get("rank") or 0) >= 60 and not t.get("isMediaSpoiler")][:12],
                                 "al_relations": [{"rel": e.get("relationType"), "type": (e.get("node") or {}).get("type"), "format": (e.get("node") or {}).get("format"),
                                                   "status": (e.get("node") or {}).get("status"), "episodes": (e.get("node") or {}).get("episodes"),

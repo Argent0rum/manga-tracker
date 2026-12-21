@@ -541,8 +541,38 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   }
   function coverHtml(s, cls) {
     const init = esc((s.title || "?").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase());
-    return `<span class="ph">${init}</span>${s.cover ? `<img src="${esc(s.cover)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}`;
+    const src = coverList(s)[0];
+    if (!src && s.al_id) askCover(s.al_id);
+    return `<span class="ph">${init}</span>${src ? `<img src="${esc(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-cid="${esc(s.id)}" onerror="ncCoverFail(this)">` : ""}`;
   }
+  // cover pictures: MangaUpdates / AniList first, then the backup; MangaDex blocks its pictures on other websites,
+  // so when every picture fails, AniList is asked for one (saved in this browser for next time)
+  let ALCOV = {}; try { ALCOV = JSON.parse(localStorage.getItem("nc.alcovers") || "{}"); } catch (e) {}
+  const coverList = s => [...new Set([s.al_id && ALCOV[s.al_id], s.cover, s.cover2].filter(Boolean))];
+  const coverAsked = new Set(), coverQueue = new Set(); let coverTimer = null;
+  function askCover(alId) {
+    if (coverAsked.has(alId) || ALCOV[alId] === "") return;
+    coverAsked.add(alId); coverQueue.add(alId); clearTimeout(coverTimer);
+    coverTimer = setTimeout(async () => {
+      const ids = [...coverQueue]; coverQueue.clear();
+      for (let i = 0; i < ids.length; i += 50) {
+        try {
+          const d = await alPub("query($ids:[Int]){Page(perPage:50){media(id_in:$ids,type:MANGA){id coverImage{large}}}}", { ids: ids.slice(i, i + 50) });
+          for (const id of ids.slice(i, i + 50)) ALCOV[id] = "";
+          for (const m of d.Page.media) if (m.coverImage && m.coverImage.large) ALCOV[m.id] = m.coverImage.large;
+        } catch (e) { return; }
+      }
+      try { localStorage.setItem("nc.alcovers", JSON.stringify(ALCOV)); } catch (e) {}
+      render();
+    }, 700);
+  }
+  window.ncCoverFail = img => {
+    const s = LIB.find(x => x.id === img.dataset.cid), tried = (img.dataset.tried || "").split(" ");
+    const next = s && coverList(s).find(u => u !== img.getAttribute("src") && !tried.includes(u));
+    if (next) { img.dataset.tried = tried.concat(img.getAttribute("src")).join(" "); img.src = next; return; }
+    if (s && s.al_id && !ALCOV[s.al_id]) askCover(s.al_id);
+    img.remove();
+  };
   // which of your sites to open: the first in your order, unless another site is known to have a later chapter
   // a site is skipped when you mark it as down in Settings, or when GitHub's checks find it gone 3 times in a row
   const siteDown = n => st.down[n] === true || (st.down[n] !== false && !!((REL.sites || {})[n] || {}).down);

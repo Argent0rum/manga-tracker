@@ -11,6 +11,15 @@ OUT = ROOT / "docs" / "data" / "library.json"
 REL = ROOT / "docs" / "data" / "releases.json"
 
 
+def covers(e):
+    """Cover picture and a backup. MangaDex blocks its pictures on other websites (Dec 2026), so MangaUpdates
+    and AniList pictures come first and MangaDex's is only a last resort."""
+    md = lambda u: bool(u) and "mangadex.org" in u
+    c = [u for u in (e.get("cover") if not md(e.get("cover")) else None, e.get("mu_cover"), e.get("al_cover"), e.get("cover")) if u]
+    c = list(dict.fromkeys(c))
+    return (c + [None, None])[:2]
+
+
 def num(v):
     m = re.search(r"(\d+(?:\.\d+)?)", str(v or ""))
     return float(m.group(1)) if m else None
@@ -88,7 +97,7 @@ def main():
         rec = {
             "id": k, "title": title, "orig": e.get("title") if e.get("title") != title else None,
             "alt": [a for a in (e.get("alt") or [])[:8] if a and a.isascii()][:4],
-            "cover": e.get("cover") or e.get("mu_cover"), "kind": kind(e), "status": status(e),
+            "cover": covers(e)[0], "cover2": covers(e)[1], "kind": kind(e), "status": status(e),
             "year": e.get("year") or e.get("mu_year"),
             "genres": list(dict.fromkeys((e.get("mu_genres") or []) + (e.get("al_genres") or []) or (e.get("tags") or [])))[:8],
             "tags": list(dict.fromkeys((e.get("al_tags") or []) + [t for t in (e.get("tags") or []) if t not in ("Long Strip", "Full Color", "Web Comic", "Official Colored")]))[:12],
