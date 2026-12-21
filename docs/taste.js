@@ -26,7 +26,7 @@
   const WEAK = new Set(["Male Protagonist", "Female Protagonist", "Primarily Adult Cast", "Primarily Teen Cast", "Primarily Female Cast", "Primarily Male Cast", "Ensemble Cast", "Primarily Child Cast"]);
   // labels about format or content ratings, not about what a story is like
   const SKIP = new Set(["Mature", "Adult", "Hentai", "Lolicon", "Shotacon", "Smut", "Doujinshi", "Long Strip", "Web Comic", "Full Color", "Adaptation", "Award Winning", "Heterosexual",
-    "4-koma", "Anthology", "Oneshot", "Official Colored", "Nudity", "Explicit"]);
+    "4-koma", "Anthology", "Oneshot", "Official Colored", "Nudity", "Explicit", "CGI", "Full CGI", "Rotoscoping", "Stop Motion", "Flash", "Promotional", "Primarily Animal Cast"]);
   const isTheme = n => !AUD.has(n) && !WEAK.has(n);
   const GENRES = ["Action", "Adventure", "Comedy", "Drama", "Ecchi", "Fantasy", "Horror", "Mahou Shoujo", "Mecha", "Music", "Mystery", "Psychological", "Romance", "Sci-Fi", "Slice of Life", "Sports", "Supernatural", "Thriller"];
   function featsOf(genres, tags) {   // tags: [[name, rank 0-100 or null]]
@@ -64,10 +64,14 @@
   const STATUS = [["reading", "Reading"], ["completed", "Completed"], ["hold", "On hold"], ["dropped", "Dropped"], ["plan", "Plan to read / watch"]];
   const STATUS_NAME = Object.fromEntries(STATUS);
   const MF = "id type format title{english romaji} coverImage{large medium} countryOfOrigin genres averageScore popularity chapters episodes status startDate{year} siteUrl description(asHtml:false) isAdult tags{name rank isMediaSpoiler}";
+  // picks also need to know what a title is related to: sequels, and adaptations of things you already know, are left out
+  const PF = MF + " relations{edges{relationType node{id format}}}";
+  const SEQUEL_TITLE = /\b(season|part|cour)\s*\d|\b\d+(st|nd|rd|th) season|final season|\b(II|III|IV)\b|\s\d$/i;
   const C_TO_KIND = { JP: "manga", KR: "manhwa", CN: "manhua", TW: "manhua" };
   const fuzzy = d => d && d.year ? Date.UTC(d.year, (d.month || 1) - 1, d.day || 1) : null;
   const dayOf = t => new Date(t).toISOString().slice(0, 10);
-  const trim = m => Object.assign({}, m, { description: (m.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 700), tags: (m.tags || []).filter(t => !t.isMediaSpoiler && t.rank >= 40).slice(0, 16) });
+  const trim = m => Object.assign({}, m, { description: (m.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").slice(0, 700), tags: (m.tags || []).filter(t => !t.isMediaSpoiler && t.rank >= 40).slice(0, 16),
+    relations: undefined, rel: m.relations ? m.relations.edges.map(e => [e.relationType, e.node && e.node.id, e.node && e.node.format]) : undefined });
 
   const T = {
     built: false, items: [], al: null, alNote: "", pool: null, poolNote: "", Y: null, sig: "", clusters: [], vis: null,
@@ -588,19 +592,19 @@
 
   // ---------- picks
   async function loadPool() {
-    try { const c = JSON.parse(localStorage.getItem("nc.tastepool") || "null"); if (c && c.v === 1 && Date.now() - c.at < 7 * DAY) { T.pool = c.media; return; } } catch (e) {}
-    const q = `query($t:MediaType,$p:Int,$s:[MediaSort]){Page(page:$p,perPage:50){media(type:$t,isAdult:false,sort:$s){${MF}}}}`;
+    try { const c = JSON.parse(localStorage.getItem("nc.tastepool") || "null"); if (c && c.v === 3 && Date.now() - c.at < 7 * DAY) { T.pool = c.media; return; } } catch (e) {}
+    const q = `query($t:MediaType,$p:Int,$s:[MediaSort]){Page(page:$p,perPage:50){media(type:$t,isAdult:false,sort:$s){${PF}}}}`;
     const jobs = []; for (const t of ["MANGA", "ANIME"]) { for (const p of [1, 2, 3]) jobs.push([t, p, ["POPULARITY_DESC"]]); for (const p of [1, 2]) jobs.push([t, p, ["SCORE_DESC"]]); }
     const seen = new Map();
     for (const [t, p, s] of jobs) {
       try { const d = await NC.alPub(q, { t, p, s }); for (const m of d.Page.media) if (!m.isAdult && m.format !== "NOVEL") seen.set(m.id, trim(m)); }
       catch (e) { T.poolNote = `Couldn't reach AniList (${e.message}). Blind spots and picks need it; try again in a minute.`; }
     }
-    if (seen.size) { T.pool = [...seen.values()]; try { localStorage.setItem("nc.tastepool", JSON.stringify({ v: 1, at: Date.now(), media: T.pool })); } catch (e) {} }
+    if (seen.size) { T.pool = [...seen.values()]; try { localStorage.setItem("nc.tastepool", JSON.stringify({ v: 3, at: Date.now(), media: T.pool })); } catch (e) {} }
   }
   async function loadFocus(f) {   // a blind spot with few picks in the pool: ask AniList for the best of it
     const isG = GENRES.includes(f), types = T.F.type === "both" ? ["MANGA", "ANIME"] : [T.F.type.toUpperCase()];
-    const q = `query($t:MediaType,$g:[String],$tag:[String]){Page(perPage:30){media(type:$t,isAdult:false,sort:[SCORE_DESC],${isG ? "genre_in:$g" : "tag_in:$tag,minimumTagRank:60"}, popularity_greater:5000){${MF}}}}`;
+    const q = `query($t:MediaType,$g:[String],$tag:[String]){Page(perPage:30){media(type:$t,isAdult:false,sort:[SCORE_DESC],${isG ? "genre_in:$g" : "tag_in:$tag,minimumTagRank:60"}, popularity_greater:5000){${PF}}}}`;
     for (const t of types) { try { const d = await NC.alPub(q, isG ? { t, g: [f] } : { t, tag: [f] }); for (const m of d.Page.media) if (!m.isAdult && m.format !== "NOVEL" && !T.pool.some(x => x.id === m.id)) T.pool.push(trim(m)); } catch (e) {} }
   }
   function cos(a, b) { let s = 0, na = 0, nb = 0; for (const [f, x] of a) { na += x * x; const y = b.get(f); if (y) s += x * y; } for (const y of b.values()) nb += y * y; return na && nb ? s / Math.sqrt(na * nb) : 0; }
@@ -611,7 +615,9 @@
     const X = visItems(); if (X.length < 5) { box.innerHTML = `<p class="fstatus">Not enough here yet to suggest anything.</p>`; return; }
     const okType = m => T.F.type === "both" || (T.F.type === "anime") === (m.type === "ANIME");
     const mine = new Set(T.items.map(it => it.id).filter(Boolean));
-    let C = T.pool.filter(m => okType(m) && !mine.has(m.id));
+    // not something you know already: no sequels (anything with a prequel), nothing related to your own works (e.g. the anime of a manga you read)
+    let C = T.pool.filter(m => okType(m) && !mine.has(m.id) && !SEQUEL_TITLE.test(m.title.english || m.title.romaji || "") &&
+      !(m.rel || []).some(([t, id, f]) => (t === "PREQUEL" && ["TV", "TV_SHORT", "MANGA"].includes(f)) || t === "PARENT" || mine.has(id)));
     if (T.focus) {
       C = C.filter(m => featsOf(m.genres, mediaTags(m)).has(T.focus));
       if (C.length < 6 && fetchFocus) { box.innerHTML = `<p class="fstatus">Looking for good ${esc(T.focus)} titles…</p>`; await loadFocus(T.focus); return renderSug(false); }
