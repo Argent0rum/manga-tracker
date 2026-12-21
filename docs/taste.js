@@ -66,7 +66,7 @@
   const MF = "id type format title{english romaji} coverImage{large medium} countryOfOrigin genres averageScore popularity chapters episodes status startDate{year} siteUrl description(asHtml:false) isAdult tags{name rank isMediaSpoiler}";
   // picks also need to know what a title is related to: sequels, and adaptations of things you already know, are left out
   const PF = MF + " relations{edges{relationType node{id format}}}";
-  const SEQUEL_TITLE = /\b(season|part|cour)\s*\d|\b\d+(st|nd|rd|th) season|final season|\b(II|III|IV)\b|\s\d$/i;
+  const SEQUEL_TITLE = /\b(season|part|cour)\s*\d|\b\d+(st|nd|rd|th) (season|stage)|final season|\bthe (very )?final\b|\b(II|III|IV)\b|\s\d$/i;
   const C_TO_KIND = { JP: "manga", KR: "manhwa", CN: "manhua", TW: "manhua" };
   const fuzzy = d => d && d.year ? Date.UTC(d.year, (d.month || 1) - 1, d.day || 1) : null;
   const dayOf = t => new Date(t).toISOString().slice(0, 10);
@@ -617,7 +617,7 @@
     const mine = new Set(T.items.map(it => it.id).filter(Boolean));
     // not something you know already: no sequels (anything with a prequel), nothing related to your own works (e.g. the anime of a manga you read)
     let C = T.pool.filter(m => okType(m) && !mine.has(m.id) && !SEQUEL_TITLE.test(m.title.english || m.title.romaji || "") &&
-      !(m.rel || []).some(([t, id, f]) => (t === "PREQUEL" && ["TV", "TV_SHORT", "MANGA"].includes(f)) || t === "PARENT" || mine.has(id)));
+      !(m.rel || []).some(([t, id, f]) => (t === "PREQUEL" && (["TV", "TV_SHORT", "MANGA"].includes(f) || ["MOVIE", "OVA", "SPECIAL", "ONA"].includes(m.format))) || t === "PARENT" || mine.has(id)));
     if (T.focus) {
       C = C.filter(m => featsOf(m.genres, mediaTags(m)).has(T.focus));
       if (C.length < 6 && fetchFocus) { box.innerHTML = `<p class="fstatus">Looking for good ${esc(T.focus)} titles…</p>`; await loadFocus(T.focus); return renderSug(false); }
@@ -645,7 +645,7 @@
       let near = null, nb = 0; for (const it of likedItems) { const s = cos(it.v, v); if (s > nb) { nb = s; near = it; } }
       let why;
       if (T.adv < 34 || !novel.length) why = near ? `Close to ${near.title}${near.score != null ? ` (your ${near.score})` : ""}${shared.length ? `: ${list(shared).toLowerCase()}` : ""}.` : `Lots of the ${list(shared).toLowerCase()} you like.`;
-      else if (T.adv < 67) why = shared.length ? `Has the ${list(shared).toLowerCase()} you like, plus ${list(novel).toLowerCase()}, which you rarely ${m.type === "ANIME" ? "watch" : "read"}.` : `New ground for you: ${list(novel).toLowerCase()}.`;
+      else if (T.adv < 67) why = shared.length ? `Has the ${list(shared).toLowerCase()} you like, plus ${list(novel).toLowerCase()}, which you rarely go for.` : `New ground for you: ${list(novel).toLowerCase()}.`;
       else why = shared.length ? `Mostly new ground (${list(novel).toLowerCase()}), but the ${shared[0].toLowerCase()} might keep you hooked.` : `Something different: ${list(novel).toLowerCase()}${m.averageScore ? `, and AniList fans rate it ${m.averageScore}%` : ""}.`;
       const meta = [m.type === "ANIME" ? "anime" : C_TO_KIND[m.countryOfOrigin] || "manga", m.startDate && m.startDate.year, m.type === "ANIME" ? (m.episodes ? m.episodes + " ep" : "") : (m.chapters ? m.chapters + " ch" : ""), m.averageScore ? "★" + m.averageScore + "%" : ""].filter(Boolean).join(" · ");
       return `<div class="cardwrap"><button class="card" data-tmmedia="${m.id}"><div class="cover">${m.coverImage && m.coverImage.large ? `<img src="${esc(m.coverImage.large)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""}</div><div class="ctitle">${esc(title)}</div><div class="cmeta"><span>${esc(meta)}</span></div><div class="why">${esc(why)}</div></button></div>`;

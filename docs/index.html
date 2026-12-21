@@ -977,7 +977,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   $("open-stats").addEventListener("click", () => showView(view === "stats" ? "home" : "stats"));
   $("open-taste").addEventListener("click", () => showView(view === "taste" ? "home" : "taste"));
   // the Taste map lives in taste.js, loaded the first time it's opened
-  const TASTE_V = "3";
+  const TASTE_V = "4";
   function openTaste() {
     if (!LIB.length) { setTimeout(() => { if (view === "taste") openTaste(); }, 400); return; }
     if (window.NCTaste) { window.NCTaste.show(); return; }
