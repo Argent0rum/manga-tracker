@@ -219,7 +219,53 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
 .cover .inlib { position: absolute; left: 7px; bottom: 9px; font: 700 10.5px/1 var(--f-body); text-transform: uppercase; letter-spacing: .05em; background: var(--good); color: #062612; padding: 4px 6px; border-radius: 5px; }
 .fstatus { color: var(--muted); font-size: 14px; padding: 18px 0; }
 
+/* taste map: dot colours are the validated chart slots (blue / orange / aqua), stepped for each surface */
+#sec-taste { --s1: #338ced; --s2: #e76624; --s3: #00a888; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) #sec-taste { --s1: #257de0; --s2: #f47230; --s3: #00b894; } }
+:root[data-theme="light"] #sec-taste { --s1: #257de0; --s2: #f47230; --s3: #00b894; }
+.tm-filters .seg { margin-bottom: 10px; }
+.tm-filters input[type="search"] { background: var(--panel); border: 1px solid var(--line); border-radius: 9px; padding: 6px 10px; font-size: 13px; min-width: 0; flex: 1 1 160px; color: var(--ink); }
+.tmap-wrap { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+#tm-canvas { display: block; width: 100%; height: clamp(380px, 62vw, 660px); touch-action: none; cursor: grab; }
+.tm-status { position: absolute; left: 12px; top: 10px; font: 500 12px/1.3 var(--f-mono); color: var(--muted); pointer-events: none; }
+.tm-tools { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.tm-tools .ibtn { font: 700 18px/1 var(--f-body); height: 34px; min-width: 34px; }
+.tm-tip { position: absolute; pointer-events: none; background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; color: var(--muted); max-width: 270px; box-shadow: var(--shadow); display: grid; gap: 2px; }
+.tm-tip b { font: 700 14px/1.2 var(--f-display); font-stretch: 90%; color: var(--ink); }
+.tm-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.tm-legend .sw { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.tm-legend em { font: normal 500 12px var(--f-mono); }
+.tm-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.tm-table th { text-align: left; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.tm-table td { padding: 6px 8px; border-bottom: 1px dashed var(--line); }
+.tm-table .link { text-align: left; font-weight: 700; color: var(--ink); }
+.tprof { display: grid; gap: 9px; font-size: 14.5px; }
+.tprof p { margin: 0; }
+.tprof b { color: var(--ink); }
+.tlist { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: 14.5px; }
+.tchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tchips em { font: normal 500 11.5px var(--f-mono); opacity: .8; margin-left: 3px; }
+.tm-slider { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-size: 13px; color: var(--muted); font-weight: 700; margin: 4px 0 14px; }
+.tm-slider input { width: 100%; accent-color: var(--accent); }
+.tgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 14px; }
+.tgrid .why { -webkit-line-clamp: 4; font-size: 12px; }
+.tgrid .card { content-visibility: visible; }
+.ttime { display: grid; gap: 2px; font-size: 13.5px; }
+.trow { display: grid; grid-template-columns: 74px minmax(60px, 1fr) 64px minmax(120px, 2fr) minmax(90px, 1.2fr); gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.trow b { font: 500 13px var(--f-mono); }
+.trow em { font: normal 500 12px var(--f-mono); color: var(--muted); }
+.trow .tchg { color: var(--muted); font-size: 12.5px; }
+.thead { color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+.thead b { font: 700 11.5px var(--f-body); }
+.tbar { display: block; height: 9px; }
+.tbar i { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
+
 @media (max-width: 640px) {
+  .trow { grid-template-columns: 64px 1fr 52px; }
+  .trow > span:nth-child(4), .trow > span:nth-child(5) { grid-column: 1 / -1; padding-left: 74px; margin-top: -4px; }
+  .thead > span:nth-child(4), .thead > span:nth-child(5) { display: none; }
+  .tgrid { grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); }
+  .tm-slider { grid-template-columns: 1fr 1fr; } .tm-slider input { grid-column: 1 / -1; grid-row: 1; }
   .checked { display: none; }
   .addbtn span { display: none; }
   .row { grid-template-columns: 46px 1fr; }
@@ -251,6 +297,9 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     <button class="ibtn addbtn" id="open-add" aria-label="Add a series" title="Add a series"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add</span></button>
     <button class="ibtn" id="open-find" aria-label="Find something to read" title="Find something to read">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+    </button>
+    <button class="ibtn" id="open-taste" aria-label="Taste map" title="Taste map">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="7" cy="8" r="3"/><circle cx="17" cy="7" r="2"/><circle cx="15" cy="16" r="4"/><circle cx="6" cy="17" r="1.6"/></svg>
     </button>
     <button class="ibtn" id="open-stats" aria-label="Reading stats" title="Reading stats">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>
@@ -327,8 +376,13 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   </section>
 
   <section class="sec" id="sec-stats" hidden>
-    <div class="shead"><h2>Reading stats</h2><button class="link" data-view="home">Back</button></div>
+    <div class="shead"><h2>Reading stats</h2><span><button class="link" data-view="taste">Taste map →</button>&nbsp;&nbsp;&nbsp;<button class="link" data-view="home">Back</button></span></div>
     <div id="stats-out"></div>
+  </section>
+
+  <section class="sec" id="sec-taste" hidden>
+    <div class="shead"><h2>Taste map</h2><button class="link" data-view="home">Back</button></div>
+    <div id="taste-out"><p class="fstatus">Loading…</p></div>
   </section>
 
   <section class="sec" id="sec-settings" hidden>
@@ -906,7 +960,8 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   function showView(v) {
     view = v;
     $("sec-stats").hidden = v !== "stats"; if (v === "stats") renderStats();
-    $("sec-settings").hidden = v !== "settings"; $("sec-find").hidden = v !== "find";
+    $("sec-settings").hidden = v !== "settings"; $("sec-find").hidden = v !== "find"; $("sec-taste").hidden = v !== "taste";
+    if (v === "taste") openTaste();
     $("sec-new").hidden = v !== "home"; $("sec-shelf").hidden = v !== "home";
     if (v === "settings") renderSettings();
     if (v === "find") initFind();
@@ -920,6 +975,18 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     toast("Submit the request on GitHub; new chapters show up here in about 20 minutes");
   });
   $("open-stats").addEventListener("click", () => showView(view === "stats" ? "home" : "stats"));
+  $("open-taste").addEventListener("click", () => showView(view === "taste" ? "home" : "taste"));
+  // the Taste map lives in taste.js, loaded the first time it's opened
+  const TASTE_V = "1";
+  function openTaste() {
+    if (!LIB.length) { setTimeout(() => { if (view === "taste") openTaste(); }, 400); return; }
+    if (window.NCTaste) { window.NCTaste.show(); return; }
+    if (document.getElementById("taste-js")) return;
+    const sc = document.createElement("script"); sc.id = "taste-js"; sc.src = "taste.js?v=" + TASTE_V;
+    sc.onload = () => { if (view === "taste") window.NCTaste.show(); };
+    sc.onerror = () => { $("taste-out").innerHTML = `<p class="fstatus">Couldn't load the Taste map. Check your connection and try again.</p>`; sc.remove(); };
+    document.head.appendChild(sc);
+  }
   $("close-settings").addEventListener("click", () => showView("home"));
   document.addEventListener("click", e => { const v = e.target.closest("[data-view]"); if (v) showView(v.dataset.view); });
   function renderSettings() {
@@ -1486,7 +1553,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   function openNew(id) {
     const m = FIND.media.get(+id); if (!m) return;
     openId = null;
-    const title = m.title.english || m.title.romaji;
+    const title = m.title.english || m.title.romaji, anime = m.type === "ANIME";
     const desc = (m.description || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     const tags = (m.tags || []).filter(x => !x.isMediaSpoiler && x.rank >= 60).slice(0, 8).map(x => x.name);
     $("drawer").innerHTML = `<button class="ibtn close" data-close aria-label="Close">✕</button>
@@ -1495,11 +1562,11 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
         <div>
           <h3 class="dtitle">${esc(title)}</h3>
           ${m.title.english && m.title.romaji && m.title.english !== m.title.romaji ? `<div class="dalt">${esc(m.title.romaji)}</div>` : ""}
-          <div class="pills">${[C_TO_KIND[m.countryOfOrigin], (m.status || "").toLowerCase().replace(/_/g, " "), m.startDate && m.startDate.year, m.chapters ? m.chapters + " ch." : "", m.averageScore ? "★ AniList " + m.averageScore + "%" : ""].filter(Boolean).map(x => `<span class="pill">${esc(x)}</span>`).join("")}</div>
+          <div class="pills">${[anime ? "anime" + (m.format && !["TV", "TV_SHORT"].includes(m.format) ? " " + m.format.toLowerCase().replace(/_/g, " ") : "") : C_TO_KIND[m.countryOfOrigin], (m.status || "").toLowerCase().replace(/_/g, " "), m.startDate && m.startDate.year, anime ? (m.episodes ? m.episodes + " ep." : "") : (m.chapters ? m.chapters + " ch." : ""), m.averageScore ? "★ AniList " + m.averageScore + "%" : ""].filter(Boolean).map(x => `<span class="pill">${esc(x)}</span>`).join("")}</div>
           <div class="pills" style="margin-top:6px">${(m.genres || []).map(g => `<span class="pill">${esc(g)}</span>`).join("")}</div>
         </div>
       </div>
-      <div class="dsec"><div class="prog"><button class="btn primary" data-addnew="${m.id}">Add to tracker</button><a class="btn" href="${esc(m.siteUrl)}" target="_blank" rel="noopener">AniList ↗</a></div></div>
+      <div class="dsec"><div class="prog">${anime ? "" : `<button class="btn primary" data-addnew="${m.id}">Add to tracker</button>`}<a class="btn${anime ? " primary" : ""}" href="${esc(m.siteUrl)}" target="_blank" rel="noopener">${anime ? "Open on AniList ↗" : "AniList ↗"}</a></div></div>
       ${tags.length ? `<div class="dsec"><h3>Tags</h3><div class="pills">${tags.map(x => `<span class="pill">${esc(x)}</span>`).join("")}</div></div>` : ""}
       ${desc ? `<div class="dsec"><h3>About</h3><p class="desc">${esc(desc.slice(0, 900))}${desc.length > 900 ? "…" : ""}</p></div>` : ""}`;
     $("drawer").hidden = false; $("scrim").hidden = false; $("drawer").scrollTop = 0;
@@ -1555,6 +1622,10 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     }
     if (e.target.id === "f-feel") { clearTimeout(FIND.feelTimer); FIND.feelTimer = setTimeout(runFeel, 600); }
   });
+
+  // helpers the Taste map (taste.js) uses; it runs in this browser only
+  window.NC = { $, esc, toast, st, get LIB() { return LIB; }, get AL() { return AL; }, progressOf, listOf, latestOf, lengthOf, behindOf, rhythmOf, openDrawer, alQuery, alPub,
+    openMedia: m => { FIND.media.set(m.id, m); openNew(m.id); } };
 
   // ---------- boot
   Promise.all([

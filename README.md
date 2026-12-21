@@ -11,6 +11,7 @@ My manga / manhwa / manhua tracker: **https://argent0rum.github.io/manga-tracker
 - **Anime / novel** – whether the series has an anime (aired, airing or announced) or a novel, from AniList.
 - **Reading stats** – chapters per week and month, streak, lists, genres you read most.
 - **Find → For you** – suggestions from what you rate highly, favourite or read most.
+- **Taste map** – everything you've read (and, with AniList connected, watched) on one map where similar works sit together; bigger, brighter dots for higher scores. Filters for manga / anime, status, score and time; a plain-language taste profile, what you tend to drop, blind spots, "try something new" picks with an adventurousness slider, and taste over time. Worked out in your browser only (`docs/taste.js`): your scores, lists and AniList data are never uploaded.
 
 ## Files
 - `import/sources.json` – the lists read from MangaDex, Weeb Central, mgeko, Comix, Mangakakalot, Comick and ManhuaRMTL.
