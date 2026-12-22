@@ -1,15 +1,16 @@
-# Looks for new chapters every hour from morning to night (GitHub sometimes runs scheduled checks late or skips one when it is busy;
-# the website's "Check now" button starts one straight away) and saves them to docs/data/releases.json.
+# Looks for new chapters about once an hour from morning to night and saves them to docs/data/releases.json.
+# GitHub skips or delays many scheduled runs when it is busy, so this one is offered four times an hour, and the
+# "Is a check due?" step lets it do the real work only when the last check is about an hour old.
+# The website's "Check now" button starts one straight away.
 # Run by hand: Actions → "Check releases" → Run workflow.
 name: Check releases
 
 on:
   workflow_dispatch:
   schedule:
-    # Hours are UTC. In Riga time (winter): every hour from 06:50 to 00:50, last check 01:40, none in between
-    # (an hour later in summer). No night checks = fewer visits to the reading sites, less chance of being blocked.
-    - cron: "50 4-22 * * *"
-    - cron: "40 23 * * *"
+    # Hours are UTC and wide enough for summer and winter; the real limits (Riga time, 06:45 to 02:00) are in "Is a check due?".
+    # No night checks = fewer visits to the reading sites, less chance of being blocked.
+    - cron: "7,22,37,52 3-23 * * *"
 
 permissions:
   contents: write
@@ -24,20 +25,42 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python scripts/check_releases.py
+      - name: Is a check due?
+        id: due
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python - >> "$GITHUB_OUTPUT" <<'P'
+          import json, os, sys
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          now = datetime.now(timezone.utc)
+          riga = now.astimezone(ZoneInfo("Europe/Riga"))
+          last = json.load(open("docs/data/releases.json")).get("checked")
+          age = (now - datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 60 if last else 9999
+          minute = riga.hour * 60 + riga.minute
+          awake = minute >= 6 * 60 + 45 or minute < 2 * 60
+          due = os.environ["EVENT"] != "schedule" or (awake and age >= 52)
+          print(f"Riga {riga:%H:%M}, last check {age:.0f} min ago, due: {due}", file=sys.stderr)
+          print("due=" + ("true" if due else "false"))
+          P
+      - if: steps.due.outputs.due == 'true'
+        run: python scripts/check_releases.py
       - name: Refresh some AniList details (a few minutes per run, oldest first)
+        if: steps.due.outputs.due == 'true'
         continue-on-error: true
         env:
           AL_BUDGET: "420"
         run: python -u scripts/refresh_anilist.py && python scripts/make_site_data.py
       - name: Save
+        if: steps.due.outputs.due == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -51,5 +74,5 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CHECK_DONE: "1"
+          CHECK_DONE: ${{ steps.due.outputs.due == 'true' && '1' || '0' }}
         run: bash scripts/process_requests.sh
