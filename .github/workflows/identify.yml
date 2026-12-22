@@ -1,0 +1,34 @@
+# Looks up series that could not be recognised (no cover, genres or rating) by the name on their own page.
+# Only writes data/identify_report.json; see scripts/identify.py. Run by hand when new unidentified series appear.
+name: Identify series
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/identify.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: identify
+  cancel-in-progress: true
+
+jobs:
+  identify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python -u scripts/identify.py
+      - name: Save the report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/identify_report.json
+          if ! git diff --cached --quiet; then git commit -m "Report on unidentified series"; git pull --rebase; git push; fi
