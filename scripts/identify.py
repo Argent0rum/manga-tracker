@@ -2,8 +2,9 @@
 
 Their names came from site links, which drop words ("m being misunderstood as a soccer genius"). This reads the
 series' own page for its real name and other names, searches MangaUpdates and AniList with them, and writes the
-candidates to data/identify_report.json. It changes nothing else: good matches are then added to data/manual.json
-("overrides" for the missing info, "same" when the series is already in the library under another name).
+candidates to data/identify_report.json. It changes nothing else: matches checked by a person go into
+data/identified.json ({entry: {mu, al, title}}), whose details this script fetches into the report too, and from there
+to data/manual.json ("overrides" for the missing info, "same" if the series is already in the library under another name).
 Runs in GitHub Actions ("Identify series"), by hand.
 """
 import html
@@ -17,6 +18,7 @@ import make_site_data as M
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "identify_report.json"
+PICKS = ROOT / "data" / "identified.json"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"}
 text = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s or ""))).strip()
 
@@ -40,7 +42,7 @@ def names_of(e, p):
     clean = [re.sub(r"(?i)^\s*(read|alternative\w*\s*:?)\s+|\s*[-|–]\s*(read|manga\w*|mgeko|chapter).*$|\s+manga( online)?.*$", "", n or "").strip() for n in raw]
     out = []
     for n in clean + [e["title"]]:
-        if n and len(B.norm(n)) >= 3 and B.norm(n) not in [B.norm(x) for x in out]:
+        if n and len(B.norm(n)) >= 3 and B.norm(n) not in ("manga", "updating") and B.norm(n) not in [B.norm(x) for x in out]:
             out.append(n)
     return out[:7]
 
@@ -56,7 +58,8 @@ def mu_candidates(name):
 def main():
     B.AL_DEADLINE[0] = B.time.time() + 1200
     manual = json.loads(M.EXTRA.read_text(encoding="utf-8"))
-    known = set(manual.get("same", {})) | {k for k, v in manual.get("overrides", {}).items() if v.get("mu_id") or v.get("al_id")}
+    picks = json.loads(PICKS.read_text(encoding="utf-8")) if PICKS.exists() else {}
+    known = set(picks) | set(manual.get("same", {})) | {k for k, v in manual.get("overrides", {}).items() if v.get("mu_id") or v.get("al_id")}
     lib = json.loads(M.FULL.read_text(encoding="utf-8"))["series"]
     todo = [e for e in lib if not (e.get("md_id") or e.get("mu_id") or e.get("al_id")) and M.key(e) not in known]
     rep = []
@@ -76,6 +79,9 @@ def main():
     info = B.al_media(sorted({r["al"] for r in rep if r["al"]}))
     for r in rep:
         r["al_info"] = info.get(r["al"])
+    pick_al = B.al_media(sorted({p["al"] for p in picks.values() if p.get("al")}))
+    details = {k: {**({a: v for a, v in (B.mu_series(p["mu"]) or {}).items() if v not in (None, [])} if p.get("mu") else {}), **pick_al.get(p.get("al"), {})} for k, p in picks.items()}
+    rep = {"unidentified": rep, "details": details}
     OUT.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
 
 

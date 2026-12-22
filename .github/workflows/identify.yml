@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/identify.py"]
+    paths: ["scripts/identify.py", "data/identified.json"]
 
 permissions:
   contents: write
