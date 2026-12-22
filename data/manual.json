@@ -1,8 +1,24 @@
 {
- "_help": "Hand-made fixes. 'overrides' changes fields of a series by its id (e.g. start = chapter you're on). 'series' adds series the importer couldn't find.",
+ "_help": "Hand-made fixes. 'overrides' changes fields of a series by its id (e.g. start = chapter you're on). 'series' adds series the importer couldn't find. 'same' joins two entries of one series: the first id is folded into the second (site links, progress).",
  "overrides": {
   "md-67e7453b": {
    "progress_known": false
+  },
+  "mu-29777637784": {
+   "mu_id": null,
+   "mu_url": null,
+   "mu_title": null,
+   "mu_rating": null,
+   "mu_latest": null,
+   "mu_status": null,
+   "mu_completed": null,
+   "mu_type": null,
+   "mu_year": null,
+   "mu_cover": null,
+   "mu_alt": null,
+   "mu_genres": null,
+   "latest": null,
+   "year": null
   }
  },
  "series": [
@@ -444,5 +460,24 @@
     "latest": 68.0
    }
   }
+ },
+ "same": {
+  "md-c8933136": "md-b16f2554",
+  "mu-15952708241": "md-b16f2554",
+  "md-068aad88": "md-b16f2554",
+  "mu-27558584427": "md-abe0bb3b",
+  "mu-35061936562": "md-0f45068f",
+  "md-d4c49407": "md-3c0dddc9",
+  "md-46392cb3": "md-9a414441",
+  "md-15edb207": "md-efb4278c",
+  "mu-59141094456": "md-24c0f6c0",
+  "mu-45926116157": "md-18f3e34b",
+  "mu-40363478281": "md-900b1790",
+  "mu-32539695186": "md-0d4f9dba",
+  "mu-23528581058": "md-ff929066",
+  "mu-12794670129": "md-a5ee781b",
+  "mu-26850765657": "md-f77aca92",
+  "mu-13571946842": "md-418be4a0",
+  "mu-6418482927": "md-93e37fe7"
  }
 }

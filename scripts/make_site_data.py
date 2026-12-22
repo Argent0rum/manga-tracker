@@ -20,6 +20,32 @@ def covers(e):
     return (c + [None, None])[:2]
 
 
+def join_same(entries, same):
+    """One series imported twice (different sites use different names) becomes one entry: the extra entry's site links and
+    reading progress move to the one that stays, and its id is remembered so the site can move your own marks over too."""
+    by = {}
+    for e in entries:
+        by.setdefault(e.get("id") or key(e), e)
+    gone = set()
+    for old, keep in same.items():
+        a, b = by.get(old), by.get(keep)
+        if not a or not b or a is b:
+            continue
+        for site, link in (a.get("sources") or {}).items():
+            have = b.setdefault("sources", {}).get(site)
+            if not have:
+                b["sources"][site] = link
+            elif link.get("url") and link["url"] != have.get("url"):
+                have["also"] = sorted(set((have.get("also") or []) + (link.get("also") or []) + [link["url"]]))
+        for f in ("last_read", "latest"):
+            v = [x for x in (num(a.get(f)), num(b.get(f))) if x is not None]
+            b[f] = max(v) if v else None
+        b["progress_known"] = bool(a.get("progress_known") or b.get("progress_known"))
+        b["merged"] = (b.get("merged") or []) + [old]
+        gone.add(id(a))
+    return [e for e in entries if id(e) not in gone]
+
+
 def num(v):
     m = re.search(r"(\d+(?:\.\d+)?)", str(v or ""))
     return float(m.group(1)) if m else None
@@ -79,7 +105,7 @@ def main():
     extra = json.loads(EXTRA.read_text(encoding="utf-8")) if EXTRA.exists() else {"series": [], "overrides": {}}
     out, rel_seed, seen = [], {}, set()
     removed = set(extra.get("removed", []))
-    for e in full + extra.get("series", []):
+    for e in join_same(full + extra.get("series", []), extra.get("same", {})):
         k = e.get("id") or key(e)
         if k in removed or k in seen:
             continue
@@ -108,6 +134,7 @@ def main():
                       "mangaupdates": e.get("mu_url"), "anilist": e.get("al_url")},
             "sources": src,
             "official": [{"site": l["site"], "url": l["url"], **({"lang": l["lang"]} if l.get("lang") else {})} for l in (e.get("official") or [])],
+            **({"merged": e["merged"]} if e.get("merged") else {}),
             "chapters": num(e.get("latest")), "volumes": e.get("al_volumes"), "popularity": e.get("al_popularity") or e.get("md_follows"),
             **adaptations(e),
             "imported_last_read": e.get("last_read"),
@@ -131,6 +158,14 @@ def main():
     OUT.write_text(json.dumps({"series": out, "status": meta}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if REL.exists():   # keep what the release checker already found, only fill gaps
         rel = json.loads(REL.read_text(encoding="utf-8"))
+        for old, keep in extra.get("same", {}).items():   # joined entries: keep the newest of what was found for either
+            a, b = rel["series"].pop(old, None), rel["series"].get(keep)
+            if a and keep in rel_seed:
+                best = a if not b or (a.get("latest") or 0) > (b.get("latest") or 0) else b
+                sites = dict((b or {}).get("sites") or {})
+                for s, n in (a.get("sites") or {}).items():
+                    sites[s] = max(n, sites.get(s) or 0)
+                rel["series"][keep] = {**best, **({"sites": sites} if sites else {})}
         for k, v in rel_seed.items():
             cur = rel["series"].get(k)
             if not cur or (cur.get("latest") or 0) < v["latest"]:
