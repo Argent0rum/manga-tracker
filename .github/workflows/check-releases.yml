@@ -1,12 +1,18 @@
 # Looks for new chapters about once an hour from morning to night and saves them to docs/data/releases.json.
-# GitHub skips or delays many scheduled runs when it is busy, so this one is offered four times an hour, and the
-# "Is a check due?" step lets it do the real work only when the last check is about an hour old.
+# Each check starts the next one through "Next check" (next-check.yml), because GitHub skips most scheduled runs.
+# The schedule below is only the safety net that restarts the chain if it ever breaks; the "Is a check due?" step
+# lets a run do the real work only when the last check is about an hour old.
 # The website's "Check now" button starts one straight away.
 # Run by hand: Actions → "Check releases" → Run workflow.
 name: Check releases
 
 on:
   workflow_dispatch:
+    inputs:
+      auto:
+        description: "Started by Next check: only run if a check is due"
+        type: boolean
+        default: false
   schedule:
     # Hours are UTC and wide enough for summer and winter; the real limits (Riga time, 06:45 to 02:00) are in "Is a check due?".
     # No night checks = fewer visits to the reading sites, less chance of being blocked.
@@ -15,6 +21,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 concurrency:
   group: data-writes
@@ -35,7 +42,7 @@ jobs:
       - name: Is a check due?
         id: due
         env:
-          EVENT: ${{ github.event_name }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' && !inputs.auto }}
         run: |
           python - >> "$GITHUB_OUTPUT" <<'P'
           import json, os, sys
@@ -47,7 +54,7 @@ jobs:
           age = (now - datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)).total_seconds() / 60 if last else 9999
           minute = riga.hour * 60 + riga.minute
           awake = minute >= 6 * 60 + 45 or minute < 2 * 60
-          due = os.environ["EVENT"] != "schedule" or (awake and age >= 52)
+          due = os.environ["MANUAL"] == "true" or (awake and age >= 52)
           print(f"Riga {riga:%H:%M}, last check {age:.0f} min ago, due: {due}", file=sys.stderr)
           print("due=" + ("true" if due else "false"))
           P
@@ -76,3 +83,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CHECK_DONE: ${{ steps.due.outputs.due == 'true' && '1' || '0' }}
         run: bash scripts/process_requests.sh
+      - name: Line up the next check
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run next-check.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -1,0 +1,49 @@
+# Keeps the new-chapter checks going about once an hour. GitHub's own schedule skips most of its runs, so every check
+# starts this waiting job when it ends, and this job starts the next check: 60 minutes after the last one began, or at
+# 06:48 Riga time after the night pause (02:00 to 06:45). Only one waits at a time; a newer one replaces the older.
+# To stop the chain: Actions → "Next check" → ··· → Disable workflow.
+name: Next check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: next-check
+  cancel-in-progress: true
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: docs/data/releases.json
+          sparse-checkout-cone-mode: false
+      - name: Wait until the next check is due
+        run: |
+          python3 - <<'P'
+          import json, time
+          from datetime import datetime, timedelta, timezone
+          from zoneinfo import ZoneInfo
+          tz = ZoneInfo("Europe/Riga")
+          now = datetime.now(timezone.utc)
+          at = now + timedelta(minutes=20)          # never sooner, so a failing check can't repeat in a tight loop
+          last = json.load(open("docs/data/releases.json")).get("checked")
+          if last:
+              at = max(at, datetime.strptime(last, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc) + timedelta(minutes=60))
+          riga = at.astimezone(tz)
+          if 2 * 60 <= riga.hour * 60 + riga.minute < 6 * 60 + 45:
+              at = riga.replace(hour=6, minute=48, second=0, microsecond=0).astimezone(timezone.utc)
+          print(f"Last check {last}, next one at {at.astimezone(tz):%d.%m. %H:%M} Riga time", flush=True)
+          time.sleep(max(0, (at - datetime.now(timezone.utc)).total_seconds()))
+          P
+      - name: Start the check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run check-releases.yml --repo "$GITHUB_REPOSITORY" --ref main -f auto=true
