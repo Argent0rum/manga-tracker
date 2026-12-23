@@ -342,7 +342,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     </div>
     <div class="filters2" id="filters2"></div>
     <div class="notice" id="rm-notice" hidden></div>
-    <div class="grid" id="grid"></div>
+    <div class="grid" id="grid"></div><div id="grid-end" aria-hidden="true"></div>
   </section>
 
   <section class="sec" id="sec-find" hidden>
@@ -699,7 +699,28 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     const nHidden = Object.keys(st.hidden).filter(id => LIB.some(s => s.id === id)).length;
     $("rm-notice").hidden = !nHidden;
     $("rm-notice").innerHTML = nHidden ? `<span>${nHidden} series removed on this device only.</span><span><button class="btn sm" data-tab="hidden">See them</button> <button class="btn sm primary" id="rm-sync">Remove on all devices</button></span>` : "";
-    $("grid").innerHTML = list.length ? list.map(s => {
+    // a new list starts at one batch; redrawing the same list keeps as many covers as were already on screen, so the page doesn't jump
+    const key = [ui.tab, ui.kind, ui.sort, q, JSON.stringify(ui.f)].join("|");
+    if (DRAWN.key !== key) { DRAWN.key = key; DRAWN.shown = BATCH; }
+    DRAWN.list = list;
+    $("grid").innerHTML = list.length ? list.slice(0, DRAWN.shown).map(cardHtml).join("") : `<p class="empty">Nothing here.</p>`;
+    watchShelf();
+  }
+  // The library is drawn 60 covers at a time: more are added while you scroll, before you reach the end.
+  const BATCH = 60, DRAWN = { list: [], shown: BATCH, key: "" };
+  function moreShelf() {
+    if (DRAWN.shown >= DRAWN.list.length) return;
+    const next = DRAWN.list.slice(DRAWN.shown, DRAWN.shown + BATCH); DRAWN.shown += BATCH;
+    $("grid").insertAdjacentHTML("beforeend", next.map(cardHtml).join(""));
+    watchShelf();
+  }
+  const shelfWatch = "IntersectionObserver" in window ? new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) moreShelf(); }, { rootMargin: "1500px 0px" }) : null;
+  function watchShelf() {
+    if (!shelfWatch) { while (DRAWN.shown < DRAWN.list.length) { DRAWN.shown = DRAWN.list.length; $("grid").innerHTML = DRAWN.list.map(cardHtml).join(""); } return; }
+    shelfWatch.disconnect(); // watching again makes it look straight away, in case the end is still close
+    if (DRAWN.shown < DRAWN.list.length) shelfWatch.observe($("grid-end"));
+  }
+  function cardHtml(s) {
       const b = behindOf(s), l = latestOf(s), p = progressOf(s);
       const pct = l ? Math.min(100, Math.round((p / l) * 100)) : 0;
       const stl = { hiatus: "Hiatus", finished: "Finished", cancelled: "Cancelled" }[s.status];
@@ -708,7 +729,6 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
         <span class="ctitle">${esc(s.title)}</span>
         <span class="cmeta"><span>${l != null ? `${fmtCh(p)} / ${fmtCh(l)}` : "—"}</span><span>${esc(ago(rel(s).date))}</span></span>
       </button></div>`;
-    }).join("") : `<p class="empty">Nothing here.</p>`;
   }
   function iconsOf(s) {
     const a = [];

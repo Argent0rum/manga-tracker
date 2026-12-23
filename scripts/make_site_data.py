@@ -2,6 +2,7 @@
 from the full library (data/library.json). Re-run after the library is rebuilt or edited."""
 import json
 import re
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -100,6 +101,28 @@ def adaptations(e):
     return out
 
 
+def calm_numbers(out, meta):
+    """Popularity counts and scores move a little at every check. They are taken over once a day, so that the
+    library file stays the same in between and a phone doesn't download it again (400 KB) for nothing."""
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    meta["numbers"] = today
+    try:
+        old = json.loads(OUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    if (old.get("status") or {}).get("numbers") != today:
+        return
+    before = {s["id"]: s for s in old["series"]}
+    for r in out:
+        o = before.get(r["id"])
+        if not o:
+            continue
+        if r["popularity"] and o.get("popularity"):
+            r["popularity"] = o["popularity"]
+        was = o.get("rating") or {}
+        r["rating"] = {k: (was[k] if v is not None and was.get(k) is not None else v) for k, v in r["rating"].items()}
+
+
 def main():
     full = json.loads(FULL.read_text(encoding="utf-8"))["series"]
     extra = json.loads(EXTRA.read_text(encoding="utf-8")) if EXTRA.exists() else {"series": [], "overrides": {}}
@@ -155,6 +178,7 @@ def main():
     (OUT.parent / "details.json").write_text(json.dumps(details, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     with_al = [e for e in full if e.get("al_id")]
     meta = {"anilist": {"done": sum(1 for e in with_al if e.get("al_refreshed")), "total": len(with_al)}}
+    calm_numbers(out, meta)
     OUT.write_text(json.dumps({"series": out, "status": meta}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if REL.exists():   # keep what the release checker already found, only fill gaps
         rel = json.loads(REL.read_text(encoding="utf-8"))
