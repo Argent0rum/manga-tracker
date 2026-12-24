@@ -403,6 +403,14 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
         <div class="progressbar" id="al-bar" hidden><span></span></div>
       </div>
       <div class="panel">
+        <h3 style="margin:0 0 6px">Mark chapters while you read (MAL-Sync)</h3>
+        <p class="sub" style="margin:0 0 10px">MAL-Sync is a free browser extension. It notices which chapter you open on your manga sites and saves it on AniList, and Next Chapter takes it over from there. Nothing moves back.</p>
+        <ol class="steps" id="ms-steps"></ol>
+        <p class="sub" id="ms-cover" style="margin:0"></p>
+        <div id="ms-last"></div>
+        <div id="ms-new"></div>
+      </div>
+      <div class="panel">
         <h3 style="margin:0 0 6px">Sync from your reading sites</h3>
         <p class="sub" style="margin:0 0 10px">Reads how far you are on MangaDex, mgeko and Weeb Central and moves your progress here forward. It never moves anything back, and you see the list before anything changes.</p>
         <ol class="steps">
@@ -468,7 +476,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   const KEY = "nc.v1";
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } };
   const st = Object.assign({ progress: {}, hidden: {}, pref: PREF_DEFAULT.slice(), lastVisit: null, theme: null, pending: {}, lastSync: {},
-    lists: {}, score: {}, fav: {}, notes: {}, readAt: {}, log: {}, srcLatest: {}, down: {}, prefV: 0 }, load());
+    lists: {}, score: {}, fav: {}, notes: {}, readAt: {}, log: {}, srcLatest: {}, down: {}, prefV: 0, alSeen: {}, alLast: null }, load());
   // Dec 2026: new reading-site order (Comix first); sites added later are appended
   if (st.prefV < 2) { st.pref = PREF_DEFAULT.slice(); st.prefV = 2; }
   for (const k of PREF_DEFAULT) if (!st.pref.includes(k)) st.pref.push(k);
@@ -498,7 +506,7 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   };
   function progressOf(s) {
     if (st.progress[s.id] != null) return st.progress[s.id];
-    if (s.al_id && AL.progress[s.al_id] != null) return AL.progress[s.al_id];
+    if (s.al_id && AL.progress[s.al_id] != null) return Math.max(AL.progress[s.al_id], s.start ?? 0);
     return s.start ?? 0;
   }
   const behindOf = s => { const l = latestOf(s); return l == null ? 0 : Math.max(0, Math.round((l - progressOf(s)) * 10) / 10); };
@@ -603,12 +611,12 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     return { url: l.mangadex || l.mangaupdates || l.anilist || "#", label: "Open" };
   }
   const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
-  function logRead(s, from, to) {
+  function logRead(s, from, to, at = new Date()) {
     const n = Math.round((to - from) * 10) / 10;
     if (!(n > 0) || n > 400) return;   // big jumps are corrections, not reading
-    const d = dayKey(), day = st.log[d] || (st.log[d] = {});
+    const d = dayKey(at), day = st.log[d] || (st.log[d] = {});
     day[s.id] = Math.round(((day[s.id] || 0) + Math.max(1, Math.round(n))) * 10) / 10;
-    st.readAt[s.id] = new Date().toISOString();
+    if (!st.readAt[s.id] || st.readAt[s.id] < at.toISOString()) st.readAt[s.id] = at.toISOString();
   }
   function setProgress(s, value, quiet) {
     logRead(s, progressOf(s), value);
@@ -1058,10 +1066,29 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       : can ? "Connect your AniList account to sync progress between phone and PC." : "AniList isn't set up yet for this site — progress is saved in this browser for now.";
     $("al-connect").textContent = AL.user ? "Refresh from AniList" : AL.busy ? "Connecting…" : AL.token ? "Try again" : "Connect AniList";
     $("al-connect").disabled = !can || !!AL.busy;
-    $("al-copy").hidden = !AL.user; $("al-logout").hidden = !AL.user;
+    const todo = AL.user ? alMissing().length : 0;
+    $("al-copy").hidden = !todo; $("al-logout").hidden = !AL.user;
+    if (!$("al-copy").disabled) $("al-copy").textContent = `Copy my progress to AniList (${todo})`;
+    renderMalSync(todo);
     const last = Object.entries(SYNC_SITES).map(([k, label]) => `<div><span>${esc(label)}</span><span>${st.lastSync[k] ? "synced " + esc(ago(st.lastSync[k])) : "not synced yet"}</span></div>`);
     $("sync-last").innerHTML = last.join("");
     loadBookmarklet(); if (dev) dev.draw();
+  }
+  // which of your sites the MAL-Sync extension can follow (its own list, checked 24 Dec 2026)
+  const MALSYNC = ["comix", "mangadex", "weebcentral", "mgeko", "mangakakalot"];
+  function renderMalSync(todo) {
+    const mine = LIB.filter(s => !st.hidden[s.id]), noAl = mine.filter(s => !s.al_id).length, others = Object.keys(SOURCE_NAMES).filter(k => !MALSYNC.includes(k)).map(k => SOURCE_NAMES[k]);
+    const step = (ok, html) => `<li${ok ? ' style="color:var(--muted)"' : ""}>${html}${ok ? " <b>✓</b>" : ""}</li>`;
+    $("ms-steps").innerHTML = step(!!AL.user, "Connect AniList in the box above.") +
+      step(!!AL.user && !todo, "Press <b>Copy my progress to AniList</b> there, so both start from the same chapter.") +
+      step(false, 'Install MAL-Sync: <a href="https://chromewebstore.google.com/detail/mal-sync/kekjfbackdeiabghhcdklcdoekaanoel" target="_blank" rel="noopener">Chrome or Edge</a>, <a href="https://addons.mozilla.org/firefox/addon/mal-sync/" target="_blank" rel="noopener">Firefox (also on an Android phone)</a>.') +
+      step(false, "In MAL-Sync's settings choose <b>AniList</b> for manga and log in with the same account.") +
+      step(false, "Read as usual. The first time you open a series, MAL-Sync may ask if it found the right one.");
+    $("ms-cover").innerHTML = `Follows: <b>${MALSYNC.map(k => esc(SOURCE_NAMES[k])).join(", ")}</b>. Doesn't follow: <b>${esc(others.join(", "))}</b>${noAl ? `, and ${noAl} series that aren't on AniList` : ""}. Mark those here as before.`;
+    const l = st.alLast;
+    $("ms-last").innerHTML = l ? `<p class="sub" style="margin:10px 0 0">Last brought in ${esc(ago(l.at))}:</p><div class="slist">${l.items.map(x => { const s = LIB.find(y => y.id === x.id); return s ? `<div class="srow"><span></span><b>${esc(s.title)}</b><span class="ch">${esc(fmtCh(x.from))} → ${esc(fmtCh(x.to))}</span></div>` : ""; }).join("")}</div>${l.n > l.items.length ? `<p class="sub" style="margin:4px 0 0">and ${l.n - l.items.length} more</p>` : ""}` : "";
+    const have = new Set(LIB.map(s => s.al_id).filter(Boolean)), extra = Object.values(AL.entries || {}).filter(e => !have.has(e.mediaId) && e.progress > 0 && (e.status === "CURRENT" || e.status === "REPEATING"));
+    $("ms-new").innerHTML = extra.length ? `<p class="sub" style="margin:10px 0 0">You're reading these on AniList, but they aren't in Next Chapter:</p><div class="slist">${extra.slice(0, 60).map(e => { const t = (e.media && e.media.title && (e.media.title.english || e.media.title.romaji)) || "Unknown title"; return `<div class="srow"><span></span><b>${esc(t)}</b><button class="btn sm" data-addq="${esc(t)}">Add</button></div>`; }).join("")}</div>` : "";
   }
   $("order").addEventListener("click", e => {
     const sd = e.target.closest("[data-sitedown]");
@@ -1110,15 +1137,50 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
   async function alLoad() {
     const v = await alQuery("{ Viewer { id name } }");
     AL.user = v.Viewer;
-    const d = await alQuery("query($u:Int){ MediaListCollection(userId:$u, type:MANGA){ lists { entries { mediaId progress status } } } }", { u: AL.user.id });
-    AL.progress = {};
-    for (const l of d.MediaListCollection.lists) for (const e of l.entries) AL.progress[e.mediaId] = e.progress;
+    const d = await alQuery("query($u:Int){ MediaListCollection(userId:$u, type:MANGA){ lists { entries { mediaId progress status updatedAt media { title { romaji english } } } } } }", { u: AL.user.id });
+    AL.progress = {}; AL.entries = {}; AL.at = Date.now();
+    for (const l of d.MediaListCollection.lists) for (const e of l.entries) { AL.progress[e.mediaId] = e.progress; AL.entries[e.mediaId] = e; }
+    alTakeOver();
   }
+  // Chapters read on the manga sites reach AniList through the MAL-Sync extension. What moved forward there since the last look
+  // moves forward here too. Nothing ever moves back, and a series you set back yourself is left alone until you read on.
+  const FROM_AL = { CURRENT: "reading", REPEATING: "reading", PLANNING: "plan", PAUSED: "hold", COMPLETED: "completed", DROPPED: "dropped" };
+  function alTakeOver() {
+    const moved = [], before = [], first = !Object.keys(st.alSeen).length, logWas = JSON.stringify([st.log, st.readAt]);
+    for (const s of LIB) {
+      const e = s.al_id && AL.entries[s.al_id]; if (!e || st.hidden[s.id]) continue;
+      const seen = st.alSeen[s.al_id], cur = st.progress[s.id] ?? s.start ?? 0, list = FROM_AL[e.status];
+      const forward = e.progress > cur && (!seen || e.progress > seen[0]), relisted = !first && (!seen || seen[1] !== e.status) && list && list !== listOf(s);
+      if (!forward && !relisted) continue;
+      before.push([s.id, st.progress[s.id], st.lists[s.id]]);
+      if (forward) {
+        if (!first) logRead(s, cur, e.progress, e.updatedAt ? new Date(e.updatedAt * 1000) : new Date());   // the first look only catches up, it isn't today's reading
+        if (listOf(s) === "plan") st.lists[s.id] = "reading";
+        st.progress[s.id] = e.progress; moved.push({ id: s.id, from: cur, to: e.progress });
+      }
+      if (relisted) st.lists[s.id] = list;
+    }
+    for (const id in AL.entries) st.alSeen[id] = [AL.entries[id].progress, AL.entries[id].status];
+    if (moved.length) st.alLast = { at: new Date().toISOString(), n: moved.length, items: moved.slice(0, 12) };
+    save();
+    if (!before.length) return;
+    const one = moved.length === 1 && LIB.find(s => s.id === moved[0].id);
+    toast(one ? `From AniList: ${one.title.slice(0, 40)}, ch. ${fmtCh(moved[0].to)}` : `From AniList: ${before.length} series updated`, () => {
+      for (const [id, p, l] of before) { if (p == null) delete st.progress[id]; else st.progress[id] = p; if (l == null) delete st.lists[id]; else st.lists[id] = l; }
+      [st.log, st.readAt] = JSON.parse(logWas); if (moved.length) st.alLast = null;
+      save(); render(); if (view === "settings") renderSettings();
+    });
+  }
+  // coming back to this tab after reading: look again, at most every two minutes
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible" || !AL.user || AL.busy || AL.loading || Date.now() - (AL.at || 0) < 120000) return;
+    AL.loading = true; alLoad().then(() => { render(); if (view === "settings") renderSettings(); }).catch(() => {}).finally(() => { AL.loading = false; });
+  });
   function alSave(mediaId, progress, s) {
     s = s || LIB.find(x => x.al_id === mediaId);
     const status = s ? ALSTATUS[listOf(s)] || "CURRENT" : "CURRENT", score = s && st.score[s.id] ? st.score[s.id] * 10 : null;
     return alQuery("mutation($m:Int,$p:Int,$s:MediaListStatus,$r:Int){ SaveMediaListEntry(mediaId:$m, progress:$p, status:$s, scoreRaw:$r){ id } }", { m: mediaId, p: progress, s: status, r: score })
-      .then(() => { AL.progress[mediaId] = progress; });
+      .then(() => { AL.progress[mediaId] = progress; st.alSeen[mediaId] = [progress, status]; store(); });
   }
   $("al-connect").addEventListener("click", async () => {
     if (!AL.user && AL.token) { alConnect(); return; }   // already logged in on AniList: just load, no new login
@@ -1126,9 +1188,14 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
     try { await alLoad(); render(); renderSettings(); toast("Synced with AniList"); } catch (e) { toast("AniList: " + e.message); }
   });
   $("al-logout").addEventListener("click", () => { try { localStorage.removeItem(ALK); } catch (e) {} AL = { token: null, user: null, progress: {} }; renderSettings(); render(); });
+  // series that aren't on your AniList yet, or are further along here
+  function alMissing() {
+    const seen = new Set();
+    return LIB.filter(s => s.al_id && !st.hidden[s.id] && (AL.progress[s.al_id] == null || AL.progress[s.al_id] < Math.floor(progressOf(s))) && !seen.has(s.al_id) && seen.add(s.al_id));
+  }
   $("al-copy").addEventListener("click", async () => {
-    // series not on your AniList yet; stopping half-way is fine, pressing again carries on where it stopped
-    const seen = new Set(), todo = LIB.filter(s => s.al_id && !st.hidden[s.id] && AL.progress[s.al_id] == null && !seen.has(s.al_id) && seen.add(s.al_id));
+    // stopping half-way is fine, pressing again carries on where it stopped
+    const todo = alMissing();
     const bar = $("al-bar"), fill = bar.querySelector("span"), btn = $("al-copy"), label = btn.textContent;
     bar.hidden = false; btn.disabled = true;
     let done = 0, ok = 0;
@@ -1145,12 +1212,14 @@ details.sub summary { cursor: pointer; font-weight: 700; color: var(--ink); marg
       });
       try {
         const j = await alRaw(`mutation(${defs.join(",")}){ ${body.join(" ")} }`, vars);
-        part.forEach((s, k) => { if (j.data && j.data["e" + k]) { AL.progress[s.al_id] = vars["p" + k]; ok++; } });
+        part.forEach((s, k) => { if (j.data && j.data["e" + k]) { AL.progress[s.al_id] = vars["p" + k]; st.alSeen[s.al_id] = [vars["p" + k], vars["s" + k]]; ok++; } });
+        store();
       } catch (e) {}
       done += part.length; show();
     }
     btn.disabled = false; btn.textContent = label; bar.hidden = true;
     toast(ok === todo.length ? `Copied ${ok} series to AniList` : `Copied ${ok} of ${todo.length} series; press again to retry the rest`);
+    renderSettings();
   });
   async function alInit() {
     const m = location.hash.match(/access_token=([^&]+)/);
