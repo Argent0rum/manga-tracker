@@ -2208,7 +2208,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx189357-HzhUe7VhEOip.jpg"
   },
   {
@@ -2346,7 +2346,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx204743-0sJsgogcZW9e.jpg"
   },
   {
@@ -2504,7 +2504,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx101176-No1SQf8YBkMk.jpg"
   },
   {
@@ -2667,7 +2667,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx109849-vPY8bpRBZjLS.png"
   },
   {
@@ -2835,7 +2835,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx139031-XCGtvPY7bXOl.jpg"
   },
   {
@@ -2944,7 +2944,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx124621-g3dTY9fb8Frj.jpg"
   },
   {
@@ -3109,11 +3109,21 @@
      "rel": "ALTERNATIVE",
      "type": "ANIME",
      "format": "TV",
-     "status": "RELEASING",
+     "status": "FINISHED",
      "episodes": 12,
      "year": 2026,
      "url": "https://anilist.co/anime/172192",
      "title": "A Returner's Magic Should be Special Season 2"
+    },
+    {
+     "rel": "ALTERNATIVE",
+     "type": "ANIME",
+     "format": "TV",
+     "status": "NOT_YET_RELEASED",
+     "episodes": null,
+     "year": null,
+     "url": "https://anilist.co/anime/221500",
+     "title": "Kikansha no Mahou wa Tokubetsu desu 3rd Season"
     }
    ],
    "al_links": [
@@ -3148,7 +3158,7 @@
      "lang": "French"
     }
    ],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx105393-oiHumQoBGKG5.jpg"
   },
   {
@@ -3242,7 +3252,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx203322-S5iRQuv5R5Ix.jpg"
   },
   {
@@ -3569,7 +3579,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx104271-x6qshziGKhGc.png"
   },
   {
@@ -3756,7 +3766,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b138390-gIhwRuIMp5fk.jpg"
   },
   {
@@ -3931,7 +3941,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx151460-Cb2CXwN2ZElE.jpg"
   },
   {
@@ -4127,7 +4137,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx172619-LSoXY45QAas4.jpg"
   },
   {
@@ -4233,7 +4243,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx191228-PiCxcu2Jvb43.jpg"
   },
   {
@@ -4405,7 +4415,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx211413-m8Ht9WXUW3SG.jpg"
   },
   {
@@ -4532,7 +4542,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx59799-qo8ry26p5rtV.png"
   },
   {
@@ -4640,7 +4650,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx120675-rIcaZO3V73bP.png"
   },
   {
@@ -4756,7 +4766,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx189980-5kjCex5bpDCm.jpg"
   },
   {
@@ -4902,7 +4912,7 @@
      "lang": "Portuguese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx138577-Rev53Zj2JbNC.png"
   },
   {
@@ -5045,7 +5055,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx134191-xqewmy4yDSfR.jpg"
   },
   {
@@ -5161,7 +5171,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx168147-8bIuRZu1TPuk.png"
   },
   {
@@ -5271,7 +5281,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx125272-HjISLr3qYUnP.jpg"
   },
   {
@@ -5420,7 +5430,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:14+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx143031-TP062dcP0V8C.jpg"
   },
   {
@@ -5729,7 +5739,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b79865-rwKmISrhJJyP.jpg"
   },
   {
@@ -5972,7 +5982,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx34571-uRvqh90mPuGS.jpg"
   },
   {
@@ -6061,7 +6071,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx172407-IPqqzVxU6Zm1.jpg"
   },
   {
@@ -6261,7 +6271,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:09+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx144866-ummLIg6x419I.jpg"
   },
   {
@@ -6520,7 +6530,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx51525-wZ1AjkbXrKns.png"
   },
   {
@@ -6763,7 +6773,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx201009-jTY2arWw21sc.jpg"
   },
   {
@@ -6912,7 +6922,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b98305-QJMqe1psQ5CU.jpg"
   },
   {
@@ -7023,7 +7033,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx175509-mw7tl0OFbBJh.jpg"
   },
   {
@@ -7105,7 +7115,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx171022-6TnsOUsJauQb.jpg"
   },
   {
@@ -7301,7 +7311,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:08:11+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx148305-vlTtmpq7KbiL.jpg"
   },
   {
@@ -7462,7 +7472,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx117903-xsZZDxvGg7wq.jpg"
   },
   {
@@ -7587,7 +7597,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx143240-pcn22qmFXLnL.jpg"
   },
   {
@@ -7691,7 +7701,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx104120-xXF9HzsYmkoS.jpg"
   },
   {
@@ -7796,7 +7806,7 @@
     }
    ],
    "al_links": [],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:03:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx206373-OuZ74L2SMksU.jpg"
   },
   {
@@ -7951,7 +7961,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/965.jpg"
   },
   {
@@ -8089,7 +8099,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx136499-OFtjS1mJXKZ1.jpg"
   },
   {
@@ -8227,7 +8237,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx154056-T852qkJVnPHm.jpg"
   },
   {
@@ -8347,7 +8357,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b181362-8QwKpfGFwWKu.jpg"
   },
   {
@@ -8439,7 +8449,7 @@
     }
    ],
    "al_links": [],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx119936-Nook6SdWz9AI.png"
   },
   {
@@ -8530,7 +8540,7 @@
    "al_tags": [],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-23T15:09:09+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx182629-iBzqQBwVz0sb.jpg"
   },
   {
@@ -8643,7 +8653,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx127734-QOzj8jyKGPoz.jpg"
   },
   {
@@ -8759,7 +8769,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx145614-yEjDhNpsVIRA.jpg"
   },
   {
@@ -8899,7 +8909,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx174315-ww59pBzOsNrM.jpg"
   },
   {
@@ -9074,7 +9084,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:04:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx158706-rGGTXRjqJQgu.jpg"
   },
   {
@@ -9211,7 +9221,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx213019-RkddzpHznl4H.jpg"
   },
   {
@@ -9360,7 +9370,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx167103-MEuQsPHHuEU0.jpg"
   },
   {
@@ -9500,7 +9510,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx173492-qe2tomHrYjUT.jpg"
   },
   {
@@ -9606,7 +9616,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b118522-Hofut6H2GIGX.jpg"
   },
   {
@@ -9772,7 +9782,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx107279-R2vxyPQRqV0X.jpg"
   },
   {
@@ -10036,7 +10046,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:09:13+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx132182-maXh2QzYPrqR.jpg"
   },
   {
@@ -10097,7 +10107,7 @@
    "al_tags": [],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx183772-lujS1GiJoHa4.jpg"
   },
   {
@@ -10256,7 +10266,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx184487-IGdbJrUzxJZm.jpg"
   },
   {
@@ -10381,7 +10391,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx155188-wUeD83O37HIG.jpg"
   },
   {
@@ -10552,7 +10562,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx101408-Ym79QPjdXk8F.jpg"
   },
   {
@@ -10685,7 +10695,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx188273-TWQdQ9M7KJrK.jpg"
   },
   {
@@ -10835,7 +10845,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx126273-8VJ5NKjDBJSz.jpg"
   },
   {
@@ -11087,7 +11097,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30081-oCRaPkTGq4vP.jpg"
   },
   {
@@ -11296,7 +11306,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx96834-N5hCllCng8pg.jpg"
   },
   {
@@ -11550,7 +11560,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx81233-axzwSKnMNZ74.jpg"
   },
   {
@@ -11743,7 +11753,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T16:02:54+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx87466-5z2dxXoueZnl.png"
   },
   {
@@ -11854,7 +11864,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx181194-f2p0JqEvfHzS.jpg"
   },
   {
@@ -11937,7 +11947,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx188885-sTGntV3AMhl8.jpg"
   },
   {
@@ -12117,7 +12127,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx103655-v8Inz6BscNSW.png"
   },
   {
@@ -12300,7 +12310,7 @@
     }
    ],
    "al_links": [],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:05:12+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx107775-d5hkTd0nWhQY.jpg"
   },
   {
@@ -12431,7 +12441,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx180766-AyqUy3Ftr4nm.jpg"
   },
   {
@@ -12582,7 +12592,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx117271-lGaOsNTfdimx.png"
   },
   {
@@ -12690,7 +12700,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx213070-dbUlgrZNkiTx.jpg"
   },
   {
@@ -12861,7 +12871,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx184347-lDVGEttgQHbY.jpg"
   },
   {
@@ -13019,7 +13029,7 @@
      "lang": "Indonesian"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx162920-YBGgExrS4gjm.jpg"
   },
   {
@@ -13170,7 +13180,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:52+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx192888-OGHUsb6Ec73P.jpg"
   },
   {
@@ -13280,7 +13290,7 @@
    ],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx139841-EmB00EESuhKT.jpg"
   },
   {
@@ -13377,7 +13387,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx95443-8mhWWP8fN0FK.png"
   },
   {
@@ -13623,7 +13633,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx104730-89vH0896A01d.jpg"
   },
   {
@@ -13898,7 +13908,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:06:11+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx30002-Cul4OeN7bYtn.jpg"
   },
   {
@@ -14022,7 +14032,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx106805-aYWMUcE4RESx.jpg"
   },
   {
@@ -14252,7 +14262,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx170966-1GMX30YT3j5y.png"
   },
   {
@@ -14390,7 +14400,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b182852-zJr1AdWQWBsa.jpg"
   },
   {
@@ -14509,7 +14519,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx128602-KWpibNG0rn22.jpg"
   },
   {
@@ -14581,7 +14591,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx216019-9WEI7DBbmX0H.jpg"
   },
   {
@@ -14683,7 +14693,7 @@
      "lang": "Korean"
     }
    ],
-   "al_refreshed": "2026-12-23T16:03:57+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx192395-eYXPZjQ4HIzw.jpg"
   },
   {
@@ -14915,7 +14925,7 @@
      "lang": "German"
     }
    ],
-   "al_refreshed": "2026-12-23T16:04:54+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx30735-P31qXacg4eOc.jpg"
   },
   {
@@ -15023,7 +15033,7 @@
     }
    ],
    "al_links": [],
-   "al_refreshed": "2026-12-23T16:04:54+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx125337-r21C4jp5PXSU.jpg"
   },
   {
@@ -15151,7 +15161,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T16:04:54+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx165852-tMlwqg8mQRPZ.jpg"
   },
   {
@@ -15261,7 +15271,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-23T16:04:54+00:00",
+   "al_refreshed": "2026-12-24T06:07:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b170647-mKI3a1TUZNqP.png"
   },
   {
@@ -174414,7 +174424,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:11+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx131253-RBVKjfSRISgh.jpg"
   },
   {
@@ -174620,7 +174630,7 @@
      "lang": "Spanish"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:11+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx154349-MHP25nYWDGzR.jpg"
   },
   {
@@ -174746,7 +174756,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:11+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx139122-QtBOjWZpsFJ3.jpg"
   },
   {
@@ -174985,7 +174995,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:11+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx97216-hleh4PmFoUgr.png"
   },
   {
@@ -175125,7 +175135,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:11+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx141044-bBPhRIc0J88X.jpg"
   },
   {
@@ -175246,7 +175256,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:11+00:00",
+   "al_refreshed": "2026-12-24T06:00:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx160161-5lLvNkoXZ9Rs.png"
   },
   {
@@ -175384,7 +175394,7 @@
      "lang": "Thai"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx143099-N3sD29ifXknt.jpg"
   },
   {
@@ -175553,7 +175563,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx138366-DC3t5MSv6v05.jpg"
   },
   {
@@ -175662,7 +175672,7 @@
      "lang": "Chinese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx120439-14FWP7iSP6LJ.png"
   },
   {
@@ -175848,7 +175858,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/nx101516-xiSBzBIHyiSs.jpg"
   },
   {
@@ -175970,7 +175980,7 @@
      "lang": "Indonesian"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx207086-KzvY1LDR4BNq.jpg"
   },
   {
@@ -176170,7 +176180,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:05:15+00:00",
+   "al_refreshed": "2026-12-24T06:01:08+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx164543-rACx6Osg3H26.jpg"
   },
   {
@@ -176323,7 +176333,7 @@
      "lang": "French"
     }
    ],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx125592-I1LccO5rQTYM.jpg"
   },
   {
@@ -176442,7 +176452,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx113155-e1VftZ55SLHs.jpg"
   },
   {
@@ -176549,7 +176559,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b185199-UMO69IRGdMiv.jpg"
   },
   {
@@ -176704,7 +176714,7 @@
    "al_tags": [],
    "al_relations": [],
    "al_links": [],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx190513-rPX6VwyMATle.jpg"
   },
   {
@@ -176859,7 +176869,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx131140-HPBnm2gA4gUs.jpg"
   },
   {
@@ -176956,7 +176966,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:06:11+00:00",
+   "al_refreshed": "2026-12-24T06:01:13+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx155895-QwBFKkygl1B8.jpg"
   },
   {
@@ -177121,7 +177131,7 @@
      "lang": "English"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx108115-SgICRkK3GMeb.png"
   },
   {
@@ -177245,7 +177255,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx168615-PyCRvZtkIn97.jpg"
   },
   {
@@ -177346,7 +177356,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx187819-81OOmFQt1tau.jpg"
   },
   {
@@ -177456,7 +177466,7 @@
     }
    ],
    "al_links": [],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx142165-M083rgaNaMZ8.jpg"
   },
   {
@@ -177590,7 +177600,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx195285-KLnZp1LFY281.jpg"
   },
   {
@@ -177770,7 +177780,7 @@
      "lang": "Japanese"
     }
    ],
-   "al_refreshed": "2026-12-23T15:07:09+00:00",
+   "al_refreshed": "2026-12-24T06:02:10+00:00",
    "al_cover": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/bx104660-NZZdpLJlgHle.jpg"
   }
  ]
